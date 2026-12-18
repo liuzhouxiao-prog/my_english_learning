@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-18T09:03:09Z",
+  "total_lessons": 1,
+  "lessons": [
+    {
+      "date": "2026-12-18",
+      "lesson_id": "lesson-2026-12-18",
+      "title_en": "The Friday 4:55 PM DMA Merry-Go-Round",
+      "title_zh": "周五 4:55 的 DMA 旋转木马惊魂",
+      "category": "work",
+      "domains": [
+        "DMA"
+      ],
+      "difficulty_cefr": "B2+",
+      "art_style": "Studio Ghibli",
+      "cast": [
+        "protagonist",
+        "rtl_colleague",
+        "dv_lead",
+        "dma_gremlin"
+      ],
+      "scenario_summary_zh": "周五下午 4:55，正当主角准备收工回家陪娃和撸猫时，最后一条 DMA scatter-gather 回归用例突然爆红！一只戴着黄铜护目镜的煤球 DMA 小怪顺着循环描述符链冲出屏幕，把总线堵成旋转木马。在机灵的 RTL 搭档和淡定验证 Lead 的默契配合下，三人抽丝剥茧找出元凶指针，三行代码化解死锁，在夕阳余晖中击掌准点收工！",
+      "panel_count": 8,
+      "target_counts": {
+        "words": 5,
+        "phrases": 3,
+        "patterns": 2,
+        "reviews": 0
+      },
+      "target_terms": {
+        "words": [
+          "intermittent",
+          "throttle",
+          "culprit",
+          "unravel",
+          "mitigate"
+        ],
+        "phrases": [
+          "call it a day",
+          "pin down",
+          "out of the woods"
+        ],
+        "patterns": [
+          "No sooner had S + V-ed ... than + S2 + V2-ed ...",
+          "Correct me if I'm wrong, but ..."
+        ]
+      },
+      "interaction": {
+        "recorded": true,
+        "recorded_at": "2026-12-18T09:02:00Z",
+        "difficulty_rating": "too_hard",
+        "enjoyment_rating": 4,
+        "humor_feedback": "挺好玩的",
+        "user_sentences_count": 0,
+        "error_tags": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0.0",
+  "lesson_id": "lesson-2026-12-18",
+  "date": "2026-12-18",
+  "recorded_at": "",
+  "difficulty_rating": "",
+  "enjoyment_rating": null,
+  "humor_feedback": "",
+  "item_ratings": [
+    {
+      "id": "w_intermittent",
+      "term": "intermittent",
+      "type": "word",
+      "status": ""
+    },
+    {
+      "id": "w_throttle",
+      "term": "throttle",
+      "type": "word",
+      "status": ""
+    },
+    {
+      "id": "w_culprit",
+      "term": "culprit",
+      "type": "word",
+      "status": ""
+    },
+    {
+      "id": "w_unravel",
+      "term": "unravel",
+      "type": "word",
+      "status": ""
+    },
+    {
+      "id": "w_mitigate",
+      "term": "mitigate",
+      "type": "word",
+      "status": ""
+    },
+    {
+      "id": "p_call_it_a_day",
+      "term": "call it a day",
+      "type": "phrase",
+      "status": ""
+    },
+    {
+      "id": "p_pin_down",
+      "term": "pin down",
+      "type": "phrase",
+      "status": ""
+    },
+    {
+      "id": "p_out_of_the_woods",
+      "term": "out of the woods",
+      "type": "phrase",
+      "status": ""
+    },
+    {
+      "id": "s_no_sooner_than",
+      "term": "No sooner had S + V-ed ... than + S2 + V2-ed ...",
+      "type": "pattern",
+      "status": ""
+    },
+    {
+      "id": "s_correct_me_if_wrong",
+      "term": "Correct me if I'm wrong, but ...",
+      "type": "pattern",
+      "status": ""
+    }
+  ],
+  "user_sentences": [
+    {
+      "prompt_id": "chk_01_comprehension",
+      "target_ids": [
+        "w_culprit",
+        "s_correct_me_if_wrong"
+      ],
+      "user_text": "",
+      "agent_feedback_zh": "",
+      "corrected_en": "",
+      "error_tags": []
+    },
+    {
+      "prompt_id": "chk_02_sentence",
+      "target_ids": [
+        "w_intermittent",
+        "w_throttle",
+        "p_pin_down",
+        "s_no_sooner_than"
+      ],
+      "user_text": "",
+      "agent_feedback_zh": "",
+      "corrected_en": "",
+      "error_tags": []
+    }
+  ],
+  "free_notes": "",
+  "persona_update_requests": [],
+  "proposal_decisions": [],
+  "auto_soft_updates": [],
+  "profile_adjustments_applied": {}
+}

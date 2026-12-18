@@ -1,0 +1,118 @@
+{
+  "schema_version": "1.0.0",
+  "lesson_id": "lesson-2026-12-18",
+  "date": "2026-12-18",
+  "recorded_at": "2026-12-18T09:02:00Z",
+  "difficulty_rating": "too_hard",
+  "enjoyment_rating": 4,
+  "humor_feedback": "挺好玩的",
+  "item_ratings": [
+    {
+      "id": "w_intermittent",
+      "term": "intermittent",
+      "type": "word",
+      "status": "fuzzy"
+    },
+    {
+      "id": "w_throttle",
+      "term": "throttle",
+      "type": "word",
+      "status": "fuzzy"
+    },
+    {
+      "id": "w_culprit",
+      "term": "culprit",
+      "type": "word",
+      "status": "fuzzy"
+    },
+    {
+      "id": "w_unravel",
+      "term": "unravel",
+      "type": "word",
+      "status": "fuzzy"
+    },
+    {
+      "id": "w_mitigate",
+      "term": "mitigate",
+      "type": "word",
+      "status": "fuzzy"
+    },
+    {
+      "id": "p_call_it_a_day",
+      "term": "call it a day",
+      "type": "phrase",
+      "status": "fuzzy"
+    },
+    {
+      "id": "p_pin_down",
+      "term": "pin down",
+      "type": "phrase",
+      "status": "fuzzy"
+    },
+    {
+      "id": "p_out_of_the_woods",
+      "term": "out of the woods",
+      "type": "phrase",
+      "status": "fuzzy"
+    },
+    {
+      "id": "s_no_sooner_than",
+      "term": "No sooner had S + V-ed ... than + S2 + V2-ed ...",
+      "type": "pattern",
+      "status": "fuzzy"
+    },
+    {
+      "id": "s_correct_me_if_wrong",
+      "term": "Correct me if I'm wrong, but ...",
+      "type": "pattern",
+      "status": "fuzzy"
+    },
+    {
+      "id": "p_zip_up",
+      "term": "zip up",
+      "type": "phrase",
+      "status": "unfamiliar"
+    },
+    {
+      "id": "w_glowing",
+      "term": "glowing",
+      "type": "word",
+      "status": "unfamiliar"
+    },
+    {
+      "id": "w_protagonist",
+      "term": "protagonist",
+      "type": "word",
+      "status": "unfamiliar"
+    }
+  ],
+  "user_sentences": [],
+  "persona_update_requests": [],
+  "auto_soft_updates": [],
+  "proposal_decisions": [],
+  "free_notes": "用户反馈：挺好玩的，生词/模糊除了今日特意点出的 10 个目标词句外，还有正文与角色标签里的 zipped up (zip up)、glowing、protagonist。全部纳入 SM-2 复习并下调 difficulty_offset (-0.15)。",
+  "profile_adjustments_applied": {
+    "applied_at": "2026-12-18T09:02:41Z",
+    "difficulty_offset_before": 0.0,
+    "difficulty_offset_after": -0.15,
+    "difficulty_offset_delta": -0.15,
+    "srs_items_updated": 13,
+    "srs_summary": {
+      "mastered": 0,
+      "known": 0,
+      "fuzzy": 10,
+      "unfamiliar": 3
+    },
+    "error_tags_recorded": [],
+    "weak_patterns_added": [
+      "No sooner had S + V-ed ... than + S2 + V2-ed ...",
+      "Correct me if I'm wrong, but ..."
+    ],
+    "weak_patterns_resolved": [],
+    "streak_before": 0,
+    "streak_after": 1,
+    "persona_updates_applied": [],
+    "proposals_reviewed": [],
+    "auto_soft_updates_applied": []
+  }
+}

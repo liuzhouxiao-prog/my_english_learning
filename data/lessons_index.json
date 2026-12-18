@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-18T09:02:41Z",
+  "lessons": [
+    {
+      "date": "2026-12-18",
+      "lesson_id": "lesson-2026-12-18",
+      "title_en": "The Friday 4:55 PM DMA Merry-Go-Round",
+      "title_zh": "周五 4:55 的 DMA 旋转木马惊魂",
+      "category": "work",
+      "domains": [
+        "DMA"
+      ],
+      "panel_count": 8,
+      "target_counts": {
+        "words": 5,
+        "phrases": 3,
+        "patterns": 2,
+        "reviews": 0
+      },
+      "interaction_recorded": true,
+      "difficulty_rating": "too_hard",
+      "path": "lessons/2026-12-18"
+    }
+  ]
+}

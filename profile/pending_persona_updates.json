@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-18T09:05:16Z",
+  "proposals": [
+    {
+      "proposal_id": "P-0001",
+      "user_id": "default_user",
+      "tier": "tier2_core",
+      "detected_date": "2026-12-18",
+      "created_at": "2026-12-18T09:02:42Z",
+      "source": "daily_feedback",
+      "evidence_quote": "生词/模糊除了你特意点出的词之外还有：zipped up, glowing, protagonist",
+      "field_path": "target_cefr",
+      "operation": "set",
+      "current_value": "B2+/C1-active",
+      "proposed_value": "B2-solid",
+      "reason_zh": "Day 1 打卡中除 5 个 C1 词外，连旁白/对话里的 B1+/B2 实用词（zip up、glowing）也偏生疏；建议先将阶段目标设为更平滑的 B2-solid，多巩固高频实用的 B1+/B2 职场与口语表达，扎实后再向 C1 过渡",
+      "status": "approved",
+      "reviewed_at": "2026-12-18T09:05:16Z",
+      "review_note": "用户批准：现阶段先稳扎稳打锁定 B2-solid 目标"
+    }
+  ]
+}

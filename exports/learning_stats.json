@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-18T09:03:09Z",
+  "lessons": {
+    "total_lessons": 1,
+    "interactions_recorded": 1,
+    "interaction_rate": 1.0,
+    "category_counts": {
+      "work": 1,
+      "life": 0,
+      "crossover": 0
+    },
+    "category_actual_ratio": {
+      "work": 1.0,
+      "life": 0.0,
+      "crossover": 0.0
+    },
+    "category_target_ratio": {
+      "work": 0.75,
+      "life": 0.15,
+      "crossover": 0.1
+    },
+    "domain_counts": {
+      "DMA": 1
+    },
+    "difficulty_ratings_distribution": {
+      "too_easy": 0,
+      "just_right": 0,
+      "too_hard": 1
+    },
+    "average_enjoyment_rating": 4.0
+  },
+  "vocabulary": {
+    "total_items": 13,
+    "counts_by_type": {
+      "word": 7,
+      "phrase": 4,
+      "pattern": 2
+    },
+    "counts_by_status": {
+      "new": 0,
+      "learning": 3,
+      "fuzzy": 10,
+      "mastered": 0
+    },
+    "mastery_rate": 0.0,
+    "fuzzy_count": 10,
+    "average_ease_factor": 2.33
+  },
+  "profile": {
+    "estimated_cefr": "B2-rusty",
+    "target_cefr": "B2+/C1-active",
+    "difficulty_offset": -0.15,
+    "current_streak": 1,
+    "last_lesson_date": "2026-12-18",
+    "last_interaction_date": "2026-12-18"
+  },
+  "diagnostics": {
+    "weak_patterns": [
+      "No sooner had S + V-ed ... than + S2 + V2-ed ...",
+      "Correct me if I'm wrong, but ..."
+    ],
+    "top_mistake_tags": []
+  }
+}

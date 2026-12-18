@@ -1,0 +1,283 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-18T09:02:41Z",
+  "items": [
+    {
+      "id": "w_intermittent",
+      "type": "word",
+      "term": "intermittent",
+      "phonetic": "/ˌɪntəˈmɪtənt/",
+      "pos": "adj.",
+      "meaning_zh": "间歇性的；时断时续的；（Bug）偶现的、非稳定复现的",
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "lesson_dates": [
+        "2026-12-18"
+      ],
+      "status": "fuzzy",
+      "ease_factor": 2.35,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-19",
+      "domain_tags": [
+        "DMA"
+      ]
+    },
+    {
+      "id": "w_throttle",
+      "type": "word",
+      "term": "throttle",
+      "phonetic": "/ˈθrɒtl/",
+      "pos": "v.",
+      "meaning_zh": "节流；人为限速；抑制（总线带宽、流量或性能）",
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "lesson_dates": [
+        "2026-12-18"
+      ],
+      "status": "fuzzy",
+      "ease_factor": 2.35,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-19",
+      "domain_tags": [
+        "DMA"
+      ]
+    },
+    {
+      "id": "w_culprit",
+      "type": "word",
+      "term": "culprit",
+      "phonetic": "/ˈkʌlprɪt/",
+      "pos": "n.",
+      "meaning_zh": "罪魁祸首；（故障、Bug 或麻烦的）元凶",
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "lesson_dates": [
+        "2026-12-18"
+      ],
+      "status": "fuzzy",
+      "ease_factor": 2.35,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-19",
+      "domain_tags": [
+        "DMA"
+      ]
+    },
+    {
+      "id": "w_unravel",
+      "type": "word",
+      "term": "unravel",
+      "phonetic": "/ʌnˈrævəl/",
+      "pos": "v.",
+      "meaning_zh": "抽丝剥茧般解开（谜团/复杂问题）；（线结）拆开；（计划）瓦解",
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "lesson_dates": [
+        "2026-12-18"
+      ],
+      "status": "fuzzy",
+      "ease_factor": 2.35,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-19",
+      "domain_tags": [
+        "DMA"
+      ]
+    },
+    {
+      "id": "w_mitigate",
+      "type": "word",
+      "term": "mitigate",
+      "phonetic": "/ˈmɪtɪɡeɪt/",
+      "pos": "v.",
+      "meaning_zh": "缓解；减轻（风险、冲击或不良后果）",
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "lesson_dates": [
+        "2026-12-18"
+      ],
+      "status": "fuzzy",
+      "ease_factor": 2.35,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-19",
+      "domain_tags": [
+        "DMA"
+      ]
+    },
+    {
+      "id": "p_call_it_a_day",
+      "type": "phrase",
+      "term": "call it a day",
+      "phonetic": "",
+      "pos": "phrase",
+      "meaning_zh": "今天就到这里；收工下班",
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "lesson_dates": [
+        "2026-12-18"
+      ],
+      "status": "fuzzy",
+      "ease_factor": 2.35,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-19",
+      "domain_tags": [
+        "DMA"
+      ]
+    },
+    {
+      "id": "p_pin_down",
+      "type": "phrase",
+      "term": "pin down",
+      "phonetic": "",
+      "pos": "phrase",
+      "meaning_zh": "精准锁定（根因、细节、时间）；把飘忽的问题钉死",
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "lesson_dates": [
+        "2026-12-18"
+      ],
+      "status": "fuzzy",
+      "ease_factor": 2.35,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-19",
+      "domain_tags": [
+        "DMA"
+      ]
+    },
+    {
+      "id": "p_out_of_the_woods",
+      "type": "phrase",
+      "term": "out of the woods",
+      "phonetic": "",
+      "pos": "phrase",
+      "meaning_zh": "脱离险境；渡过难关；走出困境",
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "lesson_dates": [
+        "2026-12-18"
+      ],
+      "status": "fuzzy",
+      "ease_factor": 2.35,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-19",
+      "domain_tags": [
+        "DMA"
+      ]
+    },
+    {
+      "id": "s_no_sooner_than",
+      "type": "pattern",
+      "term": "No sooner had S + V-ed ... than + S2 + V2-ed ...",
+      "phonetic": "",
+      "pos": "pattern",
+      "meaning_zh": "刚一……就……（带部分倒装，戏剧性强调两件事无缝紧接着发生，吐槽巧合/墨菲定律神句！）",
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "lesson_dates": [
+        "2026-12-18"
+      ],
+      "status": "fuzzy",
+      "ease_factor": 2.35,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-19",
+      "domain_tags": [
+        "DMA"
+      ]
+    },
+    {
+      "id": "s_correct_me_if_wrong",
+      "type": "pattern",
+      "term": "Correct me if I'm wrong, but ...",
+      "phonetic": "",
+      "pos": "pattern",
+      "meaning_zh": "如果我说错了请纠正我，但……（职场高情商礼貌质疑、指正 Bug 或对齐 Spec 的黄金开场白）",
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "lesson_dates": [
+        "2026-12-18"
+      ],
+      "status": "fuzzy",
+      "ease_factor": 2.35,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-19",
+      "domain_tags": [
+        "DMA"
+      ]
+    },
+    {
+      "id": "p_zip_up",
+      "type": "phrase",
+      "term": "zip up",
+      "phonetic": "/zɪp ʌp/",
+      "pos": "phr. v.",
+      "meaning_zh": "拉上拉链；拉严实（口语 zip it 还可表闭嘴）",
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "lesson_dates": [
+        "2026-12-18"
+      ],
+      "status": "learning",
+      "ease_factor": 2.25,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-19",
+      "domain_tags": [
+        "daily",
+        "spoken"
+      ]
+    },
+    {
+      "id": "w_glowing",
+      "type": "word",
+      "term": "glowing",
+      "phonetic": "/ˈɡləʊɪŋ/",
+      "pos": "adj.",
+      "meaning_zh": "发柔和光的；容光焕发的；（评价）赞不绝口的",
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "lesson_dates": [
+        "2026-12-18"
+      ],
+      "status": "learning",
+      "ease_factor": 2.25,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-19",
+      "domain_tags": [
+        "DMA",
+        "daily",
+        "workplace"
+      ]
+    },
+    {
+      "id": "w_protagonist",
+      "type": "word",
+      "term": "protagonist",
+      "phonetic": "/prəʊˈtæɡənɪst/",
+      "pos": "n.",
+      "meaning_zh": "（故事/戏剧的）主角、主人公；主要倡导者",
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "lesson_dates": [
+        "2026-12-18"
+      ],
+      "status": "learning",
+      "ease_factor": 2.25,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-19",
+      "domain_tags": [
+        "comic",
+        "general"
+      ]
+    }
+  ]
+}
