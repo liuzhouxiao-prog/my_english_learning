@@ -3,7 +3,7 @@ schema_version: "1.0.0"
 guide_type: "visual_guide"
 user_id: "default_user"
 card_id: "default"
-source_card_sha256: "5cb0f1d6ebd437ab9cf6b4569b0aadaf21aaff05d95fe38b1790fb929bfecebe"
+source_card_sha256: "6f4de46c8ebda8e013c80387e4a112c3e3ddb513867bb091a3c43de8dcab9de9"
 confirmed_by_user: true
 compiled_at: "2026-12-18T09:05:30Z"
 ---

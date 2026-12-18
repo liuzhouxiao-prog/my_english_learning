@@ -1,12 +1,12 @@
 # Daily English Comic — Cumulative Review Handbook
 
-> Generated at `2026-12-18T09:03:09Z`
+> Generated at `2026-12-18T09:30:51Z`
 
 ## Learning Snapshot (学习进度总览)
 
 - **Total Lessons**: 1 (Check-ins recorded: 1)
-- **Total Vocabulary / Phrases / Patterns**: 13 (Words: 7, Phrases: 4, Patterns: 2)
-- **Mastery Rate**: 0.0% (Mastered: 0, Learning: 3, Fuzzy: 10, New: 0)
+- **Total Vocabulary / Phrases / Patterns**: 16 (Words: 8, Phrases: 6, Patterns: 2)
+- **Mastery Rate**: 0.0% (Mastered: 0, Learning: 6, Fuzzy: 10, New: 0)
 - **Current Streak**: 1 day(s) | **Difficulty Offset**: `-0.15`
 
 ---
@@ -25,12 +25,15 @@
   - *Hook / Tip*: 想象 DMA 煤球小怪掐住 AXI 数据管道的“喉咙（throat）”——不给放行，整条总线的吞吐量就被活生生 throttle（节流）了！
 - **[word] unravel** (`status=fuzzy`, `ease=2.35`, `next_review=2026-12-19`): 抽丝剥茧般解开（谜团/复杂问题）；（线结）拆开；（计划）瓦解
   - *Hook / Tip*: 把一团拧成死结的 DMA scatter-gather 描述符指针像解毛线团一样一根根 unravel（抽丝剥茧理顺）！
+- **[word] wrap-around** (`status=learning`, `ease=2.25`, `next_review=2026-12-19`): （指针/计数器/环形缓冲区）回绕、首尾翻转（动词 wrap around）
 - **[phrase] call it a day** (`status=fuzzy`, `ease=2.35`, `next_review=2026-12-19`): 今天就到这里；收工下班
   - *Hook / Tip*: 周五下午回归全绿，合上电脑跟同事击掌说一声 'Let's call it a day!'，瞬间解锁周末快乐！
+- **[phrase] lock up** (`status=learning`, `ease=2.25`, `next_review=2026-12-19`): （硬件/总线/通道/状态机）死锁、彻底卡死不动
 - **[phrase] out of the woods** (`status=fuzzy`, `ease=2.35`, `next_review=2026-12-19`): 脱离险境；渡过难关；走出困境
   - *Hook / Tip*: 熬过流片前最吓人的红色回归风暴，终于看到满屏绿灯——走出“Bug 密林（out of the woods）”啦！
 - **[phrase] pin down** (`status=fuzzy`, `ease=2.35`, `next_review=2026-12-19`): 精准锁定（根因、细节、时间）；把飘忽的问题钉死
   - *Hook / Tip*: 把屏幕里到处乱窜的 DMA 小怪用波形图钉狠狠 pin down（锁定按住），让它无处可逃！
+- **[phrase] right on** (`status=learning`, `ease=2.25`, `next_review=2026-12-19`): 偏偏就在……；恰好卡在（某时间点/边界位置）上
 - **[phrase] zip up** (`status=learning`, `ease=2.25`, `next_review=2026-12-19`): 拉上拉链；拉严实（口语 zip it 还可表闭嘴）
 - **[pattern] Correct me if I'm wrong, but ...** (`status=fuzzy`, `ease=2.35`, `next_review=2026-12-19`): 如果我说错了请纠正我，但……（职场高情商礼貌质疑、指正 Bug 或对齐 Spec 的黄金开场白）
   - *Hook / Tip*: ① 避免直译成中式生硬句 *You made a mistake here* 或过度卑微的 *Sorry, maybe I am stupid, but...*；② 注意 but 后面紧跟具体、客观的技术事实（如指针指向、信号时序），不要做人身评价。

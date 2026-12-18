@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-18T09:03:09Z",
+  "generated_at": "2026-12-18T09:30:51Z",
   "lessons": {
     "total_lessons": 1,
     "interactions_recorded": 1,
@@ -31,25 +31,25 @@
     "average_enjoyment_rating": 4.0
   },
   "vocabulary": {
-    "total_items": 13,
+    "total_items": 16,
     "counts_by_type": {
-      "word": 7,
-      "phrase": 4,
+      "word": 8,
+      "phrase": 6,
       "pattern": 2
     },
     "counts_by_status": {
       "new": 0,
-      "learning": 3,
+      "learning": 6,
       "fuzzy": 10,
       "mastered": 0
     },
     "mastery_rate": 0.0,
     "fuzzy_count": 10,
-    "average_ease_factor": 2.33
+    "average_ease_factor": 2.31
   },
   "profile": {
     "estimated_cefr": "B2-rusty",
-    "target_cefr": "B2+/C1-active",
+    "target_cefr": "B2-solid",
     "difficulty_offset": -0.15,
     "current_streak": 1,
     "last_lesson_date": "2026-12-18",

@@ -3,7 +3,7 @@ schema_version: "1.0.0"
 guide_type: "pedagogy_guide"
 user_id: "default_user"
 card_id: "default"
-source_card_sha256: "5cb0f1d6ebd437ab9cf6b4569b0aadaf21aaff05d95fe38b1790fb929bfecebe"
+source_card_sha256: "6f4de46c8ebda8e013c80387e4a112c3e3ddb513867bb091a3c43de8dcab9de9"
 confirmed_by_user: true
 compiled_at: "2026-12-18T09:05:30Z"
 ---
@@ -33,6 +33,13 @@ compiled_at: "2026-12-18T09:05:30Z"
   - **Gentle B2+/C1 Verification Stretch Gems (1–2 per lesson max while building `B2-solid`)**: `intermittent`, `throttle`, `culprit`, `unravel`, `mitigate`, `discrepancy`, `ambiguous`, `sanity-check`, `isolate`, `triage`, `reconcile`, `backfire`, `waive`, `overhaul`.
   - **Workplace & Everyday Phrasal Verbs / Idioms**: `zip up`, `call it a day`, `pin down`, `out of the woods`, `iron out`, `boil down to`, `hold off on`, `hit a snag`, `on the same page`, `get to the bottom of`, `walk someone through`, `circle back`, `push back on`, `narrow down`, `cut corners`, `in the nick of time`, `keep an eye on`, `catch up on`, `figure out`.
   - **Workplace & Spoken Sentence Patterns**: `Correct me if I'm wrong, but ...`, `Just to make sure we're on the same page, ...`, `To put it in plain terms, ...`, `Would it make sense to ... before ...?`, `It turns out that ...`, `What tripped us up was ...`, `Not that I'm blaming ..., but ...`, `No sooner had S + V-ed ... than ...`, `The last thing we need right now is ...`.
+
+### Chinese-Workplace Industry Idiom Rule (中文语境行业地道表达必讲原则)
+- **Context**: The learner works in a **Chinese-speaking IC verification team (`zh-CN` workplace)**. They deeply understand domestic IC engineering concepts (e.g., 死锁/卡死、指针回绕、冒烟测试、背压、非对齐突发、覆盖率收敛、拉波形), and know standard acronyms (`DMA`, `AXI`, `UVM`, `RTL`, `CRC`, `FIFO`), **but do NOT assume they already recognize idiomatic English hardware phrasing or spoken engineering slang**!
+- **Mandatory Rules for Every Lesson**:
+  1. **Promote Industry Idioms to First-Class Targets**: Actively allocate 1–2 daily `phrases` or `vocabulary` slots to authentic spoken semiconductor/engineering expressions (such as `lock up` 死锁卡死, `wrap-around` 指针/地址回绕, `smoke test` 冒烟测试, `on my bench` 在我本地环境, `back-to-back` 背靠背/连续, `green across the board` 全线飘绿, `right on [boundary]` 偏偏卡在某边界上, `corner case` 边界极端场景, `hang` 挂死, `sanity check` 基础冒烟/合理性检查, `sign-off` 签核).
+  2. **Explicit Chinese Engineering Mapping**: Always anchor each industry expression to the exact Chinese term used inside domestic IC teams (e.g. `ring wrap-around` = “环形缓冲区/指针回绕”) PLUS its literal English image/etymology so the bridge from Chinese work knowledge to spoken English is instant.
+  3. **No Silent Unexplained Slang in Background Dialogue**: Keep non-target background dialogue clear and accessible at B1/B2 level; never slip unexplained hardware idioms or tricky phrasal verbs into background lines without either making them a target item or glossing them clearly in the Chinese dialogue line and study notes!
 
 ---
 

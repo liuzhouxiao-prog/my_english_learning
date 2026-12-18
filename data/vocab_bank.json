@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-18T09:02:41Z",
+  "updated_at": "2026-12-18T09:30:50Z",
   "items": [
     {
       "id": "w_intermittent",
@@ -277,6 +277,74 @@
       "domain_tags": [
         "comic",
         "general"
+      ]
+    },
+    {
+      "id": "p_lock_up",
+      "type": "phrase",
+      "term": "lock up",
+      "phonetic": "/lɒk ʌp/",
+      "pos": "phr. v.",
+      "meaning_zh": "（硬件/总线/通道/状态机）死锁、彻底卡死不动",
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "lesson_dates": [
+        "2026-12-18"
+      ],
+      "status": "learning",
+      "ease_factor": 2.25,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-19",
+      "domain_tags": [
+        "DMA",
+        "ic_industry_idiom",
+        "workplace"
+      ]
+    },
+    {
+      "id": "w_wrap_around",
+      "type": "word",
+      "term": "wrap-around",
+      "phonetic": "/ˈræp əˌraʊnd/",
+      "pos": "n./v.",
+      "meaning_zh": "（指针/计数器/环形缓冲区）回绕、首尾翻转（动词 wrap around）",
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "lesson_dates": [
+        "2026-12-18"
+      ],
+      "status": "learning",
+      "ease_factor": 2.25,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-19",
+      "domain_tags": [
+        "DMA",
+        "ic_industry_idiom",
+        "workplace"
+      ]
+    },
+    {
+      "id": "p_right_on",
+      "type": "phrase",
+      "term": "right on",
+      "phonetic": "/raɪt ɒn/",
+      "pos": "adv. phr.",
+      "meaning_zh": "偏偏就在……；恰好卡在（某时间点/边界位置）上",
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "lesson_dates": [
+        "2026-12-18"
+      ],
+      "status": "learning",
+      "ease_factor": 2.25,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-19",
+      "domain_tags": [
+        "spoken",
+        "workplace"
       ]
     }
   ]

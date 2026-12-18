@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-18T09:03:09Z",
-  "total_items": 13,
+  "generated_at": "2026-12-18T09:30:51Z",
+  "total_items": 16,
   "counts_by_type": {
-    "word": 7,
-    "phrase": 4,
+    "word": 8,
+    "phrase": 6,
     "pattern": 2
   },
   "counts_by_status": {
     "new": 0,
-    "learning": 3,
+    "learning": 6,
     "fuzzy": 10,
     "mastered": 0
   },
@@ -563,6 +563,46 @@
       ]
     },
     {
+      "id": "w_wrap_around",
+      "type": "word",
+      "term": "wrap-around",
+      "phonetic": "/ˈræp əˌraʊnd/",
+      "pos": "n./v.",
+      "cefr": "",
+      "meaning_zh": "（指针/计数器/环形缓冲区）回绕、首尾翻转（动词 wrap around）",
+      "meaning_en": "",
+      "roots": [],
+      "etymology": "",
+      "memory_hook": "",
+      "derivatives": [],
+      "nuance_compare": "",
+      "literal_vs_idiomatic": "",
+      "etymology_or_origin": "",
+      "register": "",
+      "synonyms_or_variants": [],
+      "function_zh": "",
+      "structure_breakdown": "",
+      "usage_notes": "",
+      "common_pitfalls_zh": "",
+      "extra_examples": [],
+      "status": "learning",
+      "ease_factor": 2.25,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-19",
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "lesson_dates": [
+        "2026-12-18"
+      ],
+      "domain_tags": [
+        "DMA",
+        "ic_industry_idiom",
+        "workplace"
+      ],
+      "lesson_appearances": []
+    },
+    {
       "id": "p_call_it_a_day",
       "type": "phrase",
       "term": "call it a day",
@@ -639,6 +679,46 @@
           ]
         }
       ]
+    },
+    {
+      "id": "p_lock_up",
+      "type": "phrase",
+      "term": "lock up",
+      "phonetic": "/lɒk ʌp/",
+      "pos": "phr. v.",
+      "cefr": "",
+      "meaning_zh": "（硬件/总线/通道/状态机）死锁、彻底卡死不动",
+      "meaning_en": "",
+      "roots": [],
+      "etymology": "",
+      "memory_hook": "",
+      "derivatives": [],
+      "nuance_compare": "",
+      "literal_vs_idiomatic": "",
+      "etymology_or_origin": "",
+      "register": "",
+      "synonyms_or_variants": [],
+      "function_zh": "",
+      "structure_breakdown": "",
+      "usage_notes": "",
+      "common_pitfalls_zh": "",
+      "extra_examples": [],
+      "status": "learning",
+      "ease_factor": 2.25,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-19",
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "lesson_dates": [
+        "2026-12-18"
+      ],
+      "domain_tags": [
+        "DMA",
+        "ic_industry_idiom",
+        "workplace"
+      ],
+      "lesson_appearances": []
     },
     {
       "id": "p_out_of_the_woods",
@@ -781,6 +861,45 @@
           ]
         }
       ]
+    },
+    {
+      "id": "p_right_on",
+      "type": "phrase",
+      "term": "right on",
+      "phonetic": "/raɪt ɒn/",
+      "pos": "adv. phr.",
+      "cefr": "",
+      "meaning_zh": "偏偏就在……；恰好卡在（某时间点/边界位置）上",
+      "meaning_en": "",
+      "roots": [],
+      "etymology": "",
+      "memory_hook": "",
+      "derivatives": [],
+      "nuance_compare": "",
+      "literal_vs_idiomatic": "",
+      "etymology_or_origin": "",
+      "register": "",
+      "synonyms_or_variants": [],
+      "function_zh": "",
+      "structure_breakdown": "",
+      "usage_notes": "",
+      "common_pitfalls_zh": "",
+      "extra_examples": [],
+      "status": "learning",
+      "ease_factor": 2.25,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-19",
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "lesson_dates": [
+        "2026-12-18"
+      ],
+      "domain_tags": [
+        "spoken",
+        "workplace"
+      ],
+      "lesson_appearances": []
     },
     {
       "id": "p_zip_up",

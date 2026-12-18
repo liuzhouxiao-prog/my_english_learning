@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "user_id": "default_user",
   "active_card": "profile/cards/default.md",
-  "card_sha256": "5cb0f1d6ebd437ab9cf6b4569b0aadaf21aaff05d95fe38b1790fb929bfecebe",
+  "card_sha256": "6f4de46c8ebda8e013c80387e4a112c3e3ddb513867bb091a3c43de8dcab9de9",
   "card_confirmed": true,
   "confirmed_at": "2026-12-18T09:05:54Z",
   "cast_sheet_locked": true,
@@ -11,7 +11,7 @@
     "pedagogy_guide": "profile/guides/default_user/pedagogy_guide.md",
     "cast_sheet": "assets/characters/default_user/cast_sheet.png"
   },
-  "updated_at": "2026-12-18T09:05:54Z",
+  "updated_at": "2026-12-18T09:29:50Z",
   "english_level": {
     "baseline_exam": "CET-6 ~480 (5 years ago)",
     "estimated_cefr": "B2-rusty",
@@ -115,7 +115,7 @@
       "Switching from Friday DMA debug to toddler bedtime negotiations with PhD wife and Grandma acting as the household arbiter",
       "Keeping a tiny green plush dinosaur perched on top of the left verification monitor as a heartwarming family Easter egg"
     ],
-    "extra_notes": "Work scenes heavily favor daily semiconductor/IC verification English communication (work:life ≈ 5:1). Lock faces on cast_sheet.png for 7 core humans (dv_lead, rtl_colleague, protagonist, wife, son, grandma, low-presence warm grandpa) plus the family British Shorthair blue-and-white cat; all other occasional coworkers (SoC architect, firmware, QA, intern, PM) should be unpinned random guest characters per episode. Keep grandpa rarely appearing and always portrayed gently and respectfully (never joking about illness). Skip overly basic CET-4 words and archaic GRE words; focus on high-leverage B2+/C1 idiomatic workplace and spoken expressions with verified Latin/Greek/Old English word roots and cognate extensions."
+    "extra_notes": "Work scenes heavily favor daily semiconductor/IC verification English communication (work:life ≈ 5:1). IMPORTANT — Chinese-language workplace context: I work in a Chinese-speaking IC team, so I know the Chinese engineering concepts well (e.g., 死锁/卡死, 指针回绕, 冒烟测试, 背压, 覆盖率收敛), but do NOT assume I already know their idiomatic English expressions (such as 'lock up', 'ring wrap-around', 'smoke test', 'on my bench', 'back-to-back bursts', 'green across the board'). Always explain idiomatic semiconductor/hardware English expressions clearly with their exact Chinese engineering equivalents—promote high-value industry idioms into daily target slots, and avoid dropping unexplained industry slang into background dialogue. Lock faces on cast_sheet.png for 7 core humans (dv_lead, rtl_colleague, protagonist, wife, son, grandma, low-presence warm grandpa) plus the family British Shorthair blue-and-white cat; all other occasional coworkers (SoC architect, firmware, QA, intern, PM) should be unpinned random guest characters per episode. Keep grandpa rarely appearing and always portrayed gently and respectfully (never joking about illness). Focus on solid B2 workplace & spoken expressions with verified Latin/Greek/Old English word roots and cognate extensions."
   },
   "stats": {
     "total_lessons": 1,
