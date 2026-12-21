@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-21T02:05:57Z",
+  "updated_at": "2026-12-21T02:49:44Z",
   "items": [
     {
       "id": "w_intermittent",
@@ -120,11 +120,11 @@
         "2026-12-18",
         "2026-12-21"
       ],
-      "status": "fuzzy",
-      "ease_factor": 2.35,
-      "interval_days": 1,
-      "repetitions": 0,
-      "next_review_date": "2026-12-19",
+      "status": "learning",
+      "ease_factor": 2.4,
+      "interval_days": 3,
+      "repetitions": 1,
+      "next_review_date": "2026-12-24",
       "domain_tags": [
         "DMA",
         "Video"
@@ -164,11 +164,11 @@
         "2026-12-18",
         "2026-12-21"
       ],
-      "status": "fuzzy",
-      "ease_factor": 2.35,
-      "interval_days": 1,
-      "repetitions": 0,
-      "next_review_date": "2026-12-19",
+      "status": "learning",
+      "ease_factor": 2.4,
+      "interval_days": 3,
+      "repetitions": 1,
+      "next_review_date": "2026-12-24",
       "domain_tags": [
         "DMA",
         "Video"
@@ -363,11 +363,11 @@
       "lesson_dates": [
         "2026-12-21"
       ],
-      "status": "new",
-      "ease_factor": 2.5,
-      "interval_days": 1,
-      "repetitions": 0,
-      "next_review_date": "2026-12-22",
+      "status": "learning",
+      "ease_factor": 2.55,
+      "interval_days": 3,
+      "repetitions": 1,
+      "next_review_date": "2026-12-24",
       "domain_tags": [
         "Video"
       ]
@@ -384,11 +384,11 @@
       "lesson_dates": [
         "2026-12-21"
       ],
-      "status": "new",
-      "ease_factor": 2.5,
-      "interval_days": 1,
-      "repetitions": 0,
-      "next_review_date": "2026-12-22",
+      "status": "learning",
+      "ease_factor": 2.55,
+      "interval_days": 3,
+      "repetitions": 1,
+      "next_review_date": "2026-12-24",
       "domain_tags": [
         "Video"
       ]
@@ -405,11 +405,11 @@
       "lesson_dates": [
         "2026-12-21"
       ],
-      "status": "new",
-      "ease_factor": 2.5,
-      "interval_days": 1,
-      "repetitions": 0,
-      "next_review_date": "2026-12-22",
+      "status": "learning",
+      "ease_factor": 2.55,
+      "interval_days": 3,
+      "repetitions": 1,
+      "next_review_date": "2026-12-24",
       "domain_tags": [
         "Video"
       ]
@@ -426,11 +426,11 @@
       "lesson_dates": [
         "2026-12-21"
       ],
-      "status": "new",
-      "ease_factor": 2.5,
-      "interval_days": 1,
-      "repetitions": 0,
-      "next_review_date": "2026-12-22",
+      "status": "learning",
+      "ease_factor": 2.55,
+      "interval_days": 3,
+      "repetitions": 1,
+      "next_review_date": "2026-12-24",
       "domain_tags": [
         "Video"
       ]
@@ -447,11 +447,11 @@
       "lesson_dates": [
         "2026-12-21"
       ],
-      "status": "new",
-      "ease_factor": 2.5,
-      "interval_days": 1,
-      "repetitions": 0,
-      "next_review_date": "2026-12-22",
+      "status": "learning",
+      "ease_factor": 2.55,
+      "interval_days": 3,
+      "repetitions": 1,
+      "next_review_date": "2026-12-24",
       "domain_tags": [
         "Video"
       ]
@@ -468,11 +468,11 @@
       "lesson_dates": [
         "2026-12-21"
       ],
-      "status": "new",
-      "ease_factor": 2.5,
-      "interval_days": 1,
-      "repetitions": 0,
-      "next_review_date": "2026-12-22",
+      "status": "learning",
+      "ease_factor": 2.55,
+      "interval_days": 3,
+      "repetitions": 1,
+      "next_review_date": "2026-12-24",
       "domain_tags": [
         "Video"
       ]
@@ -489,11 +489,11 @@
       "lesson_dates": [
         "2026-12-21"
       ],
-      "status": "new",
-      "ease_factor": 2.5,
-      "interval_days": 1,
-      "repetitions": 0,
-      "next_review_date": "2026-12-22",
+      "status": "learning",
+      "ease_factor": 2.55,
+      "interval_days": 3,
+      "repetitions": 1,
+      "next_review_date": "2026-12-24",
       "domain_tags": [
         "Video"
       ]
@@ -510,11 +510,11 @@
       "lesson_dates": [
         "2026-12-21"
       ],
-      "status": "new",
-      "ease_factor": 2.5,
-      "interval_days": 1,
-      "repetitions": 0,
-      "next_review_date": "2026-12-22",
+      "status": "learning",
+      "ease_factor": 2.55,
+      "interval_days": 3,
+      "repetitions": 1,
+      "next_review_date": "2026-12-24",
       "domain_tags": [
         "Video"
       ]
@@ -531,11 +531,11 @@
       "lesson_dates": [
         "2026-12-21"
       ],
-      "status": "new",
-      "ease_factor": 2.5,
-      "interval_days": 1,
-      "repetitions": 0,
-      "next_review_date": "2026-12-22",
+      "status": "learning",
+      "ease_factor": 2.55,
+      "interval_days": 3,
+      "repetitions": 1,
+      "next_review_date": "2026-12-24",
       "domain_tags": [
         "Video"
       ]
@@ -552,11 +552,11 @@
       "lesson_dates": [
         "2026-12-21"
       ],
-      "status": "new",
-      "ease_factor": 2.5,
-      "interval_days": 1,
-      "repetitions": 0,
-      "next_review_date": "2026-12-22",
+      "status": "learning",
+      "ease_factor": 2.55,
+      "interval_days": 3,
+      "repetitions": 1,
+      "next_review_date": "2026-12-24",
       "domain_tags": [
         "Video"
       ]

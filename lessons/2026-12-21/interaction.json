@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0.0",
+  "lesson_id": "lesson-2026-12-21",
+  "date": "2026-12-21",
+  "recorded_at": "2026-12-21T02:49:00Z",
+  "difficulty_rating": "just_right",
+  "enjoyment_rating": 5,
+  "humor_feedback": "下调到 B2-solid 后难度刚好、5 分满分体验！",
+  "item_ratings": [
+    {
+      "id": "w_mismatch",
+      "term": "mismatch",
+      "type": "word",
+      "status": "known"
+    },
+    {
+      "id": "w_reproduce",
+      "term": "reproduce",
+      "type": "word",
+      "status": "known"
+    },
+    {
+      "id": "w_glitch",
+      "term": "glitch",
+      "type": "word",
+      "status": "known"
+    },
+    {
+      "id": "w_discrepancy",
+      "term": "discrepancy",
+      "type": "word",
+      "status": "known"
+    },
+    {
+      "id": "w_workaround",
+      "term": "workaround",
+      "type": "word",
+      "status": "known"
+    },
+    {
+      "id": "p_sanity_check",
+      "term": "sanity check",
+      "type": "phrase",
+      "status": "known"
+    },
+    {
+      "id": "p_on_my_bench",
+      "term": "on my bench",
+      "type": "phrase",
+      "status": "known"
+    },
+    {
+      "id": "p_on_the_same_page",
+      "term": "on the same page",
+      "type": "phrase",
+      "status": "known"
+    },
+    {
+      "id": "p_call_it_a_day",
+      "term": "call it a day",
+      "type": "phrase",
+      "status": "known"
+    },
+    {
+      "id": "p_out_of_the_woods",
+      "term": "out of the woods",
+      "type": "phrase",
+      "status": "known"
+    },
+    {
+      "id": "s_just_to_make_sure",
+      "term": "Just to make sure we're on the same page, ...",
+      "type": "pattern",
+      "status": "known"
+    },
+    {
+      "id": "s_it_turns_out_that",
+      "term": "It turns out that ...",
+      "type": "pattern",
+      "status": "known"
+    }
+  ],
+  "user_sentences": [],
+  "free_notes": "用户一句话超轻量打卡：“今天下调到 B2 后难度刚好、5 分！”。未额外标出模糊/生疏词项，按规则透明将今日全部 12 项（含 2 个 SRS 复习短语）标为 known 并进入 3 天巩固周期；如用户后续补充个别 fuzzy 项或造句可随时更新。",
+  "persona_update_requests": [],
+  "proposal_decisions": [],
+  "auto_soft_updates": [],
+  "profile_adjustments_applied": {
+    "applied_at": "2026-12-21T02:49:44Z",
+    "difficulty_offset_before": -0.15,
+    "difficulty_offset_after": -0.1,
+    "difficulty_offset_delta": 0.05,
+    "srs_items_updated": 12,
+    "srs_summary": {
+      "mastered": 0,
+      "known": 12,
+      "fuzzy": 0,
+      "unfamiliar": 0
+    },
+    "error_tags_recorded": [],
+    "weak_patterns_added": [],
+    "weak_patterns_resolved": [],
+    "streak_before": 1,
+    "streak_after": 1,
+    "persona_updates_applied": [],
+    "proposals_reviewed": [],
+    "auto_soft_updates_applied": []
+  }
+}

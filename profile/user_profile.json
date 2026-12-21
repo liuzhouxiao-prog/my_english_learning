@@ -11,12 +11,12 @@
     "pedagogy_guide": "profile/guides/default_user/pedagogy_guide.md",
     "cast_sheet": "assets/characters/default_user/cast_sheet.png"
   },
-  "updated_at": "2026-12-21T02:05:57Z",
+  "updated_at": "2026-12-21T02:49:44Z",
   "english_level": {
     "baseline_exam": "CET-6 ~480 (5 years ago)",
     "estimated_cefr": "B2-rusty",
     "target_cefr": "B2-solid",
-    "difficulty_offset": -0.15,
+    "difficulty_offset": -0.1,
     "vocabulary_focus": [
       "semiconductor_daily_english",
       "ic_verification_workplace",
@@ -119,9 +119,9 @@
   },
   "stats": {
     "total_lessons": 2,
-    "total_interactions": 1,
+    "total_interactions": 2,
     "current_streak": 1,
     "last_lesson_date": "2026-12-21",
-    "last_interaction_date": "2026-12-18"
+    "last_interaction_date": "2026-12-21"
   }
 }
