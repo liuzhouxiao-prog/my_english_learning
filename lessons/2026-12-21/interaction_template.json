@@ -1,0 +1,115 @@
+{
+  "schema_version": "1.0.0",
+  "lesson_id": "lesson-2026-12-21",
+  "date": "2026-12-21",
+  "recorded_at": "",
+  "difficulty_rating": "",
+  "enjoyment_rating": null,
+  "humor_feedback": "",
+  "item_ratings": [
+    {
+      "id": "w_mismatch",
+      "term": "mismatch",
+      "type": "word",
+      "status": ""
+    },
+    {
+      "id": "w_reproduce",
+      "term": "reproduce",
+      "type": "word",
+      "status": ""
+    },
+    {
+      "id": "w_glitch",
+      "term": "glitch",
+      "type": "word",
+      "status": ""
+    },
+    {
+      "id": "w_discrepancy",
+      "term": "discrepancy",
+      "type": "word",
+      "status": ""
+    },
+    {
+      "id": "w_workaround",
+      "term": "workaround",
+      "type": "word",
+      "status": ""
+    },
+    {
+      "id": "p_sanity_check",
+      "term": "sanity check",
+      "type": "phrase",
+      "status": ""
+    },
+    {
+      "id": "p_on_my_bench",
+      "term": "on my bench",
+      "type": "phrase",
+      "status": ""
+    },
+    {
+      "id": "p_on_the_same_page",
+      "term": "on the same page",
+      "type": "phrase",
+      "status": ""
+    },
+    {
+      "id": "p_call_it_a_day",
+      "term": "call it a day",
+      "type": "phrase",
+      "status": ""
+    },
+    {
+      "id": "p_out_of_the_woods",
+      "term": "out of the woods",
+      "type": "phrase",
+      "status": ""
+    },
+    {
+      "id": "s_just_to_make_sure",
+      "term": "Just to make sure we're on the same page, ...",
+      "type": "pattern",
+      "status": ""
+    },
+    {
+      "id": "s_it_turns_out_that",
+      "term": "It turns out that ...",
+      "type": "pattern",
+      "status": ""
+    }
+  ],
+  "user_sentences": [
+    {
+      "prompt_id": "chk_01_comprehension",
+      "target_ids": [
+        "p_sanity_check",
+        "p_on_my_bench"
+      ],
+      "user_text": "",
+      "agent_feedback_zh": "",
+      "corrected_en": "",
+      "error_tags": []
+    },
+    {
+      "prompt_id": "chk_02_sentence",
+      "target_ids": [
+        "w_mismatch",
+        "w_reproduce",
+        "w_workaround",
+        "s_just_to_make_sure",
+        "s_it_turns_out_that"
+      ],
+      "user_text": "",
+      "agent_feedback_zh": "",
+      "corrected_en": "",
+      "error_tags": []
+    }
+  ],
+  "free_notes": "",
+  "persona_update_requests": [],
+  "proposal_decisions": [],
+  "auto_soft_updates": [],
+  "profile_adjustments_applied": {}
+}

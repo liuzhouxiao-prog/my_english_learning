@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Picasso on the Monday Display Pipeline | 2026-12-21</title>
+  <style>
+    :root {
+      --parchment: #f8f3e6;
+      --parchment-deep: #efe6d2;
+      --paper: #fffdf7;
+      --border: #dfd2b5;
+      --ink: #2c2a25;
+      --muted: #6c6354;
+      --sage: #3b6954;
+      --sage-soft: #e6f0ea;
+      --amber: #c47427;
+      --amber-soft: #fdf0db;
+      --sky: #376584;
+      --sky-soft: #e5eff6;
+      --rose: #b4534a;
+      --rose-soft: #fceae7;
+      --shadow: 0 8px 24px rgba(56, 44, 24, 0.08);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #fdfaf2 0%, var(--parchment) 65%, var(--parchment-deep) 100%);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+    .hero {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    h1 {
+      margin: 0 0 4px;
+      font-family: Georgia, "Times New Roman", "Songti SC", serif;
+      font-size: clamp(1.45rem, 2.8vw, 2.05rem);
+      color: #233b30;
+      line-height: 1.25;
+    }
+    .subtitle {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+      color: var(--amber);
+      font-weight: 600;
+    }
+    .summary-zh {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .cast-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .badge-date { background: var(--sage); color: #fff; }
+    .badge-cat { background: var(--amber-soft); color: var(--amber); border-color: #ecd1a4; }
+    .badge-domain { background: var(--sage-soft); color: var(--sage); border-color: #c7dfd0; }
+    .badge-cefr { background: var(--sky-soft); color: var(--sky); border-color: #c5d9e8; }
+    .badge-style { background: #f3ece0; color: var(--muted); border-color: var(--border); }
+    .badge-review { background: var(--rose-soft); color: var(--rose); border-color: #ecc5c0; }
+    .badge-panel { background: #f3ede0; color: #5b5243; border-color: var(--border); }
+    .badge-phrase { background: var(--amber-soft); color: var(--amber); }
+    .badge-pattern { background: var(--sky-soft); color: var(--sky); }
+    .chip-muted {
+      display: inline-block;
+      background: #f4eee1;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 1px 9px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(248, 243, 230, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 14px rgba(56, 44, 24, 0.06);
+    }
+    .tabs, .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .tab-btn, .ctrl-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--ink);
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover, .ctrl-btn:hover {
+      border-color: var(--sage);
+      background: var(--sage-soft);
+    }
+    .tab-btn.is-active {
+      background: var(--sage);
+      color: #fff;
+      border-color: var(--sage);
+    }
+    .ctrl-btn.is-active {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: var(--amber);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.is-active { display: block; }
+    .flip-pager {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+    }
+    body.mode-flip .flip-pager { display: flex; }
+    body.mode-flip .panel-card { display: none; }
+    body.mode-flip .panel-card.is-active-page { display: block; }
+    body.hide-zh .zh-line { display: none !important; }
+    .panel-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px 18px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .panel-num {
+      font-weight: 700;
+      color: var(--sage);
+      letter-spacing: 0.03em;
+    }
+    .panel-frame {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #efe7d6;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .panel-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .narration-box {
+      background: #f7f0df;
+      border-left: 4px solid var(--amber);
+      border-radius: 0 10px 10px 0;
+      padding: 9px 14px;
+      margin-bottom: 12px;
+    }
+    .narr-en { margin: 0; font-style: italic; font-size: 0.95rem; color: #3c3428; }
+    .narr-zh { margin: 3px 0 0; font-size: 0.88rem; color: var(--muted); }
+    .dialogue-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 10px 12px;
+      background: #fcfaf3;
+      border: 1px solid #ece2cc;
+      border-radius: 12px;
+      margin-bottom: 8px;
+    }
+    .speaker-badge {
+      flex: 0 0 auto;
+      background: var(--sage-soft);
+      color: var(--sage);
+      border: 1px solid #c7dfd0;
+      border-radius: 8px;
+      padding: 2px 9px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .dialogue-body { flex: 1; min-width: 0; }
+    .dlg-en { margin: 0; font-size: 1.02rem; }
+    .dlg-zh { margin: 4px 0 0; font-size: 0.9rem; color: var(--muted); }
+    .target-inline {
+      appearance: none;
+      border: none;
+      border-bottom: 2px solid var(--amber);
+      background: var(--amber-soft);
+      color: #6b390c;
+      font: inherit;
+      font-weight: 700;
+      padding: 0 4px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .target-inline.type-phrase {
+      background: var(--sage-soft);
+      border-bottom-color: var(--sage);
+      color: #1f4c37;
+    }
+    .target-inline:hover { filter: brightness(0.95); }
+    .target-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .target-pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      display: inline-flex;
+      gap: 5px;
+      align-items: center;
+    }
+    .target-pill.type-word { border-color: #e6c696; background: #fff8eb; }
+    .target-pill.type-phrase { border-color: #bed9c9; background: #f3faf5; }
+    .target-pill.type-pattern { border-color: #bdd4e5; background: #f2f8fc; }
+    .target-pill:hover { transform: translateY(-1px); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+    .pill-kind {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      opacity: 0.72;
+    }
+    .section-title {
+      font-family: Georgia, "Songti SC", serif;
+      color: #233b30;
+      margin: 22px 0 12px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 6px;
+    }
+    .note-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .note-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .note-card-head h3 { margin: 0; font-size: 1.2rem; color: #22382e; }
+    .ipa { font-weight: 400; color: var(--muted); font-size: 0.95rem; }
+    .pos-tag { font-size: 0.85rem; color: var(--amber); font-weight: 600; }
+    .note-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+    .meaning-main { margin: 0 0 10px; font-size: 1rem; }
+    .meaning-en { color: var(--muted); font-size: 0.92rem; }
+    .note-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin: 10px 0 12px;
+    }
+    .note-grid h4 { margin: 0 0 6px; font-size: 0.88rem; color: var(--sage); }
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      background: #faf6eb;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .mini-table td {
+      padding: 6px 8px;
+      border-bottom: 1px solid #eadfca;
+      vertical-align: top;
+    }
+    .note-line { margin: 8px 0; font-size: 0.93rem; }
+    .callout {
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 10px 0;
+      font-size: 0.92rem;
+    }
+    .callout-hook { background: var(--sage-soft); border-left: 4px solid var(--sage); }
+    .callout-pitfall { background: var(--rose-soft); border-left: 4px solid var(--rose); color: #5b221d; }
+    .variants-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 8px 0; font-size: 0.88rem; }
+    .ex-list { margin: 10px 0 0; padding-left: 18px; font-size: 0.92rem; }
+    .ex-list li { margin-bottom: 8px; }
+    .ex-zh { color: var(--muted); font-size: 0.86rem; }
+    .ctx-tag {
+      display: inline-block;
+      background: #efe7d4;
+      color: #5b5243;
+      border-radius: 6px;
+      padding: 0 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      margin-right: 4px;
+    }
+    .checkin-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .prompt-item {
+      background: #faf6eb;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+    }
+    .prompt-zh { margin: 5px 0 2px; font-weight: 600; font-size: 0.94rem; }
+    .prompt-en { margin: 0; font-style: italic; color: var(--muted); font-size: 0.88rem; }
+    .field-group { margin: 14px 0; }
+    .field-group label { display: block; font-weight: 700; margin-bottom: 6px; font-size: 0.92rem; color: #243b30; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #faf6eb;
+      color: var(--ink);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip-btn.is-selected {
+      background: var(--sage);
+      color: #fff;
+      border-color: var(--sage);
+    }
+    .stars-row { display: flex; gap: 6px; }
+    .star-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #faf6eb;
+      color: #cbbda0;
+      font-size: 1.35rem;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .star-btn.is-lit { color: #d9822b; background: var(--amber-soft); border-color: #e6be85; }
+    .rate-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px dashed #e6dac0;
+    }
+    .rate-term { font-weight: 600; font-size: 0.92rem; }
+    .rate-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+    textarea, input[type="text"] {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font: inherit;
+      font-size: 0.93rem;
+      background: #fffefb;
+      color: var(--ink);
+    }
+    .preview-box {
+      background: #f5efe0;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.95rem;
+      white-space: pre-wrap;
+      margin: 10px 0 12px;
+    }
+    .copy-btn {
+      appearance: none;
+      border: none;
+      background: var(--sage);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .copy-btn:hover { filter: brightness(1.06); }
+    .copy-toast { margin-left: 10px; font-size: 0.88rem; color: var(--sage); font-weight: 600; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 28, 18, 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.is-open { display: flex; }
+    .modal-dialog {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      max-width: 660px;
+      width: 100%;
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: 20px 22px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.28);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .modal-close {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #f6efe0;
+      border-radius: 8px;
+      padding: 4px 10px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    @media (max-width: 640px) {
+      .dialogue-row { flex-direction: column; gap: 4px; }
+      .nav-bar { padding: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-top">
+        <span class="badge badge-date">2026-12-21</span>
+        <span class="badge badge-cat">work</span>
+        <span class="badge badge-domain">Video</span>
+        <span class="badge badge-cefr">B2</span>
+        <span class="badge badge-style">Studio Ghibli</span>
+      </div>
+      <h1>Picasso on the Monday Display Pipeline</h1>
+      <p class="subtitle">周一显示流水线上的毕加索大展</p>
+      <p class="summary-zh">周一早上 9:15，RTL 搭档兑现周五承诺送来冰美式，两人趁 10 点视频显示演示前跑一轮基础冒烟检查（sanity check），结果屏幕上规整的测试彩条瞬间歪斜成抽象派“毕加索名画”！一只晶莹剔透的棱镜小狐狸精灵（video_imp）跃出屏幕，把青、品红、金三色胶片条抛得错位横飞。在验证 Lead 冷静的白板对齐下，三人跳过治标不治本的临时绕行方案，两分钟定位到行字节对齐计数多加了一个填充字节，彻底清零所有 mismatch，元气满满开启新一周！</p>
+      <div class="cast-row"><strong>Cast:</strong> <span class="chip-muted">protagonist</span><span class="chip-muted">rtl_colleague</span><span class="chip-muted">dv_lead</span><span class="chip-muted">video_imp</span></div>
+    </header>
+
+    <nav class="nav-bar" aria-label="Lesson Navigation">
+      <div class="tabs">
+        <button type="button" class="tab-btn is-active" data-tab="comic">📖 漫画阅读</button>
+        <button type="button" class="tab-btn" data-tab="notes">📚 词根词源笔记</button>
+        <button type="button" class="tab-btn" data-tab="checkin">⚡ 一句话打卡</button>
+      </div>
+      <div class="controls" id="comic-controls">
+        <button type="button" class="ctrl-btn is-active" id="btn-mode-scroll">连环滚动</button>
+        <button type="button" class="ctrl-btn" id="btn-mode-flip">翻页漫画</button>
+        <button type="button" class="ctrl-btn" id="btn-toggle-zh">隐藏中文</button>
+      </div>
+    </nav>
+
+    <section class="tab-panel is-active" id="tab-comic">
+      <div class="flip-pager" id="flip-pager">
+        <button type="button" class="ctrl-btn" id="btn-prev-panel">← 上一格</button>
+        <span id="flip-counter">Panel 1 / 8</span>
+        <button type="button" class="ctrl-btn" id="btn-next-panel">下一格 →</button>
+      </div>
+      <div id="panels-container">
+        <article class="panel-card is-active-page" data-panel-index="0" data-panel-number="1">  <div class="panel-head">    <span class="panel-num">Panel 1 / 8</span>    <span class="panel-hint">点击高亮词句查看词根词源</span>  </div>  <div class="panel-frame">    <img src="./images/panel_01.png" alt="Panel 1" loading="lazy">  </div>  <div class="narration-box"><p class="narr-en">Monday, 9:15 AM. Fresh iced coffee in hand, and a smooth Video display demo starts in forty-five minutes.</p><p class="narr-zh zh-line">周一上午 9:15。冰美式刚到手，离 10 点的视频显示流水线演示还有 45 分钟。</p></div>  <div class="dialogues-wrap"><div class="dialogue-row">  <span class="speaker-badge">rtl_colleague</span>  <div class="dialogue-body">    <p class="dlg-en">As promised from Friday—iced coffee on me! Ready for a quick <button type="button" class="target-inline type-phrase" data-tid="p_sanity_check" title="点击查看词根词源与例句">sanity check</button> before the Video demo?</p>    <p class="dlg-zh zh-line">兑现周五的承诺——今天冰美式我请客！准备好在视频演示前跑一轮快速冒烟检查了吗？</p>    <div class="target-pills"><button type="button" class="target-pill type-phrase" data-tid="p_sanity_check"><span class="pill-kind">phrase</span> sanity check</button></div>  </div></div><div class="dialogue-row">  <span class="speaker-badge">protagonist</span>  <div class="dialogue-body">    <p class="dlg-en">Best Monday gift ever! After we got to <button type="button" class="target-inline type-phrase" data-tid="p_call_it_a_day" title="点击查看词根词源与例句">call it a day</button> early on Friday, I have a good feeling about today.</p>    <p class="dlg-zh zh-line">这绝对是周一最棒的礼物！周五难得准点收工下班，我觉得今天也会顺顺利利的。</p>    <div class="target-pills"><button type="button" class="target-pill type-phrase" data-tid="p_call_it_a_day"><span class="pill-kind">phrase</span> call it a day · 复习</button></div>  </div></div></div></article><article class="panel-card" data-panel-index="1" data-panel-number="2">  <div class="panel-head">    <span class="panel-num">Panel 2 / 8</span>    <span class="panel-hint">点击高亮词句查看词根词源</span>  </div>  <div class="panel-frame">    <img src="./images/panel_02.png" alt="Panel 2" loading="lazy">  </div>  <div class="narration-box"><p class="narr-en">Five seconds into the test frame, the crisp color bars look like an abstract painting.</p><p class="narr-zh zh-line">测试帧刚跑了五秒，原本整齐的彩条画面突然变成了抽象画。</p></div>  <div class="dialogues-wrap"><div class="dialogue-row">  <span class="speaker-badge">protagonist</span>  <div class="dialogue-body">    <p class="dlg-en">Whoa—hold everything! Why is the display scoreboard showing a huge <button type="button" class="target-inline type-word" data-tid="w_mismatch" title="点击查看词根词源与例句">mismatch</button> on every single row?</p>    <p class="dlg-zh zh-line">哇——先停一下！为啥显示器的比对计分板每一行都在报大面积不匹配？</p>    <div class="target-pills"><button type="button" class="target-pill type-word" data-tid="w_mismatch"><span class="pill-kind">word</span> mismatch</button></div>  </div></div><div class="dialogue-row">  <span class="speaker-badge">rtl_colleague</span>  <div class="dialogue-body">    <p class="dlg-en">Huh? That&#x27;s weird—the Video output looked completely clean <button type="button" class="target-inline type-phrase" data-tid="p_on_my_bench" title="点击查看词根词源与例句">on my bench</button> five minutes ago!</p>    <p class="dlg-zh zh-line">咦？奇了怪了——五分钟前这视频输出在我自己本地环境里看着干干净净的呀！</p>    <div class="target-pills"><button type="button" class="target-pill type-phrase" data-tid="p_on_my_bench"><span class="pill-kind">phrase</span> on my bench</button></div>  </div></div></div></article><article class="panel-card" data-panel-index="2" data-panel-number="3">  <div class="panel-head">    <span class="panel-num">Panel 3 / 8</span>    <span class="panel-hint">点击高亮词句查看词根词源</span>  </div>  <div class="panel-frame">    <img src="./images/panel_03.png" alt="Panel 3" loading="lazy">  </div>  <div class="narration-box"><p class="narr-en">Every hardware engineer has a secret talent for renaming a bug as a feature.</p><p class="narr-zh zh-line">每位硬件工程师都有一项隐藏天赋：把 Bug 现场包装成新特性。</p></div>  <div class="dialogues-wrap"><div class="dialogue-row">  <span class="speaker-badge">rtl_colleague</span>  <div class="dialogue-body">    <p class="dlg-en">Maybe we just invented Picasso mode? Seriously though, can you <button type="button" class="target-inline type-word" data-tid="w_reproduce" title="点击查看词根词源与例句">reproduce</button> that display <button type="button" class="target-inline type-word" data-tid="w_glitch" title="点击查看词根词源与例句">glitch</button> with a smaller frame?</p>    <p class="dlg-zh zh-line">搞不好咱们刚发明了毕加索艺术模式？说正经的，你能用一张小尺寸画面复现这个显示小故障吗？</p>    <div class="target-pills"><button type="button" class="target-pill type-word" data-tid="w_reproduce"><span class="pill-kind">word</span> reproduce</button><button type="button" class="target-pill type-word" data-tid="w_glitch"><span class="pill-kind">word</span> glitch</button></div>  </div></div><div class="dialogue-row">  <span class="speaker-badge">protagonist</span>  <div class="dialogue-body">    <p class="dlg-en">Already running it—and yep, it fails every single time when the frame width is not a multiple of eight!</p>    <p class="dlg-zh zh-line">已经在跑啦——果然，只要画面宽度不是 8 的倍数，每次必现！</p>      </div></div></div></article><article class="panel-card" data-panel-index="3" data-panel-number="4">  <div class="panel-head">    <span class="panel-num">Panel 4 / 8</span>    <span class="panel-hint">点击高亮词句查看词根词源</span>  </div>  <div class="panel-frame">    <img src="./images/panel_04.png" alt="Panel 4" loading="lazy">  </div>  <div class="narration-box"><p class="narr-en">Inside the display pipeline, every pixel row is sliding one step too far to the right.</p><p class="narr-zh zh-line">显示流水线内部，每一行像素都在欢快地往右多滑了一格。</p></div>  <div class="dialogues-wrap"><div class="dialogue-row">  <span class="speaker-badge">protagonist</span>  <div class="dialogue-body">    <p class="dlg-en">Look at the waveform—each new line shifts by one extra pixel! No wonder the image looks sliced in half.</p>    <p class="dlg-zh zh-line">快看波形——每换新一行就多偏移一个像素！难怪画面看着像被斜着切开了一样。</p>      </div></div><div class="dialogue-row">  <span class="speaker-badge">rtl_colleague</span>  <div class="dialogue-body">    <p class="dlg-en">Wait, there&#x27;s a clear <button type="button" class="target-inline type-word" data-tid="w_discrepancy" title="点击查看词根词源与例句">discrepancy</button> between how your test and my RTL count the last byte of a row.</p>    <p class="dlg-zh zh-line">等等，你测试代码和我 RTL 在计算每行最后一个字节时，明显存在出入！</p>    <div class="target-pills"><button type="button" class="target-pill type-word" data-tid="w_discrepancy"><span class="pill-kind">word</span> discrepancy</button></div>  </div></div></div></article><article class="panel-card" data-panel-index="4" data-panel-number="5">  <div class="panel-head">    <span class="panel-num">Panel 5 / 8</span>    <span class="panel-hint">点击高亮词句查看词根词源</span>  </div>  <div class="panel-frame">    <img src="./images/panel_05.png" alt="Panel 5" loading="lazy">  </div>  <div class="narration-box"><p class="narr-en">Thirty minutes to demo time—time for a calm whiteboard check instead of guessing.</p><p class="narr-zh zh-line">离演示还剩半小时——与其瞎猜，不如上白板冷静对齐。</p></div>  <div class="dialogues-wrap"><div class="dialogue-row">  <span class="speaker-badge">dv_lead</span>  <div class="dialogue-body">    <p class="dlg-en">Good catch, team. Just to make sure we&#x27;re <button type="button" class="target-inline type-phrase" data-tid="p_on_the_same_page" title="点击查看词根词源与例句">on the same page</button>, is row alignment counted in pixels or in bytes?</p>    <p class="dlg-zh zh-line">抓得漂亮，伙计们。为了确保咱们理解完全一致，行对齐到底是按像素算还是按字节算？</p>    <div class="target-pills"><button type="button" class="target-pill type-pattern" data-tid="s_just_to_make_sure"><span class="pill-kind">pattern</span> Just to make sure we&#x27;re on the same page, ...</button><button type="button" class="target-pill type-phrase" data-tid="p_on_the_same_page"><span class="pill-kind">phrase</span> on the same page</button></div>  </div></div><div class="dialogue-row">  <span class="speaker-badge">protagonist</span>  <div class="dialogue-body">    <p class="dlg-en">The spec says bytes! And we aren&#x27;t <button type="button" class="target-inline type-phrase" data-tid="p_out_of_the_woods" title="点击查看词根词源与例句">out of the woods</button> yet—if we only change the demo width, the real bug stays hidden.</p>    <p class="dlg-zh zh-line">规范里写明是按字节算！而且咱们还没脱离险境呢——要是只临时改演示分辨率，真正的 Bug 就藏起来了。</p>    <div class="target-pills"><button type="button" class="target-pill type-phrase" data-tid="p_out_of_the_woods"><span class="pill-kind">phrase</span> out of the woods · 复习</button></div>  </div></div></div></article><article class="panel-card" data-panel-index="5" data-panel-number="6">  <div class="panel-head">    <span class="panel-num">Panel 6 / 8</span>    <span class="panel-hint">点击高亮词句查看词根词源</span>  </div>  <div class="panel-frame">    <img src="./images/panel_06.png" alt="Panel 6" loading="lazy">  </div>  <div class="narration-box"><p class="narr-en">Two minutes on the whiteboard beats two hours of staring at logs.</p><p class="narr-zh zh-line">白板上对齐两分钟，胜过埋头干瞪眼看两小时日志。</p></div>  <div class="dialogues-wrap"><div class="dialogue-row">  <span class="speaker-badge">rtl_colleague</span>  <div class="dialogue-body">    <p class="dlg-en">Aha! It turns out that my line counter added one extra padding byte at the end of every narrow row!</p>    <p class="dlg-zh zh-line">啊哈！查下来原来是我的行计数器在每一条窄行末尾多加了一个填充字节！</p>    <div class="target-pills"><button type="button" class="target-pill type-pattern" data-tid="s_it_turns_out_that"><span class="pill-kind">pattern</span> It turns out that ...</button></div>  </div></div><div class="dialogue-row">  <span class="speaker-badge">dv_lead</span>  <div class="dialogue-body">    <p class="dlg-en">Skip any quick <button type="button" class="target-inline type-word" data-tid="w_workaround" title="点击查看词根词源与例句">workaround</button>—fixing that one counter line properly is safer and takes two minutes.</p>    <p class="dlg-zh zh-line">别用什么临时绕行方案了——直接把那一行计数器逻辑老老实实修好更稳妥，两分钟就搞定。</p>    <div class="target-pills"><button type="button" class="target-pill type-word" data-tid="w_workaround"><span class="pill-kind">word</span> workaround</button></div>  </div></div></div></article><article class="panel-card" data-panel-index="6" data-panel-number="7">  <div class="panel-head">    <span class="panel-num">Panel 7 / 8</span>    <span class="panel-hint">点击高亮词句查看词根词源</span>  </div>  <div class="panel-frame">    <img src="./images/panel_07.png" alt="Panel 7" loading="lazy">  </div>  <div class="narration-box"><p class="narr-en">One clean line-counter fix, one fast rerun—and Picasso steps aside for crystal-clear color bars.</p><p class="narr-zh zh-line">改完那一行计数器逻辑、快速重跑一遍——毕加索退场，丝滑清晰的彩条准时上线。</p></div>  <div class="dialogues-wrap"><div class="dialogue-row">  <span class="speaker-badge">protagonist</span>  <div class="dialogue-body">    <p class="dlg-en">Zero <button type="button" class="target-inline type-word" data-tid="w_mismatch" title="点击查看词根词源与例句">mismatches</button> across every frame width—even the weird narrow ones!</p>    <p class="dlg-zh zh-line">所有画面宽度零不匹配——连那些奇葩窄分辨率都全过了！</p>    <div class="target-pills"><button type="button" class="target-pill type-word" data-tid="w_mismatch"><span class="pill-kind">word</span> mismatch</button></div>  </div></div><div class="dialogue-row">  <span class="speaker-badge">rtl_colleague</span>  <div class="dialogue-body">    <p class="dlg-en">Now we&#x27;re really <button type="button" class="target-inline type-phrase" data-tid="p_out_of_the_woods" title="点击查看词根词源与例句">out of the woods</button>! And everyone&#x27;s <button type="button" class="target-inline type-phrase" data-tid="p_on_the_same_page" title="点击查看词根词源与例句">on the same page</button> before the demo starts.</p>    <p class="dlg-zh zh-line">这下咱们才算真正脱离险境！而且演示开始前大家思路也完全对齐了。</p>    <div class="target-pills"><button type="button" class="target-pill type-phrase" data-tid="p_out_of_the_woods"><span class="pill-kind">phrase</span> out of the woods · 复习</button><button type="button" class="target-pill type-phrase" data-tid="p_on_the_same_page"><span class="pill-kind">phrase</span> on the same page</button></div>  </div></div></div></article><article class="panel-card" data-panel-index="7" data-panel-number="8">  <div class="panel-head">    <span class="panel-num">Panel 8 / 8</span>    <span class="panel-hint">点击高亮词句查看词根词源</span>  </div>  <div class="panel-frame">    <img src="./images/panel_08.png" alt="Panel 8" loading="lazy">  </div>  <div class="narration-box"><p class="narr-en">9:50 AM. Ten minutes to spare, spotless video output, and Monday is off to a great start.</p><p class="narr-zh zh-line">上午 9:50。还富余十分钟，视频画面一尘不染，这周一开局太稳了。</p></div>  <div class="dialogues-wrap"><div class="dialogue-row">  <span class="speaker-badge">dv_lead</span>  <div class="dialogue-body">    <p class="dlg-en">Great teamwork! One thorough <button type="button" class="target-inline type-phrase" data-tid="p_sanity_check" title="点击查看词根词源与例句">sanity check</button> saved the whole demo—let&#x27;s take a quick break before ten.</p>    <p class="dlg-zh zh-line">配合太棒了！一轮扎实的冒烟检查救了整场演示——十点前咱们先歇口气。</p>    <div class="target-pills"><button type="button" class="target-pill type-phrase" data-tid="p_sanity_check"><span class="pill-kind">phrase</span> sanity check</button></div>  </div></div><div class="dialogue-row">  <span class="speaker-badge">protagonist</span>  <div class="dialogue-body">    <p class="dlg-en">If the rest of the week goes this smoothly, we might actually <button type="button" class="target-inline type-phrase" data-tid="p_call_it_a_day" title="点击查看词根词源与例句">call it a day</button> on time again!</p>    <p class="dlg-zh zh-line">要是这周剩下几天都这么顺，咱们搞不好又能准点收工下班啦！</p>    <div class="target-pills"><button type="button" class="target-pill type-phrase" data-tid="p_call_it_a_day"><span class="pill-kind">phrase</span> call it a day · 复习</button></div>  </div></div></div></article>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="tab-notes">
+      <h2 class="section-title">1. Core Vocabulary (核心词汇 · 词根词源与同源派生)</h2>
+      <div class="note-card" id="note-w_mismatch">  <div class="note-card-head">    <h3>mismatch       <span class="ipa">/ˈmɪs.mætʃ/</span>       <span class="pos-tag">n./v.</span></h3>    <div class="note-badges"><span class="badge badge-cefr">B2</span>      <span class="badge badge-panel">P2, P7</span></div>  </div>  <p class="meaning-main"><strong>不匹配；对不上号；（验证比对中的）数据/信号不一致</strong> — <span class="meaning-en">A failure to correspond or match; in IC verification, a discrepancy between expected reference output and actual RTL output.</span></p>  <div class="note-grid">    <div><h4>🌱 词根词缀 (Word Roots)</h4><table class="mini-table"><tbody><tr><td><code>mis-</code></td><td>Old English prefix: wrongly, badly, astray（错误地、走偏地）</td></tr><tr><td><code>match</code></td><td>Old English gemæcca: mate, equal pair（成对的、相配之物）</td></tr></tbody></table></div>    <div><h4>🌿 同源派生词 (Cognates)</h4><table class="mini-table"><tbody><tr><td><strong>mismatched</strong></td><td><code>adj.</code></td><td>不配对的；错位的（如 mismatched widths 位宽不匹配）</td></tr><tr><td><strong>unmatched</strong></td><td><code>adj.</code></td><td>无与伦比的；未配对的</td></tr><tr><td><strong>matchup</strong></td><td><code>n.</code></td><td>配对；对决</td></tr><tr><td><strong>rematch</strong></td><td><code>n.</code></td><td>重赛；再战</td></tr></tbody></table></div>  </div>  <p class="note-line"><strong>📖 词源故事:</strong> 由古英语否定前缀 mis-（错、偏）与名词/动词 match（源自古英语 gemæcca，原指“成双成对的伴侣或势均力敌的对手”）组合而成，字面意为“配错了的一对”。在数字芯片验证（尤其是 UVM scoreboard、CRC、像素比对和总线宽度核对）里，它几乎是每天打开 log 看到频率最高的核心词之一。</p>  <div class="callout callout-hook"><strong>💡 记忆钩子:</strong> 联想 UVM scoreboard 的“连连看”——Reference Model 和 RTL 的像素本来应该严丝合缝成双配对（match），一旦多滑了一个字节，立刻弹出满屏红字 mismatch！</div>  <p class="note-line"><strong>⚖️ 近义辨析:</strong> 比起基础词 difference（笼统的“不同”）或 error（宽泛的“报错”），mismatch 精准表达“两份本应逐项对齐的东西对不上号”（比如 data mismatch、width mismatch、clock mismatch），在波形分析和写 Bug 单时最地道。</p>  <ul class="ex-list"><li><span class="ctx-tag">work</span> The scoreboard flagged a 1-byte data mismatch on the very last pixel of line 480.<div class="ex-zh">计分板在第 480 行的最后一个像素上标出了 1 字节的数据不匹配。</div></li><li><span class="ctx-tag">life</span> My son insisted on wearing mismatched dinosaur socks because he said each foot needed its own hero.<div class="ex-zh">儿子坚持要穿两只不配对的恐龙袜子，说左右脚各有各的英雄。</div></li></ul></div><div class="note-card" id="note-w_reproduce">  <div class="note-card-head">    <h3>reproduce       <span class="ipa">/ˌriː.prəˈdjuːs/</span>       <span class="pos-tag">v.</span></h3>    <div class="note-badges"><span class="badge badge-cefr">B2</span>      <span class="badge badge-panel">P3</span></div>  </div>  <p class="meaning-main"><strong>复现（Bug/故障）；再现；复制</strong> — <span class="meaning-en">To make a bug, error, or result happen again under controlled conditions so it can be investigated and fixed.</span></p>  <div class="note-grid">    <div><h4>🌱 词根词缀 (Word Roots)</h4><table class="mini-table"><tbody><tr><td><code>re-</code></td><td>Latin prefix: again, back（再次、重新）</td></tr><tr><td><code>pro-</code></td><td>Latin prefix: forward, forth（向前、出来）</td></tr><tr><td><code>duc / duct</code></td><td>Latin ducere: to lead, bring（引导、带出）</td></tr></tbody></table></div>    <div><h4>🌿 同源派生词 (Cognates)</h4><table class="mini-table"><tbody><tr><td><strong>reproducible</strong></td><td><code>adj.</code></td><td>可稳定复现的（如 a 100% reproducible failure）</td></tr><tr><td><strong>reproduction</strong></td><td><code>n.</code></td><td>复现步骤；复制品</td></tr><tr><td><strong>deduce</strong></td><td><code>v.</code></td><td>推断、演绎（de- 向下 + duc 引出结论）</td></tr><tr><td><strong>induce</strong></td><td><code>v.</code></td><td>诱发、引起（in- 向内 + duc 引发）</td></tr></tbody></table></div>  </div>  <p class="note-line"><strong>📖 词源故事:</strong> 源自拉丁语 producere（引出、带来），加上前缀 re-（再次），字面意思是“再次把它带出来”。在芯片前端验证与工程排错中，reproduce 专指“用同一套随机种子（seed）或更小、更快的定向测试把故障稳定复现出来”，是定位根因前最关键的一步。</p>  <div class="callout callout-hook"><strong>💡 记忆钩子:</strong> 抓住词根 duc（引导）：re + pro + duce = 把藏起来的 Bug 用同一个 seed “再次引出水面”！</div>  <p class="note-line"><strong>⚖️ 近义辨析:</strong> 国内工程师口语常误用中式直译 *make the bug happen again* 或 *repeat the bug*；地道英文技术协作中，“复现问题”一律用 reproduce the bug / failure（而 repeat 指重复动作本身，不强调重现故障现象）。</p>  <ul class="ex-list"><li><span class="ctx-tag">work</span> Can you reproduce this Ethernet packet drop with a smaller testbench so simulation runs faster?<div class="ex-zh">你能用更轻量一点的测试平台复现这个以太网丢包吗？这样仿真跑得更快。</div></li><li><span class="ctx-tag">life</span> I tried to reproduce Grandma&#x27;s crispy pan-fried dumplings, and the cat looked very skeptical.<div class="ex-zh">我试着复刻老妈做的脆皮煎饺，旁边蓝白猫一脸怀疑地盯着我。</div></li></ul></div><div class="note-card" id="note-w_glitch">  <div class="note-card-head">    <h3>glitch       <span class="ipa">/ɡlɪtʃ/</span>       <span class="pos-tag">n./v.</span></h3>    <div class="note-badges"><span class="badge badge-cefr">B2</span>      <span class="badge badge-panel">P3</span></div>  </div>  <p class="meaning-main"><strong>（硬件信号）毛刺；短暂异常故障；（视频/显示）花屏、跳帧小故障</strong> — <span class="meaning-en">A sudden, usually brief malfunction, visual artifact, or unwanted electrical pulse in a hardware or software system.</span></p>  <div class="note-grid">    <div><h4>🌱 词根词缀 (Word Roots)</h4><table class="mini-table"><tbody><tr><td><code>glitsh</code></td><td>Yiddish glitsh: a slippery place, a slip（打滑、溜了一下）</td></tr><tr><td><code>glitschen</code></td><td>Middle High German: to slide, glide（滑动，与英语 glide 同源）</td></tr></tbody></table></div>    <div><h4>🌿 同源派生词 (Cognates)</h4><table class="mini-table"><tbody><tr><td><strong>glitchy</strong></td><td><code>adj.</code></td><td>动不动卡顿/花屏/出小毛病的</td></tr><tr><td><strong>glitch-free</strong></td><td><code>adj.</code></td><td>无毛刺的（IC 面试高频词：glitch-free clock switch！）</td></tr><tr><td><strong>glide</strong></td><td><code>v.</code></td><td>平滑移动、滑行（同源词）</td></tr></tbody></table></div>  </div>  <p class="note-line"><strong>📖 词源故事:</strong> 源自意第绪语 glitsh（打滑、滑了一脚），追根溯源与中古高地德语 glitschen 及英语 glide（滑行）同源。20 世纪 60 年代由美国航天员约翰·格伦（John Glenn）在 NASA 水星计划中带火，用来形容电路里突如其来的电压“小毛刺”，后来成为半导体硬件（如 clock glitch 时钟毛刺、display glitch 画面故障）和日常口语中极高人气的词。</p>  <div class="callout callout-hook"><strong>💡 记忆钩子:</strong> 把 glitch 和同源词 glide（滑行）连在一起记：信号波形或视频像素本来平稳滑行，突然“脚底打滑（glitch）”闪了一下毛刺！</div>  <p class="note-line"><strong>⚖️ 近义辨析:</strong> 相对于通用词 bug（偏代码逻辑错误）或 crash（彻底崩溃死机），glitch 更有物理与画面感：在 IC 领域既指电平瞬态“毛刺”（timing/clock glitch），也指视频花屏、音频卡顿等“突然抽风的小故障”。</p>  <ul class="ex-list"><li><span class="ctx-tag">work</span> We need a glitch-free clock mux here so switching video modes won&#x27;t corrupt a frame.<div class="ex-zh">这里需要一个无毛刺时钟切换器，免得切换视频模式时把画面搞花。</div></li><li><span class="ctx-tag">work</span> There was a brief audio glitch on the call, so I asked the team to repeat the schedule.<div class="ex-zh">刚刚电话会议声音突然卡了一下，所以我请大家把排期再重复一遍。</div></li></ul></div><div class="note-card" id="note-w_discrepancy">  <div class="note-card-head">    <h3>discrepancy       <span class="ipa">/dɪˈskrep.ən.si/</span>       <span class="pos-tag">n.</span></h3>    <div class="note-badges"><span class="badge badge-cefr">B2+</span>      <span class="badge badge-panel">P4</span></div>  </div>  <p class="meaning-main"><strong>差异；出入；不一致（尤指本该一致的规范、数据或行为之间对不上）</strong> — <span class="meaning-en">An unexpected or illogical difference between two specifications, figures, or behaviors that ought to agree.</span></p>  <div class="note-grid">    <div><h4>🌱 词根词缀 (Word Roots)</h4><table class="mini-table"><tbody><tr><td><code>dis-</code></td><td>Latin prefix: apart, in different directions（分开、各异）</td></tr><tr><td><code>crep</code></td><td>Latin crepare: to rattle, creak, sound（发出声响、吱嘎作响）</td></tr><tr><td><code>-ancy</code></td><td>noun suffix: state or quality（名词后缀，表状态）</td></tr></tbody></table></div>    <div><h4>🌿 同源派生词 (Cognates)</h4><table class="mini-table"><tbody><tr><td><strong>discrepant</strong></td><td><code>adj.</code></td><td>有出入的；不一致的</td></tr><tr><td><strong>decrepit</strong></td><td><code>adj.</code></td><td>老旧破败的（原指走起来吱嘎作响的，同源词根 crep）</td></tr><tr><td><strong>crevice</strong></td><td><code>n.</code></td><td>细缝、裂隙（源自 crepare 啪地裂开，同源词）</td></tr></tbody></table></div>  </div>  <p class="note-line"><strong>📖 词源故事:</strong> 源自拉丁语 discrepantia（不和谐、分歧），由 dis-（分开）+ crepare（发出声响）构成，最初是个生动的音乐比喻——乐器合奏时“各响各的调、不合拍”。进入职场与工程英语后，专门指“Spec 文档和 RTL 代码、或两份报表之间出现了说不通的出入”。</p>  <div class="callout callout-hook"><strong>💡 记忆钩子:</strong> 想象验证工程师和 RTL 设计师对 Spec 时像两把没调准音的吉他“各弹各的调（dis + crep）”——发现 discrepancy，立刻拉到白板调音对齐！</div>  <p class="note-line"><strong>⚖️ 近义辨析:</strong> 普通词 difference 只是中性地说“两者不一样”（比如两杯咖啡口味不同）；discrepancy 则自带排查语气，专指“按理说必须完全一致的东西却出现了出入”（比如 spec discrepancy、counter discrepancy），汇报问题时比 difference 专业得多。</p>  <ul class="ex-list"><li><span class="ctx-tag">work</span> During testplan review, we spotted a small discrepancy between the register table and the prose description.<div class="ex-zh">在评审测试计划时，我们发现寄存器表格和文字描述之间有一处小出入。</div></li><li><span class="ctx-tag">life</span> My wife laughed when she caught a tiny discrepancy in my story about how many cookies our son ate.<div class="ex-zh">老婆一眼看出我汇报儿子吃了几块饼干时前后数字有出入，直接笑出声。</div></li></ul></div><div class="note-card" id="note-w_workaround">  <div class="note-card-head">    <h3>workaround       <span class="ipa">/ˈwɜːk.ə.raʊnd/</span>       <span class="pos-tag">n.</span></h3>    <div class="note-badges"><span class="badge badge-cefr">B2</span>      <span class="badge badge-panel">P6</span></div>  </div>  <p class="meaning-main"><strong>临时规避方案；绕行变通办法（不改根因、先绕开坑让系统跑通）</strong> — <span class="meaning-en">A temporary method or bypass for getting past a bug or limitation without yet fixing the underlying root cause.</span></p>  <div class="note-grid">    <div><h4>🌱 词根词缀 (Word Roots)</h4><table class="mini-table"><tbody><tr><td><code>work</code></td><td>Old English weorc: deed, action, labor（运作、处理，与希腊语 ergon/energy 同源）</td></tr><tr><td><code>around</code></td><td>a- (in/on) + round: bypassing an obstacle（绕着圈避开障碍）</td></tr></tbody></table></div>    <div><h4>🌿 同源派生词 (Cognates)</h4><table class="mini-table"><tbody><tr><td><strong>workable</strong></td><td><code>adj.</code></td><td>行得通的；可操作的</td></tr><tr><td><strong>workflow</strong></td><td><code>n.</code></td><td>工作流；流程</td></tr><tr><td><strong>framework</strong></td><td><code>n.</code></td><td>框架（如 UVM verification framework）</td></tr></tbody></table></div>  </div>  <p class="note-line"><strong>📖 词源故事:</strong> 20 世纪 60 年代诞生于工程与计算机领域的复合词，直接由动词短语 work around（绕过障碍继续干活）合并为名词 workaround。在半导体行业里非常实用——比如芯片流片后发现硬件小缺陷，固件团队往往会写一个软件 workaround 来“绕过”硬件坑；但在流片前，能根治就尽量不留 workaround。</p>  <div class="callout callout-hook"><strong>💡 记忆钩子:</strong> 路中间有个 Bug 大坑：拿铲子填平叫 fix（根治），先修条临时小路“绕着走（work + around）”叫 workaround！</div>  <p class="note-line"><strong>⚖️ 近义辨析:</strong> 不要把 workaround 和 solution / fix 混用：fix 是彻底解决根因（root-cause fix），workaround 明确带有“权宜之计、先绕过去应急”的含义，在 tape-out 决策和跨团队沟通中区分这两个词非常关键。</p>  <ul class="ex-list"><li><span class="ctx-tag">work</span> Firmware can add a temporary workaround for the bring-up board, while we put the clean fix into the next tape-out.<div class="ex-zh">固件可以先在调试板上加个临时规避方案，同时我们把彻底修复合进下一次流片。</div></li><li><span class="ctx-tag">life</span> When the toddler refused to brush his teeth, Grandma&#x27;s clever workaround was letting his plush T-Rex go first.<div class="ex-zh">儿子死活不肯刷牙时，奶奶的机智绕行方案是先让他的绿色小霸王龙刷一遍。</div></li></ul></div>
+      <h2 class="section-title">2. Idiomatic Phrases &amp; Collocations (地道短语与搭配)</h2>
+      <div class="note-card" id="note-p_sanity_check">  <div class="note-card-head">    <h3>sanity check</h3>    <div class="note-badges"><span class="badge badge-phrase">workplace / IC industry idiom</span>      <span class="badge badge-panel">P1, P8</span></div>  </div>  <p class="meaning-main"><strong>冒烟测试；基础合理性检查（国内 IC 团队常说的“跑个 sanity / 冒烟摸底”）</strong></p>  <p class="note-line"><strong>🔍 字面 vs. 地道:</strong> 字面意思是“神智清醒度检查”（确认自己没发疯）；在芯片验证和软件工程中，它对应国内工程师常挂在嘴边的“基础冒烟检查 / 合理性快速摸底”——在跑大回归或正式演示前，先用几分钟快速验一遍基本盘有没有离谱翻车。</p>  <p class="note-line"><strong>📜 来源典故:</strong> sanity 源自拉丁语 sanitas（健康、神智清醒，与 sane 同源）。20 世纪后期在工程、数学和科技团队里流行起来，带着一点工程师式的幽默：“先做个基本常识检查，确定结果不是彻底疯了！”</p>  <div class="callout callout-hook"><strong>💡 记忆钩子:</strong> 中文里你说“先跑个冒烟/sanity 看看没大毛病再上大回归”，换成地道英文就是 &#x27;Let&#x27;s run a quick sanity check first!&#x27;</div>  <div class="variants-row"><strong>近义替换:</strong> <span class="chip-muted">smoke test（冒烟测试，侧重跑基本用例）</span><span class="chip-muted">quick reality check（快速核对）</span><span class="chip-muted">sanity test（基础连通性测试）</span></div>  <ul class="ex-list"><li><span class="ctx-tag">work</span> Before kicking off the 5,000-seed overnight regression, always run a 5-minute sanity check on the new RTL.<div class="ex-zh">在拉起 5000 条种子的夜间大回归前，务必先对新 RTL 跑个 5 分钟的基础冒烟检查。</div></li><li><span class="ctx-tag">life</span> Could you do a quick sanity check on my abstract before I upload the paper tonight?<div class="ex-zh">今晚提交论文前，能帮我快速扫一眼摘要、把把关看看有没有硬伤吗？</div></li></ul></div><div class="note-card" id="note-p_on_my_bench">  <div class="note-card-head">    <h3>on my bench</h3>    <div class="note-badges"><span class="badge badge-phrase">workplace / IC industry idiom</span>      <span class="badge badge-panel">P2</span></div>  </div>  <p class="meaning-main"><strong>在我本地环境里；在我自己的测试台/工作台上（IC 行业地道表达）</strong></p>  <p class="note-line"><strong>🔍 字面 vs. 地道:</strong> 字面是“在我的实验长凳/工作台上”，地道行业含义就是国内 IC 团队嘴里的“在我本地环境 / 我自己测试台子上”。RTL 同事最爱说的一句幽默名言就是 &#x27;It works on my bench!&#x27;（“在我本地跑得好好的呀！”）。</p>  <p class="note-line"><strong>📜 来源典故:</strong> 源自传统硬件电子实验室里摆满示波器、电源和开发板的实验长台（lab bench / workbench）。现代数字芯片仿真虽然搬进了服务器，但 UVM 的 testbench（测试平台）和口语里的 on my bench（在我本地台子上）完整保留了这个硬件人的专属印记。</p>  <div class="callout callout-hook"><strong>💡 记忆钩子:</strong> 把 testbench（测试平台）拆开看就秒懂：on my bench = 在我自己的测试台上/本地环境里！下次听到同事说 &#x27;clean on my bench&#x27; 立刻会心一笑。</div>  <div class="variants-row"><strong>近义替换:</strong> <span class="chip-muted">in my local setup（在我本地环境）</span><span class="chip-muted">on my local testbench（在我本地测试平台）</span><span class="chip-muted">works on my machine（软件口语对应版）</span></div>  <ul class="ex-list"><li><span class="ctx-tag">work</span> The Video block passed on my bench, so let&#x27;s check if our top-level config file differs.<div class="ex-zh">视频模块在我本地环境是全过的，咱们看看是不是顶层配置文件不一样。</div></li><li><span class="ctx-tag">work</span> We caught the timing issue on the lab bench before the customer ever saw the board.<div class="ex-zh">客户还没拿到板子前，我们就在实验室台架上把这个时序问题抓出来了。</div></li></ul></div><div class="note-card" id="note-p_on_the_same_page">  <div class="note-card-head">    <h3>on the same page</h3>    <div class="note-badges"><span class="badge badge-phrase">workplace / spoken</span>      <span class="badge badge-panel">P5, P7</span></div>  </div>  <p class="meaning-main"><strong>达成共识；信息对齐；理解一致（职场“对齐一下”的最地道英文！）</strong></p>  <p class="note-line"><strong>🔍 字面 vs. 地道:</strong> 字面是“翻到同一页书上”，地道含义是“团队成员对需求、Spec 细节或行动计划的理解完全对齐，没有信息差”。</p>  <p class="note-line"><strong>📜 来源典故:</strong> 源自合唱团排练、乐队合奏或课堂齐读时，所有人必须翻到乐谱/书本的同一页才能步调一致。20 世纪后期成为英语职场站会、跨团队评审和日常家庭沟通中几乎天天都会听到的高频习语。</p>  <div class="callout callout-hook"><strong>💡 记忆钩子:</strong> 国内职场天天说“拉个会对齐一下”，以后直接优雅地说 &#x27;Let&#x27;s get on the same page!&#x27;——大家翻到 Spec 同一页，Bug 再也不会各唱各的调！</div>  <div class="variants-row"><strong>近义替换:</strong> <span class="chip-muted">aligned on this（在这件事上对齐）</span><span class="chip-muted">in sync（保持同步）</span><span class="chip-muted">speaking the same language（说到一块儿去）</span></div>  <ul class="ex-list"><li><span class="ctx-tag">work</span> Let&#x27;s spend five minutes reviewing the DMA handshake diagram so RTL and DV are on the same page.<div class="ex-zh">咱们花五分钟过一遍 DMA 握手时序图，确保 RTL 和 DV 理解完全对齐。</div></li><li><span class="ctx-tag">life</span> Grandma and I are finally on the same page: no chocolate cookies after 6 PM!<div class="ex-zh">我跟老妈终于达成共识了：晚上六点以后绝对不给巧克力饼干！</div></li></ul></div><div class="note-card" id="note-p_call_it_a_day">  <div class="note-card-head">    <h3>call it a day</h3>    <div class="note-badges"><span class="badge badge-phrase">spoken</span>      <span class="badge badge-panel">P1, P8</span><span class="badge badge-review">SRS Review</span></div>  </div>  <p class="meaning-main"><strong>今天就到这里；收工下班</strong></p>  <p class="note-line"><strong>🔍 字面 vs. 地道:</strong> 字面是“把它算作一整天”，地道含义是“今天活干得够漂亮了，咱们收工下班吧！”</p>  <p class="note-line"><strong>📜 来源典故:</strong> 19 世纪末源自美式口语 call it half a day（半天就收工），20 世纪初固定为 call it a day，意思是“把眼前已完成的进度正式算作今天的一天工作”。</p>  <div class="callout callout-hook"><strong>💡 记忆钩子:</strong> 【SRS 复习打卡】衔接上周五第 1 课：周五修完 DMA 准点 call it a day，周一修完 Video 照样冲着准点收工去！</div>  <div class="variants-row"><strong>近义替换:</strong> <span class="chip-muted">wrap up for the day</span><span class="chip-muted">call it a night（晚上收工）</span><span class="chip-muted">pack it in</span></div>  <ul class="ex-list"><li><span class="ctx-tag">work</span> The video demo went smoothly and the logs are clean—let&#x27;s call it a day!<div class="ex-zh">视频演示顺顺利利，日志也干干净净——今天收工下班吧！</div></li><li><span class="ctx-tag">life</span> After reading two picture books, our three-year-old finally yawned and agreed to call it a day.<div class="ex-zh">听完两本绘本后，三岁儿子终于打着哈欠同意今天玩到这儿去睡觉了。</div></li></ul></div><div class="note-card" id="note-p_out_of_the_woods">  <div class="note-card-head">    <h3>out of the woods</h3>    <div class="note-badges"><span class="badge badge-phrase">spoken</span>      <span class="badge badge-panel">P5, P7</span><span class="badge badge-review">SRS Review</span></div>  </div>  <p class="meaning-main"><strong>脱离险境；渡过难关；走出困境</strong></p>  <p class="note-line"><strong>🔍 字面 vs. 地道:</strong> 字面是“走出幽暗密林”，常用于否定句 not out of the woods yet（提醒大家别高兴太早，还没完全安全）或肯定句 really out of the woods（彻底渡过难关）。</p>  <p class="note-line"><strong>📜 来源典故:</strong> 18 世纪末流行于英美英语，比喻旅人走出容易迷路遇险的茂密森林，重见开阔坦途。</p>  <div class="callout callout-hook"><strong>💡 记忆钩子:</strong> 【SRS 复习打卡】注意今天一负一正的黄金用法：第 5 格提醒 we aren&#x27;t out of the woods yet（还没脱险别大意），第 7 格彻底修完才欢呼 Now we&#x27;re really out of the woods！</div>  <div class="variants-row"><strong>近义替换:</strong> <span class="chip-muted">in the clear（彻底安全无忧）</span><span class="chip-muted">past the worst of it（熬过最难关）</span><span class="chip-muted">over the hump（翻过难关）</span></div>  <ul class="ex-list"><li><span class="ctx-tag">work</span> The smoke test passed, but we&#x27;re not out of the woods until the corner-case widths turn green too.<div class="ex-zh">冒烟测试过了，但在那些边界宽度用例也全绿之前，咱们还不算彻底脱险。</div></li><li><span class="ctx-tag">life</span> Once the overnight experiment curve converged cleanly, my wife knew her paper was finally out of the woods.<div class="ex-zh">通宵实验曲线漂亮收敛之后，老婆知道这篇论文总算渡过难关了。</div></li></ul></div>
+      <h2 class="section-title">3. Sentence Patterns (地道句型与中式英语避坑)</h2>
+      <div class="note-card" id="note-s_just_to_make_sure">  <div class="note-card-head">    <h3>Just to make sure we&#x27;re on the same page, ...</h3>    <div class="note-badges"><span class="badge badge-pattern">Pattern</span>      <span class="badge badge-panel">P5</span></div>  </div>  <p class="meaning-main"><strong>为了确保咱们信息对齐/理解一致，……（跨国团队开会、核对 Spec、确认任务分工时最高情商的礼貌确认开场白）</strong></p>  <p class="note-line"><strong>🧩 结构拆解:</strong> 目的状语短语 Just to make sure (that) we&#x27;re on the same page, + 逗号 + 你想核对的核心问题或一句话总结（陈述句或一般疑问句均可）。</p>  <p class="note-line"><strong>🎯 使用要点:</strong> 比直接问 &#x27;Do you understand?&#x27;（听起来像老师考学生，略显生硬）温和、专业十倍！它把责任揽成“我们一起核对”，不管是对 RTL 同事、架构师还是老板都非常加分。</p>  <div class="callout callout-pitfall"><strong>⚠️ 中式英语避坑:</strong> ① 避免漏掉逗号或连词衔接，直接接完整句子即可；② 避免说成生硬中式问句 *Let me confirm with you if you understand*；③ make sure 后面的 that 在口语里常省略，读起来更流畅自然。</div>  <ul class="ex-list"><li><span class="ctx-tag">work</span> Just to make sure we&#x27;re on the same page, are we freezing the Video RTL branch this Thursday at 6 PM?<div class="ex-zh">为了确保咱们信息对齐，我们是本周四下午六点冻结视频模块 RTL 分支对吧？</div></li><li><span class="ctx-tag">life</span> Just to make sure we&#x27;re on the same page, I&#x27;m picking up our son while you finish your advisor meeting, right?<div class="ex-zh">确认一下咱们没记岔：你开完导师组会前我去接儿子，对吧？</div></li></ul></div><div class="note-card" id="note-s_it_turns_out_that">  <div class="note-card-head">    <h3>It turns out that ...</h3>    <div class="note-badges"><span class="badge badge-pattern">Pattern</span>      <span class="badge badge-panel">P6</span></div>  </div>  <p class="meaning-main"><strong>结果原来是……；查下来竟然是……（汇报 Bug 根因、揭示真相或讲搞笑生活反转时的核心万能句型！）</strong></p>  <p class="note-line"><strong>🧩 结构拆解:</strong> 形式主语 It + 动词短语 turns out（过去叙事可用 turned out）+ that（口语常可省略）+ 揭示真相的完整从句。</p>  <p class="note-line"><strong>🎯 使用要点:</strong> 在每日站会和 Bug triage 中极度高频！每当你花了一小时拉波形终于破案，一句 &#x27;It turns out that...&#x27; 就能干净利落地把大家注意力引向最终根因，比干巴巴的 &#x27;The reason is...&#x27; 生动得多。</p>  <div class="callout callout-pitfall"><strong>⚠️ 中式英语避坑:</strong> 最大中式高频坑：千万不要用被动语态误写成 *It is turned out that...* 或 *It was turned out that...*！turn out 本身就是主动形式表“结果证明是”，永远直接用 It turns out / It turned out！</div>  <ul class="ex-list"><li><span class="ctx-tag">work</span> It turns out that the Ethernet CRC error only happened when pause frames arrived back to back.<div class="ex-zh">查下来原来以太网 CRC 错误只在流控暂停帧连续到达时才会触发。</div></li><li><span class="ctx-tag">life</span> It turns out that our British Shorthair cat was the one hiding my son&#x27;s green plush dinosaur under the sofa!<div class="ex-zh">结果原来是咱家英短蓝白猫把儿子的绿色小恐龙藏到了沙发底下！</div></li></ul></div>
+    </section>
+
+    <section class="tab-panel" id="tab-checkin">
+      <div class="checkin-card">
+        <h2 class="section-title" style="margin-top:0;">⚡ 今日一句话极简打卡</h2>
+        <p style="margin-top:0;color:var(--muted);font-size:0.92rem;">不用写任何 JSON！轻点几下生成一段自然中文打卡消息，复制到 Antigravity 对话即可自动更新记忆曲线（SRS）与个人画像。</p>
+        <div class="prompt-item">  <span class="badge badge-panel">comprehension</span>  <p class="prompt-zh">行业表达秒懂测试：今天漫画里出现了两个中文 IC 团队天天用、但英文特别地道的表达——`sanity check` 和 `on my bench`，用中文一句话说说它们各自对应你们平时工作里的什么说法？</p>  <p class="prompt-en">Quick industry-idiom check: What exact workplace phrases do &#x27;sanity check&#x27; and &#x27;on my bench&#x27; correspond to in your daily IC verification work?</p></div><div class="prompt-item">  <span class="badge badge-panel">sentence_making</span>  <p class="prompt-zh">一句实战造句：挑今天最顺手的 1–2 个表达（比如 `mismatch` / `reproduce` / `workaround` / `It turns out that ...` / `Just to make sure we&#x27;re on the same page, ...`），结合你真实的工作或家里趣事造一句英文！</p>  <p class="prompt-en">Write 1 original English sentence using 1–2 targets from today about a real IC verification moment or family scene!</p></div><div class="prompt-item">  <span class="badge badge-panel">self_rating</span>  <p class="prompt-zh">一句话超轻量打卡：直接回一句自然语言就行（无需 JSON！）——顺手提一下今天下调到 B2-solid 后的难度体感觉如何（太简单 / 刚好 / 偏难）、好玩几分（1–5），以及今天的新词或两个复习词（`call it a day` / `out of the woods`）里还有哪些模糊或不熟！</p>  <p class="prompt-en">Reply in one casual sentence with difficulty/enjoyment feedback, whether &#x27;call it a day&#x27; and &#x27;out of the woods&#x27; feel solid now, and any fuzzy/unfamiliar items!</p></div>
+
+        <div class="field-group">
+          <label>1. 今日难度感觉</label>
+          <div class="chip-row" id="diff-chips">
+            <button type="button" class="chip-btn" data-diff="偏简单">偏简单</button>
+            <button type="button" class="chip-btn is-selected" data-diff="刚好">刚好</button>
+            <button type="button" class="chip-btn" data-diff="偏难">偏难</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>2. 今日趣味评分 (1–5 星)</label>
+          <div class="stars-row" id="enjoy-stars">
+            <button type="button" class="star-btn is-lit" data-star="1">★</button>
+            <button type="button" class="star-btn is-lit" data-star="2">★</button>
+            <button type="button" class="star-btn is-lit" data-star="3">★</button>
+            <button type="button" class="star-btn is-lit" data-star="4">★</button>
+            <button type="button" class="star-btn is-lit" data-star="5">★</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>3. 词句掌握度速标（默认“熟”，点选模糊/不熟/已掌握即可）</label>
+          <div id="item-ratings-list"><div class="rate-row" data-tid="w_mismatch" data-term="mismatch">  <div class="rate-term"><span class="pill-kind">word</span> mismatch</div>  <div class="rate-chips">    <button type="button" class="chip-btn" data-status="已掌握">已掌握</button>    <button type="button" class="chip-btn is-selected" data-status="熟">熟</button>    <button type="button" class="chip-btn" data-status="模糊">模糊</button>    <button type="button" class="chip-btn" data-status="不熟">不熟</button>  </div></div><div class="rate-row" data-tid="w_reproduce" data-term="reproduce">  <div class="rate-term"><span class="pill-kind">word</span> reproduce</div>  <div class="rate-chips">    <button type="button" class="chip-btn" data-status="已掌握">已掌握</button>    <button type="button" class="chip-btn is-selected" data-status="熟">熟</button>    <button type="button" class="chip-btn" data-status="模糊">模糊</button>    <button type="button" class="chip-btn" data-status="不熟">不熟</button>  </div></div><div class="rate-row" data-tid="w_glitch" data-term="glitch">  <div class="rate-term"><span class="pill-kind">word</span> glitch</div>  <div class="rate-chips">    <button type="button" class="chip-btn" data-status="已掌握">已掌握</button>    <button type="button" class="chip-btn is-selected" data-status="熟">熟</button>    <button type="button" class="chip-btn" data-status="模糊">模糊</button>    <button type="button" class="chip-btn" data-status="不熟">不熟</button>  </div></div><div class="rate-row" data-tid="w_discrepancy" data-term="discrepancy">  <div class="rate-term"><span class="pill-kind">word</span> discrepancy</div>  <div class="rate-chips">    <button type="button" class="chip-btn" data-status="已掌握">已掌握</button>    <button type="button" class="chip-btn is-selected" data-status="熟">熟</button>    <button type="button" class="chip-btn" data-status="模糊">模糊</button>    <button type="button" class="chip-btn" data-status="不熟">不熟</button>  </div></div><div class="rate-row" data-tid="w_workaround" data-term="workaround">  <div class="rate-term"><span class="pill-kind">word</span> workaround</div>  <div class="rate-chips">    <button type="button" class="chip-btn" data-status="已掌握">已掌握</button>    <button type="button" class="chip-btn is-selected" data-status="熟">熟</button>    <button type="button" class="chip-btn" data-status="模糊">模糊</button>    <button type="button" class="chip-btn" data-status="不熟">不熟</button>  </div></div><div class="rate-row" data-tid="p_sanity_check" data-term="sanity check">  <div class="rate-term"><span class="pill-kind">phrase</span> sanity check</div>  <div class="rate-chips">    <button type="button" class="chip-btn" data-status="已掌握">已掌握</button>    <button type="button" class="chip-btn is-selected" data-status="熟">熟</button>    <button type="button" class="chip-btn" data-status="模糊">模糊</button>    <button type="button" class="chip-btn" data-status="不熟">不熟</button>  </div></div><div class="rate-row" data-tid="p_on_my_bench" data-term="on my bench">  <div class="rate-term"><span class="pill-kind">phrase</span> on my bench</div>  <div class="rate-chips">    <button type="button" class="chip-btn" data-status="已掌握">已掌握</button>    <button type="button" class="chip-btn is-selected" data-status="熟">熟</button>    <button type="button" class="chip-btn" data-status="模糊">模糊</button>    <button type="button" class="chip-btn" data-status="不熟">不熟</button>  </div></div><div class="rate-row" data-tid="p_on_the_same_page" data-term="on the same page">  <div class="rate-term"><span class="pill-kind">phrase</span> on the same page</div>  <div class="rate-chips">    <button type="button" class="chip-btn" data-status="已掌握">已掌握</button>    <button type="button" class="chip-btn is-selected" data-status="熟">熟</button>    <button type="button" class="chip-btn" data-status="模糊">模糊</button>    <button type="button" class="chip-btn" data-status="不熟">不熟</button>  </div></div><div class="rate-row" data-tid="p_call_it_a_day" data-term="call it a day">  <div class="rate-term"><span class="pill-kind">phrase</span> call it a day</div>  <div class="rate-chips">    <button type="button" class="chip-btn" data-status="已掌握">已掌握</button>    <button type="button" class="chip-btn is-selected" data-status="熟">熟</button>    <button type="button" class="chip-btn" data-status="模糊">模糊</button>    <button type="button" class="chip-btn" data-status="不熟">不熟</button>  </div></div><div class="rate-row" data-tid="p_out_of_the_woods" data-term="out of the woods">  <div class="rate-term"><span class="pill-kind">phrase</span> out of the woods</div>  <div class="rate-chips">    <button type="button" class="chip-btn" data-status="已掌握">已掌握</button>    <button type="button" class="chip-btn is-selected" data-status="熟">熟</button>    <button type="button" class="chip-btn" data-status="模糊">模糊</button>    <button type="button" class="chip-btn" data-status="不熟">不熟</button>  </div></div><div class="rate-row" data-tid="s_just_to_make_sure" data-term="Just to make sure we&#x27;re on the same page, ...">  <div class="rate-term"><span class="pill-kind">pattern</span> Just to make sure we&#x27;re on the same page, ...</div>  <div class="rate-chips">    <button type="button" class="chip-btn" data-status="已掌握">已掌握</button>    <button type="button" class="chip-btn is-selected" data-status="熟">熟</button>    <button type="button" class="chip-btn" data-status="模糊">模糊</button>    <button type="button" class="chip-btn" data-status="不熟">不熟</button>  </div></div><div class="rate-row" data-tid="s_it_turns_out_that" data-term="It turns out that ...">  <div class="rate-term"><span class="pill-kind">pattern</span> It turns out that ...</div>  <div class="rate-chips">    <button type="button" class="chip-btn" data-status="已掌握">已掌握</button>    <button type="button" class="chip-btn is-selected" data-status="熟">熟</button>    <button type="button" class="chip-btn" data-status="模糊">模糊</button>    <button type="button" class="chip-btn" data-status="不熟">不熟</button>  </div></div></div>
+        </div>
+
+        <div class="field-group">
+          <label for="practice-input">4. 可选：用今天 1 个词/句型造一句英文</label>
+          <textarea id="practice-input" rows="2" placeholder="例如：No sooner had I fixed the bug than my toddler asked for five stories."></textarea>
+        </div>
+
+        <div class="field-group">
+          <label for="persona-note-input">5. 可选：顺手更新偏好或近况（工作模块、生活趣事、主题偏好等）</label>
+          <input type="text" id="persona-note-input" placeholder="例如：最近开始调 PCIe 模块了，以后多来点轻松吐槽梗！">
+        </div>
+
+        <div class="field-group">
+          <label>预览你的自然语言打卡消息</label>
+          <div class="preview-box" id="checkin-preview"></div>
+          <button type="button" class="copy-btn" id="btn-copy-checkin">📋 一键复制去对话打卡</button>
+          <span class="copy-toast" id="copy-toast"></span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="study-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <h3 id="modal-title" style="margin:0;"></h3>
+          <div id="modal-sub" style="color:var(--muted);font-size:0.9rem;"></div>
+        </div>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close">✕</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script id="lesson-data" type="application/json">{"date": "2026-12-21", "title_en": "Picasso on the Monday Display Pipeline", "title_zh": "周一显示流水线上的毕加索大展", "panel_count": 8, "targets": {"w_mismatch": {"_type": "word", "id": "w_mismatch", "term": "mismatch", "phonetic": "/ˈmɪs.mætʃ/", "pos": "n./v.", "cefr": "B2", "is_review": false, "meaning_zh": "不匹配；对不上号；（验证比对中的）数据/信号不一致", "meaning_en": "A failure to correspond or match; in IC verification, a discrepancy between expected reference output and actual RTL output.", "roots": [{"part": "mis-", "meaning": "Old English prefix: wrongly, badly, astray（错误地、走偏地）"}, {"part": "match", "meaning": "Old English gemæcca: mate, equal pair（成对的、相配之物）"}], "etymology": "由古英语否定前缀 mis-（错、偏）与名词/动词 match（源自古英语 gemæcca，原指“成双成对的伴侣或势均力敌的对手”）组合而成，字面意为“配错了的一对”。在数字芯片验证（尤其是 UVM scoreboard、CRC、像素比对和总线宽度核对）里，它几乎是每天打开 log 看到频率最高的核心词之一。", "memory_hook": "联想 UVM scoreboard 的“连连看”——Reference Model 和 RTL 的像素本来应该严丝合缝成双配对（match），一旦多滑了一个字节，立刻弹出满屏红字 mismatch！", "derivatives": [{"word": "mismatched", "pos": "adj.", "meaning_zh": "不配对的；错位的（如 mismatched widths 位宽不匹配）"}, {"word": "unmatched", "pos": "adj.", "meaning_zh": "无与伦比的；未配对的"}, {"word": "matchup", "pos": "n.", "meaning_zh": "配对；对决"}, {"word": "rematch", "pos": "n.", "meaning_zh": "重赛；再战"}], "nuance_compare": "比起基础词 difference（笼统的“不同”）或 error（宽泛的“报错”），mismatch 精准表达“两份本应逐项对齐的东西对不上号”（比如 data mismatch、width mismatch、clock mismatch），在波形分析和写 Bug 单时最地道。", "panel_numbers": [2, 7], "extra_examples": [{"en": "The scoreboard flagged a 1-byte data mismatch on the very last pixel of line 480.", "zh": "计分板在第 480 行的最后一个像素上标出了 1 字节的数据不匹配。", "context": "work"}, {"en": "My son insisted on wearing mismatched dinosaur socks because he said each foot needed its own hero.", "zh": "儿子坚持要穿两只不配对的恐龙袜子，说左右脚各有各的英雄。", "context": "life"}]}, "w_reproduce": {"_type": "word", "id": "w_reproduce", "term": "reproduce", "phonetic": "/ˌriː.prəˈdjuːs/", "pos": "v.", "cefr": "B2", "is_review": false, "meaning_zh": "复现（Bug/故障）；再现；复制", "meaning_en": "To make a bug, error, or result happen again under controlled conditions so it can be investigated and fixed.", "roots": [{"part": "re-", "meaning": "Latin prefix: again, back（再次、重新）"}, {"part": "pro-", "meaning": "Latin prefix: forward, forth（向前、出来）"}, {"part": "duc / duct", "meaning": "Latin ducere: to lead, bring（引导、带出）"}], "etymology": "源自拉丁语 producere（引出、带来），加上前缀 re-（再次），字面意思是“再次把它带出来”。在芯片前端验证与工程排错中，reproduce 专指“用同一套随机种子（seed）或更小、更快的定向测试把故障稳定复现出来”，是定位根因前最关键的一步。", "memory_hook": "抓住词根 duc（引导）：re + pro + duce = 把藏起来的 Bug 用同一个 seed “再次引出水面”！", "derivatives": [{"word": "reproducible", "pos": "adj.", "meaning_zh": "可稳定复现的（如 a 100% reproducible failure）"}, {"word": "reproduction", "pos": "n.", "meaning_zh": "复现步骤；复制品"}, {"word": "deduce", "pos": "v.", "meaning_zh": "推断、演绎（de- 向下 + duc 引出结论）"}, {"word": "induce", "pos": "v.", "meaning_zh": "诱发、引起（in- 向内 + duc 引发）"}], "nuance_compare": "国内工程师口语常误用中式直译 *make the bug happen again* 或 *repeat the bug*；地道英文技术协作中，“复现问题”一律用 reproduce the bug / failure（而 repeat 指重复动作本身，不强调重现故障现象）。", "panel_numbers": [3], "extra_examples": [{"en": "Can you reproduce this Ethernet packet drop with a smaller testbench so simulation runs faster?", "zh": "你能用更轻量一点的测试平台复现这个以太网丢包吗？这样仿真跑得更快。", "context": "work"}, {"en": "I tried to reproduce Grandma's crispy pan-fried dumplings, and the cat looked very skeptical.", "zh": "我试着复刻老妈做的脆皮煎饺，旁边蓝白猫一脸怀疑地盯着我。", "context": "life"}]}, "w_glitch": {"_type": "word", "id": "w_glitch", "term": "glitch", "phonetic": "/ɡlɪtʃ/", "pos": "n./v.", "cefr": "B2", "is_review": false, "meaning_zh": "（硬件信号）毛刺；短暂异常故障；（视频/显示）花屏、跳帧小故障", "meaning_en": "A sudden, usually brief malfunction, visual artifact, or unwanted electrical pulse in a hardware or software system.", "roots": [{"part": "glitsh", "meaning": "Yiddish glitsh: a slippery place, a slip（打滑、溜了一下）"}, {"part": "glitschen", "meaning": "Middle High German: to slide, glide（滑动，与英语 glide 同源）"}], "etymology": "源自意第绪语 glitsh（打滑、滑了一脚），追根溯源与中古高地德语 glitschen 及英语 glide（滑行）同源。20 世纪 60 年代由美国航天员约翰·格伦（John Glenn）在 NASA 水星计划中带火，用来形容电路里突如其来的电压“小毛刺”，后来成为半导体硬件（如 clock glitch 时钟毛刺、display glitch 画面故障）和日常口语中极高人气的词。", "memory_hook": "把 glitch 和同源词 glide（滑行）连在一起记：信号波形或视频像素本来平稳滑行，突然“脚底打滑（glitch）”闪了一下毛刺！", "derivatives": [{"word": "glitchy", "pos": "adj.", "meaning_zh": "动不动卡顿/花屏/出小毛病的"}, {"word": "glitch-free", "pos": "adj.", "meaning_zh": "无毛刺的（IC 面试高频词：glitch-free clock switch！）"}, {"word": "glide", "pos": "v.", "meaning_zh": "平滑移动、滑行（同源词）"}], "nuance_compare": "相对于通用词 bug（偏代码逻辑错误）或 crash（彻底崩溃死机），glitch 更有物理与画面感：在 IC 领域既指电平瞬态“毛刺”（timing/clock glitch），也指视频花屏、音频卡顿等“突然抽风的小故障”。", "panel_numbers": [3], "extra_examples": [{"en": "We need a glitch-free clock mux here so switching video modes won't corrupt a frame.", "zh": "这里需要一个无毛刺时钟切换器，免得切换视频模式时把画面搞花。", "context": "work"}, {"en": "There was a brief audio glitch on the call, so I asked the team to repeat the schedule.", "zh": "刚刚电话会议声音突然卡了一下，所以我请大家把排期再重复一遍。", "context": "work"}]}, "w_discrepancy": {"_type": "word", "id": "w_discrepancy", "term": "discrepancy", "phonetic": "/dɪˈskrep.ən.si/", "pos": "n.", "cefr": "B2+", "is_review": false, "meaning_zh": "差异；出入；不一致（尤指本该一致的规范、数据或行为之间对不上）", "meaning_en": "An unexpected or illogical difference between two specifications, figures, or behaviors that ought to agree.", "roots": [{"part": "dis-", "meaning": "Latin prefix: apart, in different directions（分开、各异）"}, {"part": "crep", "meaning": "Latin crepare: to rattle, creak, sound（发出声响、吱嘎作响）"}, {"part": "-ancy", "meaning": "noun suffix: state or quality（名词后缀，表状态）"}], "etymology": "源自拉丁语 discrepantia（不和谐、分歧），由 dis-（分开）+ crepare（发出声响）构成，最初是个生动的音乐比喻——乐器合奏时“各响各的调、不合拍”。进入职场与工程英语后，专门指“Spec 文档和 RTL 代码、或两份报表之间出现了说不通的出入”。", "memory_hook": "想象验证工程师和 RTL 设计师对 Spec 时像两把没调准音的吉他“各弹各的调（dis + crep）”——发现 discrepancy，立刻拉到白板调音对齐！", "derivatives": [{"word": "discrepant", "pos": "adj.", "meaning_zh": "有出入的；不一致的"}, {"word": "decrepit", "pos": "adj.", "meaning_zh": "老旧破败的（原指走起来吱嘎作响的，同源词根 crep）"}, {"word": "crevice", "pos": "n.", "meaning_zh": "细缝、裂隙（源自 crepare 啪地裂开，同源词）"}], "nuance_compare": "普通词 difference 只是中性地说“两者不一样”（比如两杯咖啡口味不同）；discrepancy 则自带排查语气，专指“按理说必须完全一致的东西却出现了出入”（比如 spec discrepancy、counter discrepancy），汇报问题时比 difference 专业得多。", "panel_numbers": [4], "extra_examples": [{"en": "During testplan review, we spotted a small discrepancy between the register table and the prose description.", "zh": "在评审测试计划时，我们发现寄存器表格和文字描述之间有一处小出入。", "context": "work"}, {"en": "My wife laughed when she caught a tiny discrepancy in my story about how many cookies our son ate.", "zh": "老婆一眼看出我汇报儿子吃了几块饼干时前后数字有出入，直接笑出声。", "context": "life"}]}, "w_workaround": {"_type": "word", "id": "w_workaround", "term": "workaround", "phonetic": "/ˈwɜːk.ə.raʊnd/", "pos": "n.", "cefr": "B2", "is_review": false, "meaning_zh": "临时规避方案；绕行变通办法（不改根因、先绕开坑让系统跑通）", "meaning_en": "A temporary method or bypass for getting past a bug or limitation without yet fixing the underlying root cause.", "roots": [{"part": "work", "meaning": "Old English weorc: deed, action, labor（运作、处理，与希腊语 ergon/energy 同源）"}, {"part": "around", "meaning": "a- (in/on) + round: bypassing an obstacle（绕着圈避开障碍）"}], "etymology": "20 世纪 60 年代诞生于工程与计算机领域的复合词，直接由动词短语 work around（绕过障碍继续干活）合并为名词 workaround。在半导体行业里非常实用——比如芯片流片后发现硬件小缺陷，固件团队往往会写一个软件 workaround 来“绕过”硬件坑；但在流片前，能根治就尽量不留 workaround。", "memory_hook": "路中间有个 Bug 大坑：拿铲子填平叫 fix（根治），先修条临时小路“绕着走（work + around）”叫 workaround！", "derivatives": [{"word": "workable", "pos": "adj.", "meaning_zh": "行得通的；可操作的"}, {"word": "workflow", "pos": "n.", "meaning_zh": "工作流；流程"}, {"word": "framework", "pos": "n.", "meaning_zh": "框架（如 UVM verification framework）"}], "nuance_compare": "不要把 workaround 和 solution / fix 混用：fix 是彻底解决根因（root-cause fix），workaround 明确带有“权宜之计、先绕过去应急”的含义，在 tape-out 决策和跨团队沟通中区分这两个词非常关键。", "panel_numbers": [6], "extra_examples": [{"en": "Firmware can add a temporary workaround for the bring-up board, while we put the clean fix into the next tape-out.", "zh": "固件可以先在调试板上加个临时规避方案，同时我们把彻底修复合进下一次流片。", "context": "work"}, {"en": "When the toddler refused to brush his teeth, Grandma's clever workaround was letting his plush T-Rex go first.", "zh": "儿子死活不肯刷牙时，奶奶的机智绕行方案是先让他的绿色小霸王龙刷一遍。", "context": "life"}]}, "p_sanity_check": {"_type": "phrase", "id": "p_sanity_check", "term": "sanity check", "is_review": false, "meaning_zh": "冒烟测试；基础合理性检查（国内 IC 团队常说的“跑个 sanity / 冒烟摸底”）", "literal_vs_idiomatic": "字面意思是“神智清醒度检查”（确认自己没发疯）；在芯片验证和软件工程中，它对应国内工程师常挂在嘴边的“基础冒烟检查 / 合理性快速摸底”——在跑大回归或正式演示前，先用几分钟快速验一遍基本盘有没有离谱翻车。", "etymology_or_origin": "sanity 源自拉丁语 sanitas（健康、神智清醒，与 sane 同源）。20 世纪后期在工程、数学和科技团队里流行起来，带着一点工程师式的幽默：“先做个基本常识检查，确定结果不是彻底疯了！”", "memory_hook": "中文里你说“先跑个冒烟/sanity 看看没大毛病再上大回归”，换成地道英文就是 'Let's run a quick sanity check first!'", "register": "workplace / IC industry idiom", "synonyms_or_variants": ["smoke test（冒烟测试，侧重跑基本用例）", "quick reality check（快速核对）", "sanity test（基础连通性测试）"], "panel_numbers": [1, 8], "extra_examples": [{"en": "Before kicking off the 5,000-seed overnight regression, always run a 5-minute sanity check on the new RTL.", "zh": "在拉起 5000 条种子的夜间大回归前，务必先对新 RTL 跑个 5 分钟的基础冒烟检查。", "context": "work"}, {"en": "Could you do a quick sanity check on my abstract before I upload the paper tonight?", "zh": "今晚提交论文前，能帮我快速扫一眼摘要、把把关看看有没有硬伤吗？", "context": "life"}]}, "p_on_my_bench": {"_type": "phrase", "id": "p_on_my_bench", "term": "on my bench", "is_review": false, "meaning_zh": "在我本地环境里；在我自己的测试台/工作台上（IC 行业地道表达）", "literal_vs_idiomatic": "字面是“在我的实验长凳/工作台上”，地道行业含义就是国内 IC 团队嘴里的“在我本地环境 / 我自己测试台子上”。RTL 同事最爱说的一句幽默名言就是 'It works on my bench!'（“在我本地跑得好好的呀！”）。", "etymology_or_origin": "源自传统硬件电子实验室里摆满示波器、电源和开发板的实验长台（lab bench / workbench）。现代数字芯片仿真虽然搬进了服务器，但 UVM 的 testbench（测试平台）和口语里的 on my bench（在我本地台子上）完整保留了这个硬件人的专属印记。", "memory_hook": "把 testbench（测试平台）拆开看就秒懂：on my bench = 在我自己的测试台上/本地环境里！下次听到同事说 'clean on my bench' 立刻会心一笑。", "register": "workplace / IC industry idiom", "synonyms_or_variants": ["in my local setup（在我本地环境）", "on my local testbench（在我本地测试平台）", "works on my machine（软件口语对应版）"], "panel_numbers": [2], "extra_examples": [{"en": "The Video block passed on my bench, so let's check if our top-level config file differs.", "zh": "视频模块在我本地环境是全过的，咱们看看是不是顶层配置文件不一样。", "context": "work"}, {"en": "We caught the timing issue on the lab bench before the customer ever saw the board.", "zh": "客户还没拿到板子前，我们就在实验室台架上把这个时序问题抓出来了。", "context": "work"}]}, "p_on_the_same_page": {"_type": "phrase", "id": "p_on_the_same_page", "term": "on the same page", "is_review": false, "meaning_zh": "达成共识；信息对齐；理解一致（职场“对齐一下”的最地道英文！）", "literal_vs_idiomatic": "字面是“翻到同一页书上”，地道含义是“团队成员对需求、Spec 细节或行动计划的理解完全对齐，没有信息差”。", "etymology_or_origin": "源自合唱团排练、乐队合奏或课堂齐读时，所有人必须翻到乐谱/书本的同一页才能步调一致。20 世纪后期成为英语职场站会、跨团队评审和日常家庭沟通中几乎天天都会听到的高频习语。", "memory_hook": "国内职场天天说“拉个会对齐一下”，以后直接优雅地说 'Let's get on the same page!'——大家翻到 Spec 同一页，Bug 再也不会各唱各的调！", "register": "workplace / spoken", "synonyms_or_variants": ["aligned on this（在这件事上对齐）", "in sync（保持同步）", "speaking the same language（说到一块儿去）"], "panel_numbers": [5, 7], "extra_examples": [{"en": "Let's spend five minutes reviewing the DMA handshake diagram so RTL and DV are on the same page.", "zh": "咱们花五分钟过一遍 DMA 握手时序图，确保 RTL 和 DV 理解完全对齐。", "context": "work"}, {"en": "Grandma and I are finally on the same page: no chocolate cookies after 6 PM!", "zh": "我跟老妈终于达成共识了：晚上六点以后绝对不给巧克力饼干！", "context": "life"}]}, "p_call_it_a_day": {"_type": "phrase", "id": "p_call_it_a_day", "term": "call it a day", "is_review": true, "meaning_zh": "今天就到这里；收工下班", "literal_vs_idiomatic": "字面是“把它算作一整天”，地道含义是“今天活干得够漂亮了，咱们收工下班吧！”", "etymology_or_origin": "19 世纪末源自美式口语 call it half a day（半天就收工），20 世纪初固定为 call it a day，意思是“把眼前已完成的进度正式算作今天的一天工作”。", "memory_hook": "【SRS 复习打卡】衔接上周五第 1 课：周五修完 DMA 准点 call it a day，周一修完 Video 照样冲着准点收工去！", "register": "spoken", "synonyms_or_variants": ["wrap up for the day", "call it a night（晚上收工）", "pack it in"], "panel_numbers": [1, 8], "extra_examples": [{"en": "The video demo went smoothly and the logs are clean—let's call it a day!", "zh": "视频演示顺顺利利，日志也干干净净——今天收工下班吧！", "context": "work"}, {"en": "After reading two picture books, our three-year-old finally yawned and agreed to call it a day.", "zh": "听完两本绘本后，三岁儿子终于打着哈欠同意今天玩到这儿去睡觉了。", "context": "life"}]}, "p_out_of_the_woods": {"_type": "phrase", "id": "p_out_of_the_woods", "term": "out of the woods", "is_review": true, "meaning_zh": "脱离险境；渡过难关；走出困境", "literal_vs_idiomatic": "字面是“走出幽暗密林”，常用于否定句 not out of the woods yet（提醒大家别高兴太早，还没完全安全）或肯定句 really out of the woods（彻底渡过难关）。", "etymology_or_origin": "18 世纪末流行于英美英语，比喻旅人走出容易迷路遇险的茂密森林，重见开阔坦途。", "memory_hook": "【SRS 复习打卡】注意今天一负一正的黄金用法：第 5 格提醒 we aren't out of the woods yet（还没脱险别大意），第 7 格彻底修完才欢呼 Now we're really out of the woods！", "register": "spoken", "synonyms_or_variants": ["in the clear（彻底安全无忧）", "past the worst of it（熬过最难关）", "over the hump（翻过难关）"], "panel_numbers": [5, 7], "extra_examples": [{"en": "The smoke test passed, but we're not out of the woods until the corner-case widths turn green too.", "zh": "冒烟测试过了，但在那些边界宽度用例也全绿之前，咱们还不算彻底脱险。", "context": "work"}, {"en": "Once the overnight experiment curve converged cleanly, my wife knew her paper was finally out of the woods.", "zh": "通宵实验曲线漂亮收敛之后，老婆知道这篇论文总算渡过难关了。", "context": "life"}]}, "s_just_to_make_sure": {"_type": "pattern", "id": "s_just_to_make_sure", "pattern": "Just to make sure we're on the same page, ...", "is_review": false, "function_zh": "为了确保咱们信息对齐/理解一致，……（跨国团队开会、核对 Spec、确认任务分工时最高情商的礼貌确认开场白）", "structure_breakdown": "目的状语短语 Just to make sure (that) we're on the same page, + 逗号 + 你想核对的核心问题或一句话总结（陈述句或一般疑问句均可）。", "usage_notes": "比直接问 'Do you understand?'（听起来像老师考学生，略显生硬）温和、专业十倍！它把责任揽成“我们一起核对”，不管是对 RTL 同事、架构师还是老板都非常加分。", "common_pitfalls_zh": "① 避免漏掉逗号或连词衔接，直接接完整句子即可；② 避免说成生硬中式问句 *Let me confirm with you if you understand*；③ make sure 后面的 that 在口语里常省略，读起来更流畅自然。", "panel_numbers": [5], "extra_examples": [{"en": "Just to make sure we're on the same page, are we freezing the Video RTL branch this Thursday at 6 PM?", "zh": "为了确保咱们信息对齐，我们是本周四下午六点冻结视频模块 RTL 分支对吧？", "context": "work"}, {"en": "Just to make sure we're on the same page, I'm picking up our son while you finish your advisor meeting, right?", "zh": "确认一下咱们没记岔：你开完导师组会前我去接儿子，对吧？", "context": "life"}]}, "s_it_turns_out_that": {"_type": "pattern", "id": "s_it_turns_out_that", "pattern": "It turns out that ...", "is_review": false, "function_zh": "结果原来是……；查下来竟然是……（汇报 Bug 根因、揭示真相或讲搞笑生活反转时的核心万能句型！）", "structure_breakdown": "形式主语 It + 动词短语 turns out（过去叙事可用 turned out）+ that（口语常可省略）+ 揭示真相的完整从句。", "usage_notes": "在每日站会和 Bug triage 中极度高频！每当你花了一小时拉波形终于破案，一句 'It turns out that...' 就能干净利落地把大家注意力引向最终根因，比干巴巴的 'The reason is...' 生动得多。", "common_pitfalls_zh": "最大中式高频坑：千万不要用被动语态误写成 *It is turned out that...* 或 *It was turned out that...*！turn out 本身就是主动形式表“结果证明是”，永远直接用 It turns out / It turned out！", "panel_numbers": [6], "extra_examples": [{"en": "It turns out that the Ethernet CRC error only happened when pause frames arrived back to back.", "zh": "查下来原来以太网 CRC 错误只在流控暂停帧连续到达时才会触发。", "context": "work"}, {"en": "It turns out that our British Shorthair cat was the one hiding my son's green plush dinosaur under the sofa!", "zh": "结果原来是咱家英短蓝白猫把儿子的绿色小恐龙藏到了沙发底下！", "context": "life"}]}}}</script>
+  <script>
+    (function () {
+      const data = JSON.parse(document.getElementById("lesson-data").textContent || "{}");
+      const targets = data.targets || {};
+      const totalPanels = Number(data.panel_count || 0);
+      let currentPanel = 0;
+
+      function esc(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      // Tabs
+      const tabBtns = document.querySelectorAll(".tab-btn");
+      const tabPanels = document.querySelectorAll(".tab-panel");
+      const comicControls = document.getElementById("comic-controls");
+      tabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetTab = btn.dataset.tab;
+          tabBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+          tabPanels.forEach((p) => p.classList.toggle("is-active", p.id === "tab-" + targetTab));
+          comicControls.style.display = targetTab === "comic" ? "flex" : "none";
+        });
+      });
+
+      // Reading mode toggle (Scroll vs Flip)
+      const btnScroll = document.getElementById("btn-mode-scroll");
+      const btnFlip = document.getElementById("btn-mode-flip");
+      const panelCards = document.querySelectorAll(".panel-card");
+      const flipCounter = document.getElementById("flip-counter");
+
+      function showPanel(idx) {
+        if (!totalPanels) return;
+        currentPanel = Math.max(0, Math.min(totalPanels - 1, idx));
+        panelCards.forEach((card, i) => card.classList.toggle("is-active-page", i === currentPanel));
+        flipCounter.textContent = "Panel " + (currentPanel + 1) + " / " + totalPanels;
+      }
+
+      btnScroll.addEventListener("click", () => {
+        document.body.classList.remove("mode-flip");
+        btnScroll.classList.add("is-active");
+        btnFlip.classList.remove("is-active");
+      });
+      btnFlip.addEventListener("click", () => {
+        document.body.classList.add("mode-flip");
+        btnFlip.classList.add("is-active");
+        btnScroll.classList.remove("is-active");
+        showPanel(currentPanel);
+      });
+      document.getElementById("btn-prev-panel").addEventListener("click", () => showPanel(currentPanel - 1));
+      document.getElementById("btn-next-panel").addEventListener("click", () => showPanel(currentPanel + 1));
+
+      // Hide/Show Chinese toggle
+      const btnZh = document.getElementById("btn-toggle-zh");
+      btnZh.addEventListener("click", () => {
+        const hidden = document.body.classList.toggle("hide-zh");
+        btnZh.textContent = hidden ? "显示中文" : "隐藏中文";
+        btnZh.classList.toggle("is-active", hidden);
+      });
+
+      // Study Popover Modal
+      const modal = document.getElementById("study-modal");
+      const modalTitle = document.getElementById("modal-title");
+      const modalSub = document.getElementById("modal-sub");
+      const modalBody = document.getElementById("modal-body");
+
+      function openStudyModal(tid) {
+        const item = targets[tid];
+        if (!item) return;
+        const kind = item._type;
+        modalTitle.textContent = kind === "pattern" ? item.pattern : item.term;
+        if (kind === "word") {
+          modalSub.textContent = [item.phonetic, item.pos, item.cefr, item.is_review ? "SRS Review" : ""].filter(Boolean).join(" · ");
+        } else if (kind === "phrase") {
+          modalSub.textContent = ["Phrase", item.register, item.is_review ? "SRS Review" : ""].filter(Boolean).join(" · ");
+        } else {
+          modalSub.textContent = ["Sentence Pattern", item.is_review ? "SRS Review" : ""].filter(Boolean).join(" · ");
+        }
+
+        let htmlParts = [];
+        if (kind === "word") {
+          htmlParts.push('<p class="meaning-main"><strong>' + esc(item.meaning_zh) + '</strong> — <span class="meaning-en">' + esc(item.meaning_en) + "</span></p>");
+          if (Array.isArray(item.roots) && item.roots.length) {
+            const rows = item.roots.map((r) => "<tr><td><code>" + esc(r.part) + "</code></td><td>" + esc(r.meaning) + "</td></tr>").join("");
+            htmlParts.push('<h4>🌱 词根词缀</h4><table class="mini-table"><tbody>' + rows + "</tbody></table>");
+          }
+          if (item.etymology) htmlParts.push('<p class="note-line"><strong>📖 词源故事:</strong> ' + esc(item.etymology) + "</p>");
+          if (item.memory_hook) htmlParts.push('<div class="callout callout-hook"><strong>💡 记忆钩子:</strong> ' + esc(item.memory_hook) + "</div>");
+          if (Array.isArray(item.derivatives) && item.derivatives.length) {
+            const rows = item.derivatives.map((d) => "<tr><td><strong>" + esc(d.word) + "</strong></td><td><code>" + esc(d.pos) + "</code></td><td>" + esc(d.meaning_zh) + "</td></tr>").join("");
+            htmlParts.push('<h4>🌿 同源派生词</h4><table class="mini-table"><tbody>' + rows + "</tbody></table>");
+          }
+          if (item.nuance_compare) htmlParts.push('<p class="note-line"><strong>⚖️ 近义辨析:</strong> ' + esc(item.nuance_compare) + "</p>");
+        } else if (kind === "phrase") {
+          htmlParts.push('<p class="meaning-main"><strong>' + esc(item.meaning_zh) + "</strong></p>");
+          if (item.literal_vs_idiomatic) htmlParts.push('<p class="note-line"><strong>🔍 字面 vs. 地道:</strong> ' + esc(item.literal_vs_idiomatic) + "</p>");
+          if (item.etymology_or_origin) htmlParts.push('<p class="note-line"><strong>📜 来源典故:</strong> ' + esc(item.etymology_or_origin) + "</p>");
+          if (item.memory_hook) htmlParts.push('<div class="callout callout-hook"><strong>💡 记忆钩子:</strong> ' + esc(item.memory_hook) + "</div>");
+          if (Array.isArray(item.synonyms_or_variants) && item.synonyms_or_variants.length) {
+            htmlParts.push('<p class="note-line"><strong>近义替换:</strong> ' + item.synonyms_or_variants.map((v) => '<span class="chip-muted">' + esc(v) + "</span>").join(" ") + "</p>");
+          }
+        } else {
+          htmlParts.push('<p class="meaning-main"><strong>' + esc(item.function_zh) + "</strong></p>");
+          if (item.structure_breakdown) htmlParts.push('<p class="note-line"><strong>🧩 结构拆解:</strong> ' + esc(item.structure_breakdown) + "</p>");
+          if (item.usage_notes) htmlParts.push('<p class="note-line"><strong>🎯 使用要点:</strong> ' + esc(item.usage_notes) + "</p>");
+          if (item.common_pitfalls_zh) htmlParts.push('<div class="callout callout-pitfall"><strong>⚠️ 中式英语避坑:</strong> ' + esc(item.common_pitfalls_zh) + "</div>");
+        }
+        if (Array.isArray(item.extra_examples) && item.extra_examples.length) {
+          const exs = item.extra_examples.map((ex) => '<li><span class="ctx-tag">' + esc(ex.context) + "</span> " + esc(ex.en) + '<div class="ex-zh">' + esc(ex.zh) + "</div></li>").join("");
+          htmlParts.push('<h4>💬 拓展例句</h4><ul class="ex-list">' + exs + "</ul>");
+        }
+        modalBody.innerHTML = htmlParts.join("");
+        modal.classList.add("is-open");
+      }
+
+      function closeModal() { modal.classList.remove("is-open"); }
+      document.getElementById("modal-close").addEventListener("click", closeModal);
+      modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+      document.addEventListener("click", (e) => {
+        const trigger = e.target.closest("[data-tid]");
+        if (trigger && !trigger.closest("#item-ratings-list")) {
+          openStudyModal(trigger.dataset.tid);
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") { closeModal(); return; }
+        const tag = (document.activeElement && document.activeElement.tagName || "").toLowerCase();
+        if (tag === "input" || tag === "textarea" || modal.classList.contains("is-open")) return;
+        if (document.body.classList.contains("mode-flip")) {
+          if (e.key === "ArrowLeft") showPanel(currentPanel - 1);
+          if (e.key === "ArrowRight") showPanel(currentPanel + 1);
+        }
+      });
+
+      // Quick Check-in Natural-Language Composer
+      let selectedDiff = "刚好";
+      let selectedStars = 5;
+      const previewEl = document.getElementById("checkin-preview");
+      const practiceEl = document.getElementById("practice-input");
+      const personaNoteEl = document.getElementById("persona-note-input");
+
+      function updateCheckinMessage() {
+        const groups = { "已掌握": [], "模糊": [], "不熟": [] };
+        document.querySelectorAll("#item-ratings-list .rate-row").forEach((row) => {
+          const active = row.querySelector(".chip-btn.is-selected");
+          const status = active ? active.dataset.status : "熟";
+          if (groups[status]) groups[status].push(row.dataset.term);
+        });
+        const parts = [
+          "【" + (data.date || "今日") + " 英语漫画打卡】今天难度" + selectedDiff + "，趣味度打 " + selectedStars + "/5 星！"
+        ];
+        if (groups["已掌握"].length) parts.push("已掌握：" + groups["已掌握"].join("、") + "；");
+        if (groups["模糊"].length) parts.push("有点模糊（明天多复现）：" + groups["模糊"].join("、") + "；");
+        if (groups["不熟"].length) parts.push("还不熟：" + groups["不熟"].join("、") + "；");
+        if (!groups["模糊"].length && !groups["不熟"].length) parts.push("今天词句基本都消化啦！");
+        else parts.push("其余词句都熟悉。");
+        const sentence = (practiceEl.value || "").trim();
+        if (sentence) parts.push("今日造句：" + sentence);
+        const note = (personaNoteEl.value || "").trim();
+        if (note) parts.push("顺便说一句：" + note);
+        previewEl.textContent = parts.join(" ");
+      }
+
+      document.querySelectorAll("#diff-chips .chip-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#diff-chips .chip-btn").forEach((b) => b.classList.remove("is-selected"));
+          btn.classList.add("is-selected");
+          selectedDiff = btn.dataset.diff;
+          updateCheckinMessage();
+        });
+      });
+      document.querySelectorAll("#enjoy-stars .star-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedStars = Number(btn.dataset.star || 5);
+          document.querySelectorAll("#enjoy-stars .star-btn").forEach((b) => {
+            b.classList.toggle("is-lit", Number(b.dataset.star) <= selectedStars);
+          });
+          updateCheckinMessage();
+        });
+      });
+      document.querySelectorAll("#item-ratings-list .rate-row").forEach((row) => {
+        row.querySelectorAll(".chip-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            row.querySelectorAll(".chip-btn").forEach((b) => b.classList.remove("is-selected"));
+            btn.classList.add("is-selected");
+            updateCheckinMessage();
+          });
+        });
+      });
+      practiceEl.addEventListener("input", updateCheckinMessage);
+      personaNoteEl.addEventListener("input", updateCheckinMessage);
+      updateCheckinMessage();
+
+      const toast = document.getElementById("copy-toast");
+      document.getElementById("btn-copy-checkin").addEventListener("click", async () => {
+        const msg = previewEl.textContent || "";
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(msg);
+          } else {
+            throw new Error("fallback");
+          }
+        } catch (_err) {
+          const ta = document.createElement("textarea");
+          ta.value = msg;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+        toast.textContent = "已复制！直接粘贴到 Antigravity 对话即可打卡";
+        setTimeout(() => { toast.textContent = ""; }, 3000);
+      });
+    })();
+  </script>
+</body>
+</html>

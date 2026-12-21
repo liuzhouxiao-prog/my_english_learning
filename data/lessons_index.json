@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-18T09:02:41Z",
+  "updated_at": "2026-12-21T02:05:57Z",
   "lessons": [
     {
       "date": "2026-12-18",
@@ -21,6 +21,26 @@
       "interaction_recorded": true,
       "difficulty_rating": "too_hard",
       "path": "lessons/2026-12-18"
+    },
+    {
+      "date": "2026-12-21",
+      "lesson_id": "lesson-2026-12-21",
+      "title_en": "Picasso on the Monday Display Pipeline",
+      "title_zh": "周一显示流水线上的毕加索大展",
+      "category": "work",
+      "domains": [
+        "Video"
+      ],
+      "panel_count": 8,
+      "target_counts": {
+        "words": 5,
+        "phrases": 5,
+        "patterns": 2,
+        "reviews": 2
+      },
+      "interaction_recorded": false,
+      "difficulty_rating": null,
+      "path": "lessons/2026-12-21"
     }
   ]
 }

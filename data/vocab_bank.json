@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-18T09:30:50Z",
+  "updated_at": "2026-12-21T02:05:57Z",
   "items": [
     {
       "id": "w_intermittent",
@@ -115,9 +115,10 @@
       "pos": "phrase",
       "meaning_zh": "今天就到这里；收工下班",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-21",
       "lesson_dates": [
-        "2026-12-18"
+        "2026-12-18",
+        "2026-12-21"
       ],
       "status": "fuzzy",
       "ease_factor": 2.35,
@@ -125,7 +126,8 @@
       "repetitions": 0,
       "next_review_date": "2026-12-19",
       "domain_tags": [
-        "DMA"
+        "DMA",
+        "Video"
       ]
     },
     {
@@ -157,9 +159,10 @@
       "pos": "phrase",
       "meaning_zh": "脱离险境；渡过难关；走出困境",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-21",
       "lesson_dates": [
-        "2026-12-18"
+        "2026-12-18",
+        "2026-12-21"
       ],
       "status": "fuzzy",
       "ease_factor": 2.35,
@@ -167,7 +170,8 @@
       "repetitions": 0,
       "next_review_date": "2026-12-19",
       "domain_tags": [
-        "DMA"
+        "DMA",
+        "Video"
       ]
     },
     {
@@ -345,6 +349,216 @@
       "domain_tags": [
         "spoken",
         "workplace"
+      ]
+    },
+    {
+      "id": "w_mismatch",
+      "type": "word",
+      "term": "mismatch",
+      "phonetic": "/ˈmɪs.mætʃ/",
+      "pos": "n./v.",
+      "meaning_zh": "不匹配；对不上号；（验证比对中的）数据/信号不一致",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "lesson_dates": [
+        "2026-12-21"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-22",
+      "domain_tags": [
+        "Video"
+      ]
+    },
+    {
+      "id": "w_reproduce",
+      "type": "word",
+      "term": "reproduce",
+      "phonetic": "/ˌriː.prəˈdjuːs/",
+      "pos": "v.",
+      "meaning_zh": "复现（Bug/故障）；再现；复制",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "lesson_dates": [
+        "2026-12-21"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-22",
+      "domain_tags": [
+        "Video"
+      ]
+    },
+    {
+      "id": "w_glitch",
+      "type": "word",
+      "term": "glitch",
+      "phonetic": "/ɡlɪtʃ/",
+      "pos": "n./v.",
+      "meaning_zh": "（硬件信号）毛刺；短暂异常故障；（视频/显示）花屏、跳帧小故障",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "lesson_dates": [
+        "2026-12-21"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-22",
+      "domain_tags": [
+        "Video"
+      ]
+    },
+    {
+      "id": "w_discrepancy",
+      "type": "word",
+      "term": "discrepancy",
+      "phonetic": "/dɪˈskrep.ən.si/",
+      "pos": "n.",
+      "meaning_zh": "差异；出入；不一致（尤指本该一致的规范、数据或行为之间对不上）",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "lesson_dates": [
+        "2026-12-21"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-22",
+      "domain_tags": [
+        "Video"
+      ]
+    },
+    {
+      "id": "w_workaround",
+      "type": "word",
+      "term": "workaround",
+      "phonetic": "/ˈwɜːk.ə.raʊnd/",
+      "pos": "n.",
+      "meaning_zh": "临时规避方案；绕行变通办法（不改根因、先绕开坑让系统跑通）",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "lesson_dates": [
+        "2026-12-21"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-22",
+      "domain_tags": [
+        "Video"
+      ]
+    },
+    {
+      "id": "p_sanity_check",
+      "type": "phrase",
+      "term": "sanity check",
+      "phonetic": "",
+      "pos": "phrase",
+      "meaning_zh": "冒烟测试；基础合理性检查（国内 IC 团队常说的“跑个 sanity / 冒烟摸底”）",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "lesson_dates": [
+        "2026-12-21"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-22",
+      "domain_tags": [
+        "Video"
+      ]
+    },
+    {
+      "id": "p_on_my_bench",
+      "type": "phrase",
+      "term": "on my bench",
+      "phonetic": "",
+      "pos": "phrase",
+      "meaning_zh": "在我本地环境里；在我自己的测试台/工作台上（IC 行业地道表达）",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "lesson_dates": [
+        "2026-12-21"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-22",
+      "domain_tags": [
+        "Video"
+      ]
+    },
+    {
+      "id": "p_on_the_same_page",
+      "type": "phrase",
+      "term": "on the same page",
+      "phonetic": "",
+      "pos": "phrase",
+      "meaning_zh": "达成共识；信息对齐；理解一致（职场“对齐一下”的最地道英文！）",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "lesson_dates": [
+        "2026-12-21"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-22",
+      "domain_tags": [
+        "Video"
+      ]
+    },
+    {
+      "id": "s_just_to_make_sure",
+      "type": "pattern",
+      "term": "Just to make sure we're on the same page, ...",
+      "phonetic": "",
+      "pos": "pattern",
+      "meaning_zh": "为了确保咱们信息对齐/理解一致，……（跨国团队开会、核对 Spec、确认任务分工时最高情商的礼貌确认开场白）",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "lesson_dates": [
+        "2026-12-21"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-22",
+      "domain_tags": [
+        "Video"
+      ]
+    },
+    {
+      "id": "s_it_turns_out_that",
+      "type": "pattern",
+      "term": "It turns out that ...",
+      "phonetic": "",
+      "pos": "pattern",
+      "meaning_zh": "结果原来是……；查下来竟然是……（汇报 Bug 根因、揭示真相或讲搞笑生活反转时的核心万能句型！）",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "lesson_dates": [
+        "2026-12-21"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-22",
+      "domain_tags": [
+        "Video"
       ]
     }
   ]

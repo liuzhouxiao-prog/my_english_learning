@@ -1,0 +1,782 @@
+{
+  "schema_version": "1.0.0",
+  "lesson_id": "lesson-2026-12-21",
+  "date": "2026-12-21",
+  "title_en": "Picasso on the Monday Display Pipeline",
+  "title_zh": "周一显示流水线上的毕加索大展",
+  "category": "work",
+  "domains": [
+    "Video"
+  ],
+  "difficulty_cefr": "B2",
+  "tone_tags": [
+    "humorous",
+    "lively",
+    "slightly_exaggerated",
+    "uplifting"
+  ],
+  "art_style": "Studio Ghibli",
+  "cast": [
+    "protagonist",
+    "rtl_colleague",
+    "dv_lead",
+    "video_imp"
+  ],
+  "scenario_summary_zh": "周一早上 9:15，RTL 搭档兑现周五承诺送来冰美式，两人趁 10 点视频显示演示前跑一轮基础冒烟检查（sanity check），结果屏幕上规整的测试彩条瞬间歪斜成抽象派“毕加索名画”！一只晶莹剔透的棱镜小狐狸精灵（video_imp）跃出屏幕，把青、品红、金三色胶片条抛得错位横飞。在验证 Lead 冷静的白板对齐下，三人跳过治标不治本的临时绕行方案，两分钟定位到行字节对齐计数多加了一个填充字节，彻底清零所有 mismatch，元气满满开启新一周！",
+  "panels": [
+    {
+      "panel_number": 1,
+      "image_file": "images/panel_01.png",
+      "scene_description_en": "Bright sunlit Monday morning in the cozy digital IC verification studio. RTL colleague walks up to protagonist's dual-monitor workstation carrying two cups of iced coffee while the tiny green plush dinosaur perches happily on top of the left monitor.",
+      "image_prompt": "Studio Ghibli hand-drawn 2D anime film still, warm hand-painted watercolor and opaque gouache background, soft cel-shaded characters with fine sepia-ink outlines. Establishing medium-wide shot inside a cozy sunlit digital IC verification studio on a bright Monday morning with crisp warm morning sunbeams streaming through tall windows and leafy potted plants on the sill. Seated happily at a lived-in wooden desk with dual widescreen monitors showing calm abstract glowing green waveform curves (strictly no text), a mechanical keyboard, and a tiny cute green plush toy dinosaur perched on top of the left monitor is the youthful 30-year-old Chinese male IC verification engineer from the reference cast sheet (character #3): NO glasses at all, clear bright dark eyes, soft tousled dark-brown hair with airy bangs, cheerful sunny grin, dressed in his open relaxed light olive-beige cotton overshirt layered over a clean white crewneck tee and relaxed tapered navy trousers. Walking up cheerfully beside his desk is the fixed 29-year-old Chinese male RTL designer from the reference cast sheet (character #2): neat slightly spiky short black hair, mischievous friendly grin, navy-and-white striped polo shirt with a dark lightweight headset resting around his neck, khaki pants, handing over a clear cup of iced coffee with ice cubes while holding a second iced coffee cup for himself. Maintain exact faces, hairstyles, outfits, NO glasses on protagonist, proportions, and hand-painted Studio Ghibli watercolor style from the reference cast sheet. Strictly no text, no speech bubbles, no captions, no letters, no numbers, no logos, no watermarks.",
+      "narration_en": "Monday, 9:15 AM. Fresh iced coffee in hand, and a smooth Video display demo starts in forty-five minutes.",
+      "narration_zh": "周一上午 9:15。冰美式刚到手，离 10 点的视频显示流水线演示还有 45 分钟。",
+      "dialogues": [
+        {
+          "speaker": "rtl_colleague",
+          "en": "As promised from Friday—iced coffee on me! Ready for a quick sanity check before the Video demo?",
+          "zh": "兑现周五的承诺——今天冰美式我请客！准备好在视频演示前跑一轮快速冒烟检查了吗？",
+          "target_ids": [
+            "p_sanity_check"
+          ]
+        },
+        {
+          "speaker": "protagonist",
+          "en": "Best Monday gift ever! After we got to call it a day early on Friday, I have a good feeling about today.",
+          "zh": "这绝对是周一最棒的礼物！周五难得准点收工下班，我觉得今天也会顺顺利利的。",
+          "target_ids": [
+            "p_call_it_a_day"
+          ]
+        }
+      ]
+    },
+    {
+      "panel_number": 2,
+      "image_file": "images/panel_02.png",
+      "scene_description_en": "Expressive medium close-up reaction shot as the right monitor flashes bizarre diagonal scrambled rainbow color bars like a cubist painting, catching both engineers completely off guard.",
+      "image_prompt": "Studio Ghibli hand-drawn 2D anime film still, warm hand-painted watercolor and opaque gouache background, soft cel-shaded characters with fine sepia-ink outlines. Expressive medium close-up reaction shot at the same cozy sunlit IC verification desk (tiny green plush dinosaur perched atop the left monitor, two iced coffee cups resting safely on the wooden desk). The right widescreen monitor suddenly illuminates their faces with vibrant multicolored light, displaying hilariously sliced, diagonally sheared abstract rainbow color bars scrambled like a cubist modern painting (pure geometric color blocks only, strictly zero text or letters). On the left, the youthful 30-year-old protagonist (NO glasses, soft tousled dark-brown hair with one stray lock sticking up in comic disbelief, open light olive-beige cotton overshirt over a clean white tee) leans forward with wide surprised eyes and raised hands; right beside him, the lively 29-year-old RTL designer (spiky short black hair, navy-and-white striped polo shirt, dark headset around neck) blinks in startled confusion, holding his iced coffee straw halfway to his mouth. Maintain exact faces, NO glasses on protagonist, hairstyles, outfits, desk props, and Studio Ghibli watercolor style from the reference images. Strictly no text, no speech bubbles, no captions, no letters, no numbers, no logos, no watermarks.",
+      "narration_en": "Five seconds into the test frame, the crisp color bars look like an abstract painting.",
+      "narration_zh": "测试帧刚跑了五秒，原本整齐的彩条画面突然变成了抽象画。",
+      "dialogues": [
+        {
+          "speaker": "protagonist",
+          "en": "Whoa—hold everything! Why is the display scoreboard showing a huge mismatch on every single row?",
+          "zh": "哇——先停一下！为啥显示器的比对计分板每一行都在报大面积不匹配？",
+          "target_ids": [
+            "w_mismatch"
+          ]
+        },
+        {
+          "speaker": "rtl_colleague",
+          "en": "Huh? That's weird—the Video output looked completely clean on my bench five minutes ago!",
+          "zh": "咦？奇了怪了——五分钟前这视频输出在我自己本地环境里看着干干净净的呀！",
+          "target_ids": [
+            "p_on_my_bench"
+          ]
+        }
+      ]
+    },
+    {
+      "panel_number": 3,
+      "image_file": "images/panel_03.png",
+      "scene_description_en": "Playful two-shot at the desk: RTL colleague poses cheekily like an art curator admiring the cubist screen while protagonist chuckles and types on his mechanical keyboard to rerun a narrower test frame.",
+      "image_prompt": "Studio Ghibli hand-drawn 2D anime film still, warm hand-painted watercolor and opaque gouache background, soft cel-shaded characters with fine sepia-ink outlines. Lively medium two-shot at the sunlit wooden IC verification desk with the tiny green plush dinosaur on top of the left monitor and abstract diagonal rainbow bars on the right monitor (strictly zero text). On the right, the lively 29-year-old RTL designer (spiky short black hair, navy-and-white striped polo, dark headset around neck, khaki pants) leans back with a mischievous confident grin, gesturing playfully with one open hand toward the crooked rainbow screen like a proud museum art guide while holding a dry-erase marker in his other hand. Seated left, the youthful 30-year-old protagonist (NO glasses, tousled dark-brown hair, open light olive-beige cotton overshirt over clean white tee, navy trousers) laughs wryly while typing briskly on his mechanical keyboard to launch a fresh run. Maintain exact faces, NO glasses on protagonist, outfits, desk props, and Studio Ghibli watercolor style from the reference images. Strictly no text, no speech bubbles, no captions, no letters, no numbers, no watermarks.",
+      "narration_en": "Every hardware engineer has a secret talent for renaming a bug as a feature.",
+      "narration_zh": "每位硬件工程师都有一项隐藏天赋：把 Bug 现场包装成新特性。",
+      "dialogues": [
+        {
+          "speaker": "rtl_colleague",
+          "en": "Maybe we just invented Picasso mode? Seriously though, can you reproduce that display glitch with a smaller frame?",
+          "zh": "搞不好咱们刚发明了毕加索艺术模式？说正经的，你能用一张小尺寸画面复现这个显示小故障吗？",
+          "target_ids": [
+            "w_reproduce",
+            "w_glitch"
+          ]
+        },
+        {
+          "speaker": "protagonist",
+          "en": "Already running it—and yep, it fails every single time when the frame width is not a multiple of eight!",
+          "zh": "已经在跑啦——果然，只要画面宽度不是 8 的倍数，每次必现！",
+          "target_ids": []
+        }
+      ]
+    },
+    {
+      "panel_number": 4,
+      "image_file": "images/panel_04.png",
+      "scene_description_en": "Comedic Studio Ghibli exaggeration peak! A translucent iridescent glass prism fox spirit (video_imp) bursts playfully out of the monitor juggling misaligned glowing cyan, magenta, and gold film-strip frames into a crooked rainbow staircase while both engineers react with comic energy.",
+      "image_prompt": "Studio Ghibli hand-drawn 2D anime film still, warm hand-painted watercolor and opaque gouache background, soft cel-shaded characters with fine sepia-ink outlines. Dynamic slight low-angle medium-wide comedic fantasy shot inside the cozy sunlit IC verification studio (tiny green plush dinosaur perched atop the left monitor, blank pastel sticky notes fluttering gently on the corkboard behind the desk). Bursting magically out between the dual monitors in shimmering rainbow light refractions is the playful translucent iridescent glass prism fox-like Studio Ghibli spirit from the bottom-left of the reference cast sheet: glowing pastel-white, cyan, violet, and gold crystal-fox features with a fluffy iridescent tail and mischievous sparkling eyes, gleefully juggling a swirling cascade of misaligned glowing translucent cyan, magenta, and gold film-strip frames that slide sideways like a crooked glowing staircase. On the left, the youthful 30-year-old protagonist (NO glasses, tousled dark-brown hair, open light olive-beige cotton overshirt over clean white tee, navy trousers) leans back clutching his iced coffee cup in comical wide-eyed astonishment; on the right, the lively 29-year-old RTL designer (navy-and-white striped polo, dark headset around neck) points dramatically at the crooked floating frames with his dry-erase marker in sudden realization. Maintain exact faces, NO glasses on protagonist, outfits, prism fox design, and Studio Ghibli watercolor style from the reference images. Strictly no text, no speech bubbles, no captions, no letters, no numbers, no logos, no watermarks.",
+      "narration_en": "Inside the display pipeline, every pixel row is sliding one step too far to the right.",
+      "narration_zh": "显示流水线内部，每一行像素都在欢快地往右多滑了一格。",
+      "dialogues": [
+        {
+          "speaker": "protagonist",
+          "en": "Look at the waveform—each new line shifts by one extra pixel! No wonder the image looks sliced in half.",
+          "zh": "快看波形——每换新一行就多偏移一个像素！难怪画面看着像被斜着切开了一样。",
+          "target_ids": []
+        },
+        {
+          "speaker": "rtl_colleague",
+          "en": "Wait, there's a clear discrepancy between how your test and my RTL count the last byte of a row.",
+          "zh": "等等，你测试代码和我 RTL 在计算每行最后一个字节时，明显存在出入！",
+          "target_ids": [
+            "w_discrepancy"
+          ]
+        }
+      ]
+    },
+    {
+      "panel_number": 5,
+      "image_file": "images/panel_05.png",
+      "scene_description_en": "DV Lead arrives calmly with his insulated coffee cup and gathers both engineers at the sunlit studio whiteboard to align pixel versus byte row-width rules using clean geometric color blocks.",
+      "image_prompt": "Studio Ghibli hand-drawn 2D anime film still, warm hand-painted watercolor and opaque gouache background, soft cel-shaded characters with fine sepia-ink outlines. Crisp medium three-shot beside a sunlit glass-walled studio whiteboard covered in neat colorful geometric horizontal stacked rectangles and vertical alignment grid lines (pure geometric diagrams only, strictly zero letters or numbers). Standing calmly at the center-left holding his insulated coffee tumbler and tapping a clean vertical dashed alignment line on the whiteboard is the fixed 35-year-old Chinese verification lead from the reference cast sheet (character #1): tidy modern short black hair, sleek rectangular glasses, relaxed warm smile, charcoal knit vest over a crisp sky-blue collared shirt and dark trousers. Beside him, the youthful 30-year-old protagonist (NO glasses, tousled dark-brown hair, open light olive-beige cotton overshirt over clean white tee, navy trousers) leans in thoughtfully with an open hand gesturing at the block diagram, while the lively 29-year-old RTL designer (spiky short black hair, navy-and-white striped polo, headset around neck) examines the grid closely with his dry-erase marker tapped thoughtfully against his chin. Maintain exact faces, NO glasses on protagonist, outfits, and Studio Ghibli watercolor style from the reference images. Strictly no text, no speech bubbles, no captions, no letters, no numbers, no watermarks.",
+      "narration_en": "Thirty minutes to demo time—time for a calm whiteboard check instead of guessing.",
+      "narration_zh": "离演示还剩半小时——与其瞎猜，不如上白板冷静对齐。",
+      "dialogues": [
+        {
+          "speaker": "dv_lead",
+          "en": "Good catch, team. Just to make sure we're on the same page, is row alignment counted in pixels or in bytes?",
+          "zh": "抓得漂亮，伙计们。为了确保咱们理解完全一致，行对齐到底是按像素算还是按字节算？",
+          "target_ids": [
+            "s_just_to_make_sure",
+            "p_on_the_same_page"
+          ]
+        },
+        {
+          "speaker": "protagonist",
+          "en": "The spec says bytes! And we aren't out of the woods yet—if we only change the demo width, the real bug stays hidden.",
+          "zh": "规范里写明是按字节算！而且咱们还没脱离险境呢——要是只临时改演示分辨率，真正的 Bug 就藏起来了。",
+          "target_ids": [
+            "p_out_of_the_woods"
+          ]
+        }
+      ]
+    },
+    {
+      "panel_number": 6,
+      "image_file": "images/panel_06.png",
+      "scene_description_en": "Eureka moment at the whiteboard! RTL colleague taps his forehead with a sheepish grin as he draws a neat green alignment arrow, DV Lead advises fixing it cleanly instead of using a quick workaround, and the little prism fox peeks guiltily from the whiteboard tray.",
+      "image_prompt": "Studio Ghibli hand-drawn 2D anime film still, warm hand-painted watercolor and opaque gouache background, soft cel-shaded characters with fine sepia-ink outlines. Upbeat medium-wide shot at the same sunlit studio whiteboard showing colorful geometric aligned rectangular strips and a bright green curved arrow (strictly zero text, letters, or numbers). The lively 29-year-old RTL designer (spiky short black hair, navy-and-white striped polo, headset around neck) grins sheepishly while lightly tapping his forehead in a classic aha moment and holding his dry-erase marker up. Next to him, the 35-year-old verification lead (sleek rectangular glasses, charcoal knit vest over sky-blue shirt, insulated tumbler) gestures calmly with an encouraging smile, while the youthful 30-year-old protagonist (NO glasses, light olive-beige open cotton overshirt over clean white tee, navy trousers) nods enthusiastically with a relieved grin. Perched playfully on the whiteboard marker ledge in the foreground, the tiny translucent iridescent glass prism fox spirit (video_imp) tilts its head sheepishly while hiding one tiny glowing golden film rectangle behind its fluffy tail. Maintain exact faces, NO glasses on protagonist, outfits, prism fox design, and Studio Ghibli watercolor style from the reference images. Strictly no text, no speech bubbles, no captions, no letters, no numbers, no watermarks.",
+      "narration_en": "Two minutes on the whiteboard beats two hours of staring at logs.",
+      "narration_zh": "白板上对齐两分钟，胜过埋头干瞪眼看两小时日志。",
+      "dialogues": [
+        {
+          "speaker": "rtl_colleague",
+          "en": "Aha! It turns out that my line counter added one extra padding byte at the end of every narrow row!",
+          "zh": "啊哈！查下来原来是我的行计数器在每一条窄行末尾多加了一个填充字节！",
+          "target_ids": [
+            "s_it_turns_out_that"
+          ]
+        },
+        {
+          "speaker": "dv_lead",
+          "en": "Skip any quick workaround—fixing that one counter line properly is safer and takes two minutes.",
+          "zh": "别用什么临时绕行方案了——直接把那一行计数器逻辑老老实实修好更稳妥，两分钟就搞定。",
+          "target_ids": [
+            "w_workaround"
+          ]
+        }
+      ]
+    },
+    {
+      "panel_number": 7,
+      "image_file": "images/panel_07.png",
+      "scene_description_en": "Triumphant rerun back at the dual-monitor desk! The right monitor now shines with razor-sharp vertical rainbow color bars and clean green waveforms as the prism fox neatly snaps its glowing film frames into sync and bows happily.",
+      "image_prompt": "Studio Ghibli hand-drawn 2D anime film still, warm hand-painted watercolor and opaque gouache background, soft cel-shaded characters with fine sepia-ink outlines. Energetic joyful medium shot back at the sunlit dual-monitor IC verification desk (tiny green plush dinosaur perched proudly atop the left monitor). The right widescreen monitor radiates crisp, razor-sharp, perfectly straight vertical rainbow color bars, while the left monitor displays smooth aligned glowing emerald-green waveform waves (strictly zero text on any screen). Floating happily above the monitors, the tiny translucent iridescent glass prism fox spirit (video_imp) snaps its glowing cyan, magenta, and gold film-strip frames neatly into one straight sparkling line and gives a cute playful bow as warm golden sparkles drift upward. Seated at the mechanical keyboard, the youthful 30-year-old protagonist (NO glasses, open light olive-beige overshirt over clean white tee) beams triumphantly with a bright thumbs-up; beside him, the 29-year-old RTL designer (striped polo, headset around neck) pumps his fist with a huge grin, and the 35-year-old verification lead (charcoal knit vest over sky-blue shirt, rectangular glasses) smiles warmly holding his tumbler. Maintain exact faces, NO glasses on protagonist, outfits, prism fox design, and Studio Ghibli watercolor style from the reference images. Strictly no text, no speech bubbles, no captions, no letters, no numbers, no watermarks.",
+      "narration_en": "One clean line-counter fix, one fast rerun—and Picasso steps aside for crystal-clear color bars.",
+      "narration_zh": "改完那一行计数器逻辑、快速重跑一遍——毕加索退场，丝滑清晰的彩条准时上线。",
+      "dialogues": [
+        {
+          "speaker": "protagonist",
+          "en": "Zero mismatches across every frame width—even the weird narrow ones!",
+          "zh": "所有画面宽度零不匹配——连那些奇葩窄分辨率都全过了！",
+          "target_ids": [
+            "w_mismatch"
+          ]
+        },
+        {
+          "speaker": "rtl_colleague",
+          "en": "Now we're really out of the woods! And everyone's on the same page before the demo starts.",
+          "zh": "这下咱们才算真正脱离险境！而且演示开始前大家思路也完全对齐了。",
+          "target_ids": [
+            "p_out_of_the_woods",
+            "p_on_the_same_page"
+          ]
+        }
+      ]
+    },
+    {
+      "panel_number": 8,
+      "image_file": "images/panel_08.png",
+      "scene_description_en": "Warm uplifting late-morning studio epilogue! Sunlight pours through tall windows as protagonist, RTL colleague, and DV Lead clink their iced coffee cups and insulated tumbler in a cheerful Monday morning toast before the 10 AM demo.",
+      "image_prompt": "Studio Ghibli hand-drawn 2D anime film still, warm hand-painted watercolor and opaque gouache background, soft cel-shaded characters with fine sepia-ink outlines. Heartwarming sunlit late-morning medium-wide epilogue shot inside the bright cozy semiconductor engineering studio, filled with warm sparkling Monday morning sunlight pouring through tall windows with lush leafy potted plants on the sill and glowing dust motes in the air. Standing happily together beside the wooden desk, the youthful 30-year-old protagonist (NO glasses, soft tousled dark-brown hair, open light olive-beige cotton overshirt over clean white tee, navy trousers, cream canvas sneakers), the lively 29-year-old RTL designer (spiky short black hair, navy-and-white striped polo, headset around neck, khaki pants), and the approachable 35-year-old verification lead (tidy short black hair, sleek rectangular glasses, charcoal knit vest over sky-blue collared shirt) cheerfully clink their two iced coffee cups and insulated tumbler in an upbeat team toast with bright warm smiles. In the sunlit background on the desk, the monitor glows with spotless straight rainbow test bars (zero text) and the tiny green plush toy dinosaur sits proudly on top of the left monitor catching a sunbeam. Maintain exact faces, NO glasses on protagonist, hairstyles, outfits, and Studio Ghibli watercolor style from the reference images. Strictly no text, no speech bubbles, no captions, no letters, no numbers, no logos, no watermarks.",
+      "narration_en": "9:50 AM. Ten minutes to spare, spotless video output, and Monday is off to a great start.",
+      "narration_zh": "上午 9:50。还富余十分钟，视频画面一尘不染，这周一开局太稳了。",
+      "dialogues": [
+        {
+          "speaker": "dv_lead",
+          "en": "Great teamwork! One thorough sanity check saved the whole demo—let's take a quick break before ten.",
+          "zh": "配合太棒了！一轮扎实的冒烟检查救了整场演示——十点前咱们先歇口气。",
+          "target_ids": [
+            "p_sanity_check"
+          ]
+        },
+        {
+          "speaker": "protagonist",
+          "en": "If the rest of the week goes this smoothly, we might actually call it a day on time again!",
+          "zh": "要是这周剩下几天都这么顺，咱们搞不好又能准点收工下班啦！",
+          "target_ids": [
+            "p_call_it_a_day"
+          ]
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "w_mismatch",
+      "term": "mismatch",
+      "phonetic": "/ˈmɪs.mætʃ/",
+      "pos": "n./v.",
+      "cefr": "B2",
+      "is_review": false,
+      "meaning_zh": "不匹配；对不上号；（验证比对中的）数据/信号不一致",
+      "meaning_en": "A failure to correspond or match; in IC verification, a discrepancy between expected reference output and actual RTL output.",
+      "roots": [
+        {
+          "part": "mis-",
+          "meaning": "Old English prefix: wrongly, badly, astray（错误地、走偏地）"
+        },
+        {
+          "part": "match",
+          "meaning": "Old English gemæcca: mate, equal pair（成对的、相配之物）"
+        }
+      ],
+      "etymology": "由古英语否定前缀 mis-（错、偏）与名词/动词 match（源自古英语 gemæcca，原指“成双成对的伴侣或势均力敌的对手”）组合而成，字面意为“配错了的一对”。在数字芯片验证（尤其是 UVM scoreboard、CRC、像素比对和总线宽度核对）里，它几乎是每天打开 log 看到频率最高的核心词之一。",
+      "memory_hook": "联想 UVM scoreboard 的“连连看”——Reference Model 和 RTL 的像素本来应该严丝合缝成双配对（match），一旦多滑了一个字节，立刻弹出满屏红字 mismatch！",
+      "derivatives": [
+        {
+          "word": "mismatched",
+          "pos": "adj.",
+          "meaning_zh": "不配对的；错位的（如 mismatched widths 位宽不匹配）"
+        },
+        {
+          "word": "unmatched",
+          "pos": "adj.",
+          "meaning_zh": "无与伦比的；未配对的"
+        },
+        {
+          "word": "matchup",
+          "pos": "n.",
+          "meaning_zh": "配对；对决"
+        },
+        {
+          "word": "rematch",
+          "pos": "n.",
+          "meaning_zh": "重赛；再战"
+        }
+      ],
+      "nuance_compare": "比起基础词 difference（笼统的“不同”）或 error（宽泛的“报错”），mismatch 精准表达“两份本应逐项对齐的东西对不上号”（比如 data mismatch、width mismatch、clock mismatch），在波形分析和写 Bug 单时最地道。",
+      "panel_numbers": [
+        2,
+        7
+      ],
+      "extra_examples": [
+        {
+          "en": "The scoreboard flagged a 1-byte data mismatch on the very last pixel of line 480.",
+          "zh": "计分板在第 480 行的最后一个像素上标出了 1 字节的数据不匹配。",
+          "context": "work"
+        },
+        {
+          "en": "My son insisted on wearing mismatched dinosaur socks because he said each foot needed its own hero.",
+          "zh": "儿子坚持要穿两只不配对的恐龙袜子，说左右脚各有各的英雄。",
+          "context": "life"
+        }
+      ]
+    },
+    {
+      "id": "w_reproduce",
+      "term": "reproduce",
+      "phonetic": "/ˌriː.prəˈdjuːs/",
+      "pos": "v.",
+      "cefr": "B2",
+      "is_review": false,
+      "meaning_zh": "复现（Bug/故障）；再现；复制",
+      "meaning_en": "To make a bug, error, or result happen again under controlled conditions so it can be investigated and fixed.",
+      "roots": [
+        {
+          "part": "re-",
+          "meaning": "Latin prefix: again, back（再次、重新）"
+        },
+        {
+          "part": "pro-",
+          "meaning": "Latin prefix: forward, forth（向前、出来）"
+        },
+        {
+          "part": "duc / duct",
+          "meaning": "Latin ducere: to lead, bring（引导、带出）"
+        }
+      ],
+      "etymology": "源自拉丁语 producere（引出、带来），加上前缀 re-（再次），字面意思是“再次把它带出来”。在芯片前端验证与工程排错中，reproduce 专指“用同一套随机种子（seed）或更小、更快的定向测试把故障稳定复现出来”，是定位根因前最关键的一步。",
+      "memory_hook": "抓住词根 duc（引导）：re + pro + duce = 把藏起来的 Bug 用同一个 seed “再次引出水面”！",
+      "derivatives": [
+        {
+          "word": "reproducible",
+          "pos": "adj.",
+          "meaning_zh": "可稳定复现的（如 a 100% reproducible failure）"
+        },
+        {
+          "word": "reproduction",
+          "pos": "n.",
+          "meaning_zh": "复现步骤；复制品"
+        },
+        {
+          "word": "deduce",
+          "pos": "v.",
+          "meaning_zh": "推断、演绎（de- 向下 + duc 引出结论）"
+        },
+        {
+          "word": "induce",
+          "pos": "v.",
+          "meaning_zh": "诱发、引起（in- 向内 + duc 引发）"
+        }
+      ],
+      "nuance_compare": "国内工程师口语常误用中式直译 *make the bug happen again* 或 *repeat the bug*；地道英文技术协作中，“复现问题”一律用 reproduce the bug / failure（而 repeat 指重复动作本身，不强调重现故障现象）。",
+      "panel_numbers": [
+        3
+      ],
+      "extra_examples": [
+        {
+          "en": "Can you reproduce this Ethernet packet drop with a smaller testbench so simulation runs faster?",
+          "zh": "你能用更轻量一点的测试平台复现这个以太网丢包吗？这样仿真跑得更快。",
+          "context": "work"
+        },
+        {
+          "en": "I tried to reproduce Grandma's crispy pan-fried dumplings, and the cat looked very skeptical.",
+          "zh": "我试着复刻老妈做的脆皮煎饺，旁边蓝白猫一脸怀疑地盯着我。",
+          "context": "life"
+        }
+      ]
+    },
+    {
+      "id": "w_glitch",
+      "term": "glitch",
+      "phonetic": "/ɡlɪtʃ/",
+      "pos": "n./v.",
+      "cefr": "B2",
+      "is_review": false,
+      "meaning_zh": "（硬件信号）毛刺；短暂异常故障；（视频/显示）花屏、跳帧小故障",
+      "meaning_en": "A sudden, usually brief malfunction, visual artifact, or unwanted electrical pulse in a hardware or software system.",
+      "roots": [
+        {
+          "part": "glitsh",
+          "meaning": "Yiddish glitsh: a slippery place, a slip（打滑、溜了一下）"
+        },
+        {
+          "part": "glitschen",
+          "meaning": "Middle High German: to slide, glide（滑动，与英语 glide 同源）"
+        }
+      ],
+      "etymology": "源自意第绪语 glitsh（打滑、滑了一脚），追根溯源与中古高地德语 glitschen 及英语 glide（滑行）同源。20 世纪 60 年代由美国航天员约翰·格伦（John Glenn）在 NASA 水星计划中带火，用来形容电路里突如其来的电压“小毛刺”，后来成为半导体硬件（如 clock glitch 时钟毛刺、display glitch 画面故障）和日常口语中极高人气的词。",
+      "memory_hook": "把 glitch 和同源词 glide（滑行）连在一起记：信号波形或视频像素本来平稳滑行，突然“脚底打滑（glitch）”闪了一下毛刺！",
+      "derivatives": [
+        {
+          "word": "glitchy",
+          "pos": "adj.",
+          "meaning_zh": "动不动卡顿/花屏/出小毛病的"
+        },
+        {
+          "word": "glitch-free",
+          "pos": "adj.",
+          "meaning_zh": "无毛刺的（IC 面试高频词：glitch-free clock switch！）"
+        },
+        {
+          "word": "glide",
+          "pos": "v.",
+          "meaning_zh": "平滑移动、滑行（同源词）"
+        }
+      ],
+      "nuance_compare": "相对于通用词 bug（偏代码逻辑错误）或 crash（彻底崩溃死机），glitch 更有物理与画面感：在 IC 领域既指电平瞬态“毛刺”（timing/clock glitch），也指视频花屏、音频卡顿等“突然抽风的小故障”。",
+      "panel_numbers": [
+        3
+      ],
+      "extra_examples": [
+        {
+          "en": "We need a glitch-free clock mux here so switching video modes won't corrupt a frame.",
+          "zh": "这里需要一个无毛刺时钟切换器，免得切换视频模式时把画面搞花。",
+          "context": "work"
+        },
+        {
+          "en": "There was a brief audio glitch on the call, so I asked the team to repeat the schedule.",
+          "zh": "刚刚电话会议声音突然卡了一下，所以我请大家把排期再重复一遍。",
+          "context": "work"
+        }
+      ]
+    },
+    {
+      "id": "w_discrepancy",
+      "term": "discrepancy",
+      "phonetic": "/dɪˈskrep.ən.si/",
+      "pos": "n.",
+      "cefr": "B2+",
+      "is_review": false,
+      "meaning_zh": "差异；出入；不一致（尤指本该一致的规范、数据或行为之间对不上）",
+      "meaning_en": "An unexpected or illogical difference between two specifications, figures, or behaviors that ought to agree.",
+      "roots": [
+        {
+          "part": "dis-",
+          "meaning": "Latin prefix: apart, in different directions（分开、各异）"
+        },
+        {
+          "part": "crep",
+          "meaning": "Latin crepare: to rattle, creak, sound（发出声响、吱嘎作响）"
+        },
+        {
+          "part": "-ancy",
+          "meaning": "noun suffix: state or quality（名词后缀，表状态）"
+        }
+      ],
+      "etymology": "源自拉丁语 discrepantia（不和谐、分歧），由 dis-（分开）+ crepare（发出声响）构成，最初是个生动的音乐比喻——乐器合奏时“各响各的调、不合拍”。进入职场与工程英语后，专门指“Spec 文档和 RTL 代码、或两份报表之间出现了说不通的出入”。",
+      "memory_hook": "想象验证工程师和 RTL 设计师对 Spec 时像两把没调准音的吉他“各弹各的调（dis + crep）”——发现 discrepancy，立刻拉到白板调音对齐！",
+      "derivatives": [
+        {
+          "word": "discrepant",
+          "pos": "adj.",
+          "meaning_zh": "有出入的；不一致的"
+        },
+        {
+          "word": "decrepit",
+          "pos": "adj.",
+          "meaning_zh": "老旧破败的（原指走起来吱嘎作响的，同源词根 crep）"
+        },
+        {
+          "word": "crevice",
+          "pos": "n.",
+          "meaning_zh": "细缝、裂隙（源自 crepare 啪地裂开，同源词）"
+        }
+      ],
+      "nuance_compare": "普通词 difference 只是中性地说“两者不一样”（比如两杯咖啡口味不同）；discrepancy 则自带排查语气，专指“按理说必须完全一致的东西却出现了出入”（比如 spec discrepancy、counter discrepancy），汇报问题时比 difference 专业得多。",
+      "panel_numbers": [
+        4
+      ],
+      "extra_examples": [
+        {
+          "en": "During testplan review, we spotted a small discrepancy between the register table and the prose description.",
+          "zh": "在评审测试计划时，我们发现寄存器表格和文字描述之间有一处小出入。",
+          "context": "work"
+        },
+        {
+          "en": "My wife laughed when she caught a tiny discrepancy in my story about how many cookies our son ate.",
+          "zh": "老婆一眼看出我汇报儿子吃了几块饼干时前后数字有出入，直接笑出声。",
+          "context": "life"
+        }
+      ]
+    },
+    {
+      "id": "w_workaround",
+      "term": "workaround",
+      "phonetic": "/ˈwɜːk.ə.raʊnd/",
+      "pos": "n.",
+      "cefr": "B2",
+      "is_review": false,
+      "meaning_zh": "临时规避方案；绕行变通办法（不改根因、先绕开坑让系统跑通）",
+      "meaning_en": "A temporary method or bypass for getting past a bug or limitation without yet fixing the underlying root cause.",
+      "roots": [
+        {
+          "part": "work",
+          "meaning": "Old English weorc: deed, action, labor（运作、处理，与希腊语 ergon/energy 同源）"
+        },
+        {
+          "part": "around",
+          "meaning": "a- (in/on) + round: bypassing an obstacle（绕着圈避开障碍）"
+        }
+      ],
+      "etymology": "20 世纪 60 年代诞生于工程与计算机领域的复合词，直接由动词短语 work around（绕过障碍继续干活）合并为名词 workaround。在半导体行业里非常实用——比如芯片流片后发现硬件小缺陷，固件团队往往会写一个软件 workaround 来“绕过”硬件坑；但在流片前，能根治就尽量不留 workaround。",
+      "memory_hook": "路中间有个 Bug 大坑：拿铲子填平叫 fix（根治），先修条临时小路“绕着走（work + around）”叫 workaround！",
+      "derivatives": [
+        {
+          "word": "workable",
+          "pos": "adj.",
+          "meaning_zh": "行得通的；可操作的"
+        },
+        {
+          "word": "workflow",
+          "pos": "n.",
+          "meaning_zh": "工作流；流程"
+        },
+        {
+          "word": "framework",
+          "pos": "n.",
+          "meaning_zh": "框架（如 UVM verification framework）"
+        }
+      ],
+      "nuance_compare": "不要把 workaround 和 solution / fix 混用：fix 是彻底解决根因（root-cause fix），workaround 明确带有“权宜之计、先绕过去应急”的含义，在 tape-out 决策和跨团队沟通中区分这两个词非常关键。",
+      "panel_numbers": [
+        6
+      ],
+      "extra_examples": [
+        {
+          "en": "Firmware can add a temporary workaround for the bring-up board, while we put the clean fix into the next tape-out.",
+          "zh": "固件可以先在调试板上加个临时规避方案，同时我们把彻底修复合进下一次流片。",
+          "context": "work"
+        },
+        {
+          "en": "When the toddler refused to brush his teeth, Grandma's clever workaround was letting his plush T-Rex go first.",
+          "zh": "儿子死活不肯刷牙时，奶奶的机智绕行方案是先让他的绿色小霸王龙刷一遍。",
+          "context": "life"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p_sanity_check",
+      "term": "sanity check",
+      "is_review": false,
+      "meaning_zh": "冒烟测试；基础合理性检查（国内 IC 团队常说的“跑个 sanity / 冒烟摸底”）",
+      "literal_vs_idiomatic": "字面意思是“神智清醒度检查”（确认自己没发疯）；在芯片验证和软件工程中，它对应国内工程师常挂在嘴边的“基础冒烟检查 / 合理性快速摸底”——在跑大回归或正式演示前，先用几分钟快速验一遍基本盘有没有离谱翻车。",
+      "etymology_or_origin": "sanity 源自拉丁语 sanitas（健康、神智清醒，与 sane 同源）。20 世纪后期在工程、数学和科技团队里流行起来，带着一点工程师式的幽默：“先做个基本常识检查，确定结果不是彻底疯了！”",
+      "memory_hook": "中文里你说“先跑个冒烟/sanity 看看没大毛病再上大回归”，换成地道英文就是 'Let's run a quick sanity check first!'",
+      "register": "workplace / IC industry idiom",
+      "synonyms_or_variants": [
+        "smoke test（冒烟测试，侧重跑基本用例）",
+        "quick reality check（快速核对）",
+        "sanity test（基础连通性测试）"
+      ],
+      "panel_numbers": [
+        1,
+        8
+      ],
+      "extra_examples": [
+        {
+          "en": "Before kicking off the 5,000-seed overnight regression, always run a 5-minute sanity check on the new RTL.",
+          "zh": "在拉起 5000 条种子的夜间大回归前，务必先对新 RTL 跑个 5 分钟的基础冒烟检查。",
+          "context": "work"
+        },
+        {
+          "en": "Could you do a quick sanity check on my abstract before I upload the paper tonight?",
+          "zh": "今晚提交论文前，能帮我快速扫一眼摘要、把把关看看有没有硬伤吗？",
+          "context": "life"
+        }
+      ]
+    },
+    {
+      "id": "p_on_my_bench",
+      "term": "on my bench",
+      "is_review": false,
+      "meaning_zh": "在我本地环境里；在我自己的测试台/工作台上（IC 行业地道表达）",
+      "literal_vs_idiomatic": "字面是“在我的实验长凳/工作台上”，地道行业含义就是国内 IC 团队嘴里的“在我本地环境 / 我自己测试台子上”。RTL 同事最爱说的一句幽默名言就是 'It works on my bench!'（“在我本地跑得好好的呀！”）。",
+      "etymology_or_origin": "源自传统硬件电子实验室里摆满示波器、电源和开发板的实验长台（lab bench / workbench）。现代数字芯片仿真虽然搬进了服务器，但 UVM 的 testbench（测试平台）和口语里的 on my bench（在我本地台子上）完整保留了这个硬件人的专属印记。",
+      "memory_hook": "把 testbench（测试平台）拆开看就秒懂：on my bench = 在我自己的测试台上/本地环境里！下次听到同事说 'clean on my bench' 立刻会心一笑。",
+      "register": "workplace / IC industry idiom",
+      "synonyms_or_variants": [
+        "in my local setup（在我本地环境）",
+        "on my local testbench（在我本地测试平台）",
+        "works on my machine（软件口语对应版）"
+      ],
+      "panel_numbers": [
+        2
+      ],
+      "extra_examples": [
+        {
+          "en": "The Video block passed on my bench, so let's check if our top-level config file differs.",
+          "zh": "视频模块在我本地环境是全过的，咱们看看是不是顶层配置文件不一样。",
+          "context": "work"
+        },
+        {
+          "en": "We caught the timing issue on the lab bench before the customer ever saw the board.",
+          "zh": "客户还没拿到板子前，我们就在实验室台架上把这个时序问题抓出来了。",
+          "context": "work"
+        }
+      ]
+    },
+    {
+      "id": "p_on_the_same_page",
+      "term": "on the same page",
+      "is_review": false,
+      "meaning_zh": "达成共识；信息对齐；理解一致（职场“对齐一下”的最地道英文！）",
+      "literal_vs_idiomatic": "字面是“翻到同一页书上”，地道含义是“团队成员对需求、Spec 细节或行动计划的理解完全对齐，没有信息差”。",
+      "etymology_or_origin": "源自合唱团排练、乐队合奏或课堂齐读时，所有人必须翻到乐谱/书本的同一页才能步调一致。20 世纪后期成为英语职场站会、跨团队评审和日常家庭沟通中几乎天天都会听到的高频习语。",
+      "memory_hook": "国内职场天天说“拉个会对齐一下”，以后直接优雅地说 'Let's get on the same page!'——大家翻到 Spec 同一页，Bug 再也不会各唱各的调！",
+      "register": "workplace / spoken",
+      "synonyms_or_variants": [
+        "aligned on this（在这件事上对齐）",
+        "in sync（保持同步）",
+        "speaking the same language（说到一块儿去）"
+      ],
+      "panel_numbers": [
+        5,
+        7
+      ],
+      "extra_examples": [
+        {
+          "en": "Let's spend five minutes reviewing the DMA handshake diagram so RTL and DV are on the same page.",
+          "zh": "咱们花五分钟过一遍 DMA 握手时序图，确保 RTL 和 DV 理解完全对齐。",
+          "context": "work"
+        },
+        {
+          "en": "Grandma and I are finally on the same page: no chocolate cookies after 6 PM!",
+          "zh": "我跟老妈终于达成共识了：晚上六点以后绝对不给巧克力饼干！",
+          "context": "life"
+        }
+      ]
+    },
+    {
+      "id": "p_call_it_a_day",
+      "term": "call it a day",
+      "is_review": true,
+      "meaning_zh": "今天就到这里；收工下班",
+      "literal_vs_idiomatic": "字面是“把它算作一整天”，地道含义是“今天活干得够漂亮了，咱们收工下班吧！”",
+      "etymology_or_origin": "19 世纪末源自美式口语 call it half a day（半天就收工），20 世纪初固定为 call it a day，意思是“把眼前已完成的进度正式算作今天的一天工作”。",
+      "memory_hook": "【SRS 复习打卡】衔接上周五第 1 课：周五修完 DMA 准点 call it a day，周一修完 Video 照样冲着准点收工去！",
+      "register": "spoken",
+      "synonyms_or_variants": [
+        "wrap up for the day",
+        "call it a night（晚上收工）",
+        "pack it in"
+      ],
+      "panel_numbers": [
+        1,
+        8
+      ],
+      "extra_examples": [
+        {
+          "en": "The video demo went smoothly and the logs are clean—let's call it a day!",
+          "zh": "视频演示顺顺利利，日志也干干净净——今天收工下班吧！",
+          "context": "work"
+        },
+        {
+          "en": "After reading two picture books, our three-year-old finally yawned and agreed to call it a day.",
+          "zh": "听完两本绘本后，三岁儿子终于打着哈欠同意今天玩到这儿去睡觉了。",
+          "context": "life"
+        }
+      ]
+    },
+    {
+      "id": "p_out_of_the_woods",
+      "term": "out of the woods",
+      "is_review": true,
+      "meaning_zh": "脱离险境；渡过难关；走出困境",
+      "literal_vs_idiomatic": "字面是“走出幽暗密林”，常用于否定句 not out of the woods yet（提醒大家别高兴太早，还没完全安全）或肯定句 really out of the woods（彻底渡过难关）。",
+      "etymology_or_origin": "18 世纪末流行于英美英语，比喻旅人走出容易迷路遇险的茂密森林，重见开阔坦途。",
+      "memory_hook": "【SRS 复习打卡】注意今天一负一正的黄金用法：第 5 格提醒 we aren't out of the woods yet（还没脱险别大意），第 7 格彻底修完才欢呼 Now we're really out of the woods！",
+      "register": "spoken",
+      "synonyms_or_variants": [
+        "in the clear（彻底安全无忧）",
+        "past the worst of it（熬过最难关）",
+        "over the hump（翻过难关）"
+      ],
+      "panel_numbers": [
+        5,
+        7
+      ],
+      "extra_examples": [
+        {
+          "en": "The smoke test passed, but we're not out of the woods until the corner-case widths turn green too.",
+          "zh": "冒烟测试过了，但在那些边界宽度用例也全绿之前，咱们还不算彻底脱险。",
+          "context": "work"
+        },
+        {
+          "en": "Once the overnight experiment curve converged cleanly, my wife knew her paper was finally out of the woods.",
+          "zh": "通宵实验曲线漂亮收敛之后，老婆知道这篇论文总算渡过难关了。",
+          "context": "life"
+        }
+      ]
+    }
+  ],
+  "sentence_patterns": [
+    {
+      "id": "s_just_to_make_sure",
+      "pattern": "Just to make sure we're on the same page, ...",
+      "is_review": false,
+      "function_zh": "为了确保咱们信息对齐/理解一致，……（跨国团队开会、核对 Spec、确认任务分工时最高情商的礼貌确认开场白）",
+      "structure_breakdown": "目的状语短语 Just to make sure (that) we're on the same page, + 逗号 + 你想核对的核心问题或一句话总结（陈述句或一般疑问句均可）。",
+      "usage_notes": "比直接问 'Do you understand?'（听起来像老师考学生，略显生硬）温和、专业十倍！它把责任揽成“我们一起核对”，不管是对 RTL 同事、架构师还是老板都非常加分。",
+      "common_pitfalls_zh": "① 避免漏掉逗号或连词衔接，直接接完整句子即可；② 避免说成生硬中式问句 *Let me confirm with you if you understand*；③ make sure 后面的 that 在口语里常省略，读起来更流畅自然。",
+      "panel_numbers": [
+        5
+      ],
+      "extra_examples": [
+        {
+          "en": "Just to make sure we're on the same page, are we freezing the Video RTL branch this Thursday at 6 PM?",
+          "zh": "为了确保咱们信息对齐，我们是本周四下午六点冻结视频模块 RTL 分支对吧？",
+          "context": "work"
+        },
+        {
+          "en": "Just to make sure we're on the same page, I'm picking up our son while you finish your advisor meeting, right?",
+          "zh": "确认一下咱们没记岔：你开完导师组会前我去接儿子，对吧？",
+          "context": "life"
+        }
+      ]
+    },
+    {
+      "id": "s_it_turns_out_that",
+      "pattern": "It turns out that ...",
+      "is_review": false,
+      "function_zh": "结果原来是……；查下来竟然是……（汇报 Bug 根因、揭示真相或讲搞笑生活反转时的核心万能句型！）",
+      "structure_breakdown": "形式主语 It + 动词短语 turns out（过去叙事可用 turned out）+ that（口语常可省略）+ 揭示真相的完整从句。",
+      "usage_notes": "在每日站会和 Bug triage 中极度高频！每当你花了一小时拉波形终于破案，一句 'It turns out that...' 就能干净利落地把大家注意力引向最终根因，比干巴巴的 'The reason is...' 生动得多。",
+      "common_pitfalls_zh": "最大中式高频坑：千万不要用被动语态误写成 *It is turned out that...* 或 *It was turned out that...*！turn out 本身就是主动形式表“结果证明是”，永远直接用 It turns out / It turned out！",
+      "panel_numbers": [
+        6
+      ],
+      "extra_examples": [
+        {
+          "en": "It turns out that the Ethernet CRC error only happened when pause frames arrived back to back.",
+          "zh": "查下来原来以太网 CRC 错误只在流控暂停帧连续到达时才会触发。",
+          "context": "work"
+        },
+        {
+          "en": "It turns out that our British Shorthair cat was the one hiding my son's green plush dinosaur under the sofa!",
+          "zh": "结果原来是咱家英短蓝白猫把儿子的绿色小恐龙藏到了沙发底下！",
+          "context": "life"
+        }
+      ]
+    }
+  ],
+  "daily_checkin_prompts": [
+    {
+      "prompt_id": "chk_01_comprehension",
+      "type": "comprehension",
+      "prompt_zh": "行业表达秒懂测试：今天漫画里出现了两个中文 IC 团队天天用、但英文特别地道的表达——`sanity check` 和 `on my bench`，用中文一句话说说它们各自对应你们平时工作里的什么说法？",
+      "prompt_en": "Quick industry-idiom check: What exact workplace phrases do 'sanity check' and 'on my bench' correspond to in your daily IC verification work?",
+      "target_ids": [
+        "p_sanity_check",
+        "p_on_my_bench"
+      ]
+    },
+    {
+      "prompt_id": "chk_02_sentence",
+      "type": "sentence_making",
+      "prompt_zh": "一句实战造句：挑今天最顺手的 1–2 个表达（比如 `mismatch` / `reproduce` / `workaround` / `It turns out that ...` / `Just to make sure we're on the same page, ...`），结合你真实的工作或家里趣事造一句英文！",
+      "prompt_en": "Write 1 original English sentence using 1–2 targets from today about a real IC verification moment or family scene!",
+      "target_ids": [
+        "w_mismatch",
+        "w_reproduce",
+        "w_workaround",
+        "s_just_to_make_sure",
+        "s_it_turns_out_that"
+      ]
+    },
+    {
+      "prompt_id": "chk_03_rating",
+      "type": "self_rating",
+      "prompt_zh": "一句话超轻量打卡：直接回一句自然语言就行（无需 JSON！）——顺手提一下今天下调到 B2-solid 后的难度体感觉如何（太简单 / 刚好 / 偏难）、好玩几分（1–5），以及今天的新词或两个复习词（`call it a day` / `out of the woods`）里还有哪些模糊或不熟！",
+      "prompt_en": "Reply in one casual sentence with difficulty/enjoyment feedback, whether 'call it a day' and 'out of the woods' feel solid now, and any fuzzy/unfamiliar items!",
+      "target_ids": [
+        "w_mismatch",
+        "w_reproduce",
+        "w_glitch",
+        "w_discrepancy",
+        "w_workaround",
+        "p_sanity_check",
+        "p_on_my_bench",
+        "p_on_the_same_page",
+        "p_call_it_a_day",
+        "p_out_of_the_woods",
+        "s_just_to_make_sure",
+        "s_it_turns_out_that"
+      ]
+    }
+  ]
+}
