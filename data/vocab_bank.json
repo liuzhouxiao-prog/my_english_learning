@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-21T02:49:44Z",
+  "updated_at": "2026-12-22T02:01:43Z",
   "items": [
     {
       "id": "w_intermittent",
@@ -138,9 +138,10 @@
       "pos": "phrase",
       "meaning_zh": "精准锁定（根因、细节、时间）；把飘忽的问题钉死",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-22",
       "lesson_dates": [
-        "2026-12-18"
+        "2026-12-18",
+        "2026-12-22"
       ],
       "status": "fuzzy",
       "ease_factor": 2.35,
@@ -148,7 +149,11 @@
       "repetitions": 0,
       "next_review_date": "2026-12-19",
       "domain_tags": [
-        "DMA"
+        "DMA",
+        "3-year-old son",
+        "wife (PhD candidate)",
+        "mother (primary childcare helper)",
+        "British Shorthair blue-and-white cat"
       ]
     },
     {
@@ -203,9 +208,10 @@
       "pos": "pattern",
       "meaning_zh": "如果我说错了请纠正我，但……（职场高情商礼貌质疑、指正 Bug 或对齐 Spec 的黄金开场白）",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-22",
       "lesson_dates": [
-        "2026-12-18"
+        "2026-12-18",
+        "2026-12-22"
       ],
       "status": "fuzzy",
       "ease_factor": 2.35,
@@ -213,7 +219,11 @@
       "repetitions": 0,
       "next_review_date": "2026-12-19",
       "domain_tags": [
-        "DMA"
+        "DMA",
+        "3-year-old son",
+        "wife (PhD candidate)",
+        "mother (primary childcare helper)",
+        "British Shorthair blue-and-white cat"
       ]
     },
     {
@@ -559,6 +569,246 @@
       "next_review_date": "2026-12-24",
       "domain_tags": [
         "Video"
+      ]
+    },
+    {
+      "id": "w_stall",
+      "type": "word",
+      "term": "stall",
+      "phonetic": "/stɔːl/",
+      "pos": "v./n.",
+      "meaning_zh": "（故意找借口）拖延时间；（芯片流水线/总线/发动机）停顿、卡滞",
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "lesson_dates": [
+        "2026-12-22"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-23",
+      "domain_tags": [
+        "3-year-old son",
+        "wife (PhD candidate)",
+        "mother (primary childcare helper)",
+        "British Shorthair blue-and-white cat"
+      ]
+    },
+    {
+      "id": "w_negotiate",
+      "type": "word",
+      "term": "negotiate",
+      "phonetic": "/nɪˈɡəʊ.ʃi.eɪt/",
+      "pos": "v.",
+      "meaning_zh": "协商；谈判；讨价还价以达成协议",
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "lesson_dates": [
+        "2026-12-22"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-23",
+      "domain_tags": [
+        "3-year-old son",
+        "wife (PhD candidate)",
+        "mother (primary childcare helper)",
+        "British Shorthair blue-and-white cat"
+      ]
+    },
+    {
+      "id": "w_stubborn",
+      "type": "word",
+      "term": "stubborn",
+      "phonetic": "/ˈstʌb.ən/",
+      "pos": "adj.",
+      "meaning_zh": "倔强的；固执不肯让步的；（Bug/覆盖率死角）顽固难解的",
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "lesson_dates": [
+        "2026-12-22"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-23",
+      "domain_tags": [
+        "3-year-old son",
+        "wife (PhD candidate)",
+        "mother (primary childcare helper)",
+        "British Shorthair blue-and-white cat"
+      ]
+    },
+    {
+      "id": "w_distract",
+      "type": "word",
+      "term": "distract",
+      "phonetic": "/dɪˈstrækt/",
+      "pos": "v.",
+      "meaning_zh": "转移注意力；使分心；岔开话题",
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "lesson_dates": [
+        "2026-12-22"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-23",
+      "domain_tags": [
+        "3-year-old son",
+        "wife (PhD candidate)",
+        "mother (primary childcare helper)",
+        "British Shorthair blue-and-white cat"
+      ]
+    },
+    {
+      "id": "w_compromise",
+      "type": "word",
+      "term": "compromise",
+      "phonetic": "/ˈkɒm.prə.maɪz/",
+      "pos": "n./v.",
+      "meaning_zh": "折中方案；妥协让步；（动词也可表）危及、损害",
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "lesson_dates": [
+        "2026-12-22"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-23",
+      "domain_tags": [
+        "3-year-old son",
+        "wife (PhD candidate)",
+        "mother (primary childcare helper)",
+        "British Shorthair blue-and-white cat"
+      ]
+    },
+    {
+      "id": "p_buy_time",
+      "type": "phrase",
+      "term": "buy time",
+      "phonetic": "",
+      "pos": "phrase",
+      "meaning_zh": "拖延时间；争取宝贵的缓冲时间",
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "lesson_dates": [
+        "2026-12-22"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-23",
+      "domain_tags": [
+        "3-year-old son",
+        "wife (PhD candidate)",
+        "mother (primary childcare helper)",
+        "British Shorthair blue-and-white cat"
+      ]
+    },
+    {
+      "id": "p_cave_in",
+      "type": "phrase",
+      "term": "cave in",
+      "phonetic": "",
+      "pos": "phrase",
+      "meaning_zh": "顶不住松口了；防线崩塌做出让步（本义：坍塌、塌陷）",
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "lesson_dates": [
+        "2026-12-22"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-23",
+      "domain_tags": [
+        "3-year-old son",
+        "wife (PhD candidate)",
+        "mother (primary childcare helper)",
+        "British Shorthair blue-and-white cat"
+      ]
+    },
+    {
+      "id": "p_meet_halfway",
+      "type": "phrase",
+      "term": "meet halfway",
+      "phonetic": "",
+      "pos": "phrase",
+      "meaning_zh": "各退一步；在中间达成折中妥协",
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "lesson_dates": [
+        "2026-12-22"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-23",
+      "domain_tags": [
+        "3-year-old son",
+        "wife (PhD candidate)",
+        "mother (primary childcare helper)",
+        "British Shorthair blue-and-white cat"
+      ]
+    },
+    {
+      "id": "s_every_time_we_think",
+      "type": "pattern",
+      "term": "Every time S + V ..., S2 + V2 ...",
+      "phonetic": "",
+      "pos": "pattern",
+      "meaning_zh": "每次我们刚以为……，结果就……（接地气又超有喜剧节奏感的“墨菲定律/日常循环吐槽”黄金句型！）",
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "lesson_dates": [
+        "2026-12-22"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-23",
+      "domain_tags": [
+        "3-year-old son",
+        "wife (PhD candidate)",
+        "mother (primary childcare helper)",
+        "British Shorthair blue-and-white cat"
+      ]
+    },
+    {
+      "id": "s_rather_than_ing",
+      "type": "pattern",
+      "term": "Rather than + V-ing ..., why don't we ...?",
+      "phonetic": "",
+      "pos": "pattern",
+      "meaning_zh": "与其……，咱们不如……？（职场评审提替代方案、家庭化解僵局的高情商建设性建议神句！）",
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "lesson_dates": [
+        "2026-12-22"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-23",
+      "domain_tags": [
+        "3-year-old son",
+        "wife (PhD candidate)",
+        "mother (primary childcare helper)",
+        "British Shorthair blue-and-white cat"
       ]
     }
   ]

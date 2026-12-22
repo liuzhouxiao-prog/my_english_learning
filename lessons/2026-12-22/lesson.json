@@ -1,0 +1,785 @@
+{
+  "schema_version": "1.0.0",
+  "lesson_id": "lesson-2026-12-22",
+  "date": "2026-12-22",
+  "title_en": "Seven Excuses Before Bedtime",
+  "title_zh": "睡前九点的七大拖延战术",
+  "category": "life",
+  "domains": [
+    "3-year-old son",
+    "wife (PhD candidate)",
+    "mother (primary childcare helper)",
+    "British Shorthair blue-and-white cat"
+  ],
+  "difficulty_cefr": "B2",
+  "tone_tags": [
+    "humorous",
+    "lively",
+    "slightly_exaggerated",
+    "uplifting"
+  ],
+  "art_style": "Studio Ghibli",
+  "cast": [
+    "protagonist",
+    "son",
+    "wife",
+    "grandma",
+    "cat",
+    "toddler_tornado"
+  ],
+  "scenario_summary_zh": "周二晚上九点，老爸信心满满想五分钟搞定三岁儿子睡觉，结果小家伙连环使出“恐龙口渴、要盖被子、还要听歌”等七大拖延绝招，直接把客厅变成漫天飞舞小恐龙和积木的“萌娃龙卷风”现场！博士老婆在门边笑着神补刀，英短蓝白猫高冷围观。关键时刻，全家最稳仲裁器奶奶端着星星小夜灯淡定出场，一句“各退一步挑一首睡前恐龙歌”五分钟温柔破局，一家人在柔和月光下喝着热茶开心收尾！",
+  "panels": [
+    {
+      "panel_number": 1,
+      "image_file": "images/panel_01.png",
+      "scene_description_en": "Warm evening apartment living room at 9:00 PM. Dad kneels happily holding folded green dinosaur pajamas while his 3-year-old son hugs his plush green T-Rex with an innocent mischievous grin and the plump British Shorthair blue-and-white cat watches serenely from the sofa arm.",
+      "image_prompt": "Studio Ghibli hand-drawn 2D anime film still, warm hand-painted watercolor and opaque gouache background, soft cel-shaded characters with fine sepia-ink outlines. Establishing medium-wide shot inside a cozy warm-lit Chinese family apartment living room at 9:00 PM with golden tungsten floor-lamp glow, wooden floorboards, colorful interlocking foam play mat, scattered wooden blocks and picture books (zero text), and soft curtains over an evening window. Kneeling warmly on the play mat holding folded soft pale-green dinosaur pajamas with a gentle cheerful smile is the youthful 30-year-old Chinese dad from the reference cast sheet (character #3): NO glasses at all, clear bright dark eyes, soft tousled dark-brown hair with airy bangs, wearing his open relaxed light olive-beige cotton overshirt over a clean white crewneck tee and relaxed tapered navy trousers. Standing waist-high in front of him with chubby Ponyo-style rosy cheeks and sparkling mischievous eyes is the energetic 3-year-old Chinese toddler boy from the reference cast sheet (character #5): fluffy round dark mop-top hair, sunny-yellow T-shirt with a cute small green dinosaur silhouette under sky-blue denim overalls, hugging his cute green plush T-Rex tightly while raising one tiny finger innocently. Loafing serenely on the warm fabric sofa arm in the foreground is the plump British Shorthair blue-and-white bicolor cat from the reference cast sheet with round chubby cheeks, slate blue-gray face cap with crisp white inverted-V blaze down the nose, white chest and paws, and big warm amber-copper eyes. Maintain exact faces, NO glasses on protagonist, hairstyles, outfits, cat markings, and Studio Ghibli watercolor style from the reference cast sheet. Strictly no text, no speech bubbles, no captions, no letters, no numbers, no logos, no watermarks.",
+      "narration_en": "Tuesday, 9:00 PM. Dad's bedtime plan is simple: pajamas on, lights out in five minutes.",
+      "narration_zh": "周二晚上九点。老爸的哄睡计划很简单：换睡衣，五分钟内熄灯。",
+      "dialogues": [
+        {
+          "speaker": "protagonist",
+          "en": "Alright, little dinosaur, it's nine o'clock! Time to brush your teeth—no more stalling tonight.",
+          "zh": "好啦小恐龙，九点钟咯！该刷牙睡觉啦——今晚可不许再磨蹭拖延了。",
+          "target_ids": [
+            "w_stall"
+          ]
+        },
+        {
+          "speaker": "son",
+          "en": "Wait, Daddy! My green T-Rex is thirsty—he needs warm water first!",
+          "zh": "等等爸爸！我的小绿霸王龙渴啦——它得先喝温水！",
+          "target_ids": []
+        }
+      ]
+    },
+    {
+      "panel_number": 2,
+      "image_file": "images/panel_02.png",
+      "scene_description_en": "Lively medium shot in the cozy living room as the toddler enthusiastically counts off three more urgent demands on his chubby fingers while Dad looks comically outnumbered and PhD Mom peeks playfully from the study doorway.",
+      "image_prompt": "Studio Ghibli hand-drawn 2D anime film still, warm hand-painted watercolor and opaque gouache background, soft cel-shaded characters with fine sepia-ink outlines. Lively medium shot in the same warm-lit apartment living room from the reference panel (foam play mat, wooden blocks, sofa with the plump British Shorthair blue-and-white cat blinking calmly on a cushion). In the foreground left, the energetic 3-year-old toddler boy (fluffy round dark mop-top hair, rosy cheeks, sunny-yellow dinosaur T-shirt under sky-blue denim overalls, green plush T-Rex tucked under one arm) leans forward dramatically holding up three tiny fingers to list his demands with wide enthusiastic eyes. Kneeling right across from him, the youthful 30-year-old dad (NO glasses, tousled dark-brown hair, open light olive-beige cotton overshirt over clean white tee, navy trousers) throws up his hands in hilarious mock surrender while holding a tiny kid's water cup. Peeking playfully out from the warm-lit study doorway in the background with an amused witty grin and ceramic mug in hand is the vibrant 29-year-old Chinese PhD wife from the reference cast sheet (character #4): dark hair in a fresh loose low bun with airy framing strands, sleek tortoiseshell glasses, cozy oatmeal-cream knit cardigan over a soft white top and dark trousers. Maintain exact faces, NO glasses on protagonist, hairstyles, outfits, cat markings, and Studio Ghibli watercolor style from the reference images. Strictly no text, no speech bubbles, no captions, no letters, no numbers, no logos, no watermarks.",
+      "narration_en": "One glass of water quickly turned into a full family negotiation.",
+      "narration_zh": "一杯温水眨眼间升级成了一场正式的家庭谈判。",
+      "dialogues": [
+        {
+          "speaker": "son",
+          "en": "And my dino needs a cozy blanket, and two belly rubs, and one more song!",
+          "zh": "而且小恐龙要盖暖暖的小被子，还要揉两下肚子，再听一首歌！",
+          "target_ids": []
+        },
+        {
+          "speaker": "protagonist",
+          "en": "Hold on—I didn't know I had to negotiate a five-point deal just to put on pajamas!",
+          "zh": "等等——我可不知道穿个睡衣还得先谈妥一份五项条款的大协议！",
+          "target_ids": [
+            "w_negotiate"
+          ]
+        },
+        {
+          "speaker": "wife",
+          "en": "Careful—he's just trying to buy time before lights out!",
+          "zh": "小心点——他就是在熄灯前想方设法拖延时间呢！",
+          "target_ids": [
+            "p_buy_time"
+          ]
+        }
+      ]
+    },
+    {
+      "panel_number": 3,
+      "image_file": "images/panel_03.png",
+      "scene_description_en": "Expressive humorous three-shot: PhD Mom leans playfully against the hallway doorframe with a teasing eyebrow raise as the toddler proudly piles three colorful picture books onto Dad's lap and Dad scratches his head sheepishly.",
+      "image_prompt": "Studio Ghibli hand-drawn 2D anime film still, warm hand-painted watercolor and opaque gouache background, soft cel-shaded characters with fine sepia-ink outlines. Expressive humorous medium three-shot in the warm evening living room from the reference panel. On the left leaning playfully against the wooden doorway holding her ceramic tea mug is the vibrant 29-year-old Chinese PhD wife (dark hair in a loose low bun, sleek tortoiseshell glasses, cozy oatmeal-cream knit cardigan over soft white top, cropped dark trousers), raising one witty teasing eyebrow with a sparkling warm smile. Sitting cross-legged on the rug on the right, the youthful 30-year-old dad (NO glasses, tousled dark-brown hair, open light olive-beige overshirt over white tee, navy trousers) scratches the back of his neck with a sheepish fond grin as the energetic 3-year-old toddler boy (sunny-yellow dino T-shirt under sky-blue overalls, hugging his green plush T-Rex) beams proudly while stacking three colorful illustrated picture books (art only, zero text) directly onto Dad's lap. Maintain exact faces, NO glasses on protagonist, hairstyles, outfits, and Studio Ghibli watercolor style from the reference images. Strictly no text, no speech bubbles, no captions, no letters, no numbers, no watermarks.",
+      "narration_en": "PhD Mom knows Dad's biggest weakness: he melts at the very first cute smile.",
+      "narration_zh": "博士妈妈最懂老爸的软肋：只要儿子一卖萌，老爸立马心软。",
+      "dialogues": [
+        {
+          "speaker": "wife",
+          "en": "Correct me if I'm wrong, but didn't you already read him 'one last story' twenty minutes ago?",
+          "zh": "如果我记错了请纠正我，但二十分钟前你不是就已经给他读过“最后一个故事”了吗？",
+          "target_ids": [
+            "s_correct_me_if_wrong"
+          ]
+        },
+        {
+          "speaker": "protagonist",
+          "en": "Every time we think he's finally sleepy, he invents a brand-new emergency—and I almost cave in!",
+          "zh": "每次咱们刚以为他终于困了，他就能发明一个新的紧急状况——而且我差点又顶不住松口了！",
+          "target_ids": [
+            "s_every_time_we_think",
+            "p_cave_in"
+          ]
+        }
+      ]
+    },
+    {
+      "panel_number": 4,
+      "image_file": "images/panel_04.png",
+      "scene_description_en": "Comedic Studio Ghibli exaggeration peak! A whimsical pastel toddler_tornado swirls gently around the giggling toddler, lifting plush green dinosaurs, chunky crayons, and wooden blocks in a zero-gravity halo while Dad tries comically to catch floating pajamas and the plump British Shorthair cat perches wide-eyed on top of the sofa.",
+      "image_prompt": "Studio Ghibli hand-drawn 2D anime film still, warm hand-painted watercolor and opaque gouache background, soft cel-shaded characters with fine sepia-ink outlines. Dynamic slight low-angle comedic fantasy shot inside the cozy warm-lit living room from the reference panel. Swirling joyfully right around the laughing 3-year-old Chinese toddler boy (fluffy round dark mop-top hair, rosy cheeks, sunny-yellow dinosaur T-shirt under sky-blue overalls, striking an exuberant arms-wide playful dino-roar pose on the foam mat) is a whimsical miniature Studio Ghibli swirling pastel breeze vortex sparkling with sunlit golden motes and gentle wind ribbons, lifting plush green dinosaurs, chunky colorful crayons, wooden building blocks, and illustrated picture books (zero text) in a hilarious joyful zero-gravity halo. On the left, the youthful 30-year-old dad (NO glasses, tousled dark-brown hair blowing playfully in the breeze, open light olive-beige cotton overshirt over clean white tee, navy trousers) lunges comically with wide surprised eyes trying to catch a pair of green dinosaur pajamas floating upward. Perched safely atop the high sofa backrest on the right, the plump British Shorthair blue-and-white bicolor cat (symmetric blue-gray face cap, crisp white inverted-V blaze down the nose, white paws) stares at the floating toys with huge round amber-copper eyes. Maintain exact faces, NO glasses on protagonist, outfits, cat markings, and Studio Ghibli watercolor style from the reference images. Strictly no text, no speech bubbles, no captions, no letters, no numbers, no logos, no watermarks.",
+      "narration_en": "At 9:15 PM, toddler bedtime energy reaches maximum speed.",
+      "narration_zh": "晚上 9:15，三岁娃的睡前能量正式飙到最高档。",
+      "dialogues": [
+        {
+          "speaker": "son",
+          "en": "Roar! Dinosaurs never sleep when the moon is watching!",
+          "zh": "嗷呜！月亮公公还在看着呢，小恐龙才不睡觉！",
+          "target_ids": []
+        },
+        {
+          "speaker": "protagonist",
+          "en": "Whoa! This little guy is way more stubborn than any bug I debugged all week—and he's trying to distract me with flying blocks!",
+          "zh": "哇！这小家伙比我这周解过的所有 Bug 都要倔强——而且他还拿满天飞的积木分散我注意力！",
+          "target_ids": [
+            "w_stubborn",
+            "w_distract"
+          ]
+        }
+      ]
+    },
+    {
+      "panel_number": 5,
+      "image_file": "images/panel_05.png",
+      "scene_description_en": "Grandma steps serenely into the warm living room carrying a softly glowing little yellow star nightlight, immediately captivating the curious toddler as Dad and Mom smile in grateful relief.",
+      "image_prompt": "Studio Ghibli hand-drawn 2D anime film still, warm hand-painted watercolor and opaque gouache background, soft cel-shaded characters with fine sepia-ink outlines. Heartwarming medium-wide shot inside the cozy living room from the reference panel as the swirling toy vortex instantly calms down. Stepping forward calmly from the warm amber hallway with a wise serene smile is the fixed 60-year-old Chinese grandmother from the reference cast sheet (character #6): neat short dark hair with gentle silver strands at the temples, kind laugh lines, cozy indigo-patterned floral cotton apron over a muted sage-green knit vest and cream long-sleeve blouse, holding a cute softly glowing warm yellow star-shaped bedside nightlight in both hands. In front of her, the 3-year-old toddler boy (sunny-yellow dino T-shirt, sky-blue denim overalls, hugging his green plush T-Rex) freezes in delighted curiosity looking up at the warm glowing star lamp. Behind them, the youthful 30-year-old dad (NO glasses, olive-beige open overshirt over clean white tee, navy trousers) and the 29-year-old PhD wife (loose low bun, tortoiseshell glasses, oatmeal-cream knit cardigan) exchange amazed relieved smiles while the plump British Shorthair blue-and-white cat hops gently back onto the sofa cushion. Maintain exact faces, NO glasses on protagonist, hairstyles, outfits, cat markings, and Studio Ghibli watercolor style from the reference images. Strictly no text, no speech bubbles, no captions, no letters, no numbers, no watermarks.",
+      "narration_en": "Then Grandma walked in—calm, smiling, and completely untouched by the bedtime storm.",
+      "narration_zh": "就在这时，奶奶淡定登场——面带微笑，对睡前风暴完全免疫。",
+      "dialogues": [
+        {
+          "speaker": "grandma",
+          "en": "Let's pin down what this little dinosaur really wants—does he want to pick tonight's sleepy song?",
+          "zh": "咱们先精准锁定一下小恐龙真正想要什么——他是不是想自己点一首今晚的晚安歌呀？",
+          "target_ids": [
+            "p_pin_down"
+          ]
+        },
+        {
+          "speaker": "protagonist",
+          "en": "Wait, that's smart—I kept watching the clock instead of asking him!",
+          "zh": "哎呀，这招太高明了——我光顾着盯表催时间，居然忘了问他想听哪首歌！",
+          "target_ids": []
+        }
+      ]
+    },
+    {
+      "panel_number": 6,
+      "image_file": "images/panel_06.png",
+      "scene_description_en": "Warm negotiation circle on the living room rug: Grandma kneels softly holding the glowing star nightlight while Dad holds up one cheerful finger making a friendly deal with his beaming toddler son, and Mom smiles warmly nearby.",
+      "image_prompt": "Studio Ghibli hand-drawn 2D anime film still, warm hand-painted watercolor and opaque gouache background, soft cel-shaded characters with fine sepia-ink outlines. Cozy warm-lit medium group shot on the living room play mat from the reference panel. Kneeling warmly on the left, the 60-year-old Chinese grandmother (short dark hair with silver temples, indigo floral apron over sage-green knit vest and cream blouse) smiles gently while holding the warm glowing yellow star nightlight down at toddler height. Right in the center, the youthful 30-year-old dad (NO glasses, tousled dark-brown hair, open light olive-beige cotton overshirt over clean white tee, navy trousers) kneels happily holding up one playful index finger to seal a friendly deal with the beaming 3-year-old toddler boy (sunny-yellow dino T-shirt, sky-blue denim overalls, hugging his green plush T-Rex), who nods excitedly with big sparkling eyes. Standing warmly beside the doorway behind them, the 29-year-old PhD wife (loose low bun, tortoiseshell glasses, cozy oatmeal-cream knit cardigan) smiles with folded arms watching the happy peace deal. Maintain exact faces, NO glasses on protagonist, hairstyles, outfits, and Studio Ghibli watercolor style from the reference images. Strictly no text, no speech bubbles, no captions, no letters, no numbers, no watermarks.",
+      "narration_en": "Suddenly, the loud debate turns into a joyful little deal.",
+      "narration_zh": "热闹的拉锯战，瞬间变成了一场欢天喜地的小约定。",
+      "dialogues": [
+        {
+          "speaker": "grandma",
+          "en": "Rather than fighting over bedtime, why don't we meet halfway? One silly dinosaur song, then lights out!",
+          "zh": "与其为睡觉时间较劲，咱们不如各退一步？唱一首搞笑小恐龙歌，唱完就乖乖熄灯！",
+          "target_ids": [
+            "s_rather_than_ing",
+            "p_meet_halfway"
+          ]
+        },
+        {
+          "speaker": "protagonist",
+          "en": "Fair compromise! You pick the dinosaur song, and T-Rex climbs under the blanket with you.",
+          "zh": "很公平的折中方案！你来点恐龙歌，小霸王龙陪你一起钻被窝。",
+          "target_ids": [
+            "w_compromise"
+          ]
+        }
+      ]
+    },
+    {
+      "panel_number": 7,
+      "image_file": "images/panel_07.png",
+      "scene_description_en": "Peaceful softly lit kids' bedroom! Now wearing cozy pale-green dinosaur-print cotton pajamas, the 3-year-old son snuggles happily under a patchwork quilt hugging his green plush T-Rex as Dad sings softly beside the bed, the yellow star nightlight glows gently on the nightstand, and the plump British Shorthair cat curls up at the foot of the bed.",
+      "image_prompt": "Studio Ghibli hand-drawn 2D anime film still, warm hand-painted watercolor and opaque gouache background, soft cel-shaded characters with fine sepia-ink outlines. Peaceful tender medium shot inside a cozy dimly lit children's bedroom illuminated by the warm glowing yellow star nightlight on a wooden nightstand casting soft golden dots across the wall, with deep blue starlit night visible through a curtained window. Tucked snugly under a soft warm patchwork quilt, the 3-year-old Chinese toddler boy (fluffy round dark mop-top hair, chubby rosy cheeks, now wearing cozy soft pale-green cotton pajamas patterned with tiny cute green dinosaurs, zero text) smiles sleepily with half-closed happy eyes while hugging his green plush T-Rex tightly. Sitting gently on a low wooden stool beside the bed, the youthful 30-year-old dad (NO glasses, tousled dark-brown hair, open light olive-beige cotton overshirt over clean white tee, navy trousers) sings softly with a warm loving smile and gentle playful hand gesture. Curled up into a peaceful round loaf at the foot of the quilt is the plump British Shorthair blue-and-white bicolor cat with its eyes happily closed as a few tiny pastel golden sparkles drift softly away in the air. Maintain exact faces, NO glasses on protagonist, hairstyles, cat markings, and Studio Ghibli watercolor style from the reference images. Strictly no text, no speech bubbles, no captions, no letters, no numbers, no watermarks.",
+      "narration_en": "Five minutes later, pajamas are on, the song is sung, and tiny eyes start to close.",
+      "narration_zh": "五分钟后，睡衣穿好、儿歌唱完，小眼睛乖乖合上了。",
+      "dialogues": [
+        {
+          "speaker": "son",
+          "en": "Goodnight, Daddy... goodnight, sleepy T-Rex...",
+          "zh": "晚安爸爸……晚安，困困的小霸王龙……",
+          "target_ids": []
+        },
+        {
+          "speaker": "protagonist",
+          "en": "Goodnight, buddy. Looks like Grandma's compromise worked like magic—no stalling left at all.",
+          "zh": "晚安小宝贝。看来奶奶的折中方案简直像魔法一样管用——一点都不拖延啦。",
+          "target_ids": [
+            "w_compromise",
+            "w_stall"
+          ]
+        }
+      ]
+    },
+    {
+      "panel_number": 8,
+      "image_file": "images/panel_08.png",
+      "scene_description_en": "Heartwarming Miyazaki moonlit epilogue in the tidy living room! Dad, PhD Mom, and Grandma clink steaming ceramic teacups beside a plate of bright sliced tangerines and an open silver laptop while the British Shorthair cat sleeps peacefully on the sunlit-lamp sofa.",
+      "image_prompt": "Studio Ghibli hand-drawn 2D anime film still, warm hand-painted watercolor and opaque gouache background, soft cel-shaded characters with fine sepia-ink outlines. Heartwarming serene evening epilogue medium-wide shot inside the tidy cozy family living-dining room, contrasting cool silver-blue moonlight and distant city lights outside the window against warm golden amber indoor lamp glow. Gathered happily around a wooden dining table set with a plate of bright sliced tangerines and an open silver laptop showing abstract colorful line plots (strictly zero text), the youthful 30-year-old dad (NO glasses, tousled dark-brown hair, open light olive-beige cotton overshirt over clean white tee, navy trousers), the vibrant 29-year-old PhD wife (loose low bun, tortoiseshell glasses, cozy oatmeal-cream knit cardigan over white top), and the warm 60-year-old grandmother (short dark hair with silver temples, indigo floral apron over sage-green knit vest and cream blouse) cheerfully clink steaming ceramic teacups with radiant relaxed smiles. On the cozy sofa cushion in the warm background, the plump British Shorthair blue-and-white bicolor cat (symmetric blue-gray cap, white inverted-V nose blaze) naps contentedly beside a single tiny green plush dinosaur pillow. Maintain exact faces, NO glasses on protagonist, hairstyles, outfits, cat markings, and Studio Ghibli watercolor style from the reference images. Strictly no text, no speech bubbles, no captions, no letters, no numbers, no logos, no watermarks.",
+      "narration_en": "9:30 PM. Quiet bedroom, warm tea, and a peaceful evening for everyone.",
+      "narration_zh": "晚上 9:30。卧室安安静静，热茶飘香，全家终于迎来舒心的夜晚。",
+      "dialogues": [
+        {
+          "speaker": "wife",
+          "en": "Every time we think bedtime will take an hour, Grandma solves it in two minutes!",
+          "zh": "每次咱们刚以为哄睡要折腾一小时，老妈两分钟就能搞定！",
+          "target_ids": [
+            "s_every_time_we_think"
+          ]
+        },
+        {
+          "speaker": "protagonist",
+          "en": "True—she can pin down the real issue faster than my best debugger! Cheers to Grandma!",
+          "zh": "确实——她精准锁定根因的速度比我最好用的调试器还快！敬老妈一杯！",
+          "target_ids": [
+            "p_pin_down"
+          ]
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "w_stall",
+      "term": "stall",
+      "phonetic": "/stɔːl/",
+      "pos": "v./n.",
+      "cefr": "B2",
+      "is_review": false,
+      "meaning_zh": "（故意找借口）拖延时间；（芯片流水线/总线/发动机）停顿、卡滞",
+      "meaning_en": "To deliberately delay or play for time; in hardware engineering, to halt or pause a pipeline or bus from advancing.",
+      "roots": [
+        {
+          "part": "steall / stall",
+          "meaning": "Old English steall: a standing place, fixed position（原地站住不动的地方，与 stand 同源）"
+        }
+      ],
+      "etymology": "源自古英语 steall（站立处、固定不动的位置，原始印欧语词根 *stel- 表示“站定、安置”，与 install、forestall、stand 同源）。最初指马匹或车辆卡在泥里停住不动，后来既引申为口语里的“故意磨蹭拖时间”（stop stalling），也成为数字芯片验证里的核心词——DMA/CPU 流水线原地卡住不前就叫 pipeline stall 或 bus stall！",
+      "memory_hook": "一词双杀超划算：在家三岁娃睡觉前原地磨蹭是 stalling，在公司 DMA 流水线被背压卡住不往前走也是 stalling——核心画面都是“原地停住不动”！",
+      "derivatives": [
+        {
+          "word": "stalling",
+          "pos": "n.",
+          "meaning_zh": "拖延战术；流水线停顿"
+        },
+        {
+          "word": "install",
+          "pos": "v.",
+          "meaning_zh": "安装（in- 进入 + stall 放置到位）"
+        },
+        {
+          "word": "forestall",
+          "pos": "v.",
+          "meaning_zh": "提前阻止、防患于未然（fore- 提前 + stall 拦住）"
+        },
+        {
+          "word": "standstill",
+          "pos": "n.",
+          "meaning_zh": "完全停滞（如 come to a standstill）"
+        }
+      ],
+      "nuance_compare": "普通词 delay 偏中性客观（如航班延误）；stall 更有画面感——形容人时带有“磨磨蹭蹭、故意找借口拖时间”的俏皮感（No more stalling!），形容芯片硬件时专指“握手阻塞导致的流水线停顿”（pipeline stall）。",
+      "panel_numbers": [
+        1,
+        7
+      ],
+      "extra_examples": [
+        {
+          "en": "When the downstream video buffer fills up, the DMA channel has to stall for three clock cycles.",
+          "zh": "当下游视频缓存写满时，DMA 通道必须停顿三个时钟周期。",
+          "context": "work"
+        },
+        {
+          "en": "Stop stalling and put on your shoes—we're going to miss the morning park time!",
+          "zh": "别再磨蹭拖时间啦，快穿鞋——咱们要错过早上逛公园的时间啦！",
+          "context": "life"
+        }
+      ]
+    },
+    {
+      "id": "w_negotiate",
+      "term": "negotiate",
+      "phonetic": "/nɪˈɡəʊ.ʃi.eɪt/",
+      "pos": "v.",
+      "cefr": "B2",
+      "is_review": false,
+      "meaning_zh": "协商；谈判；讨价还价以达成协议",
+      "meaning_en": "To discuss terms back and forth with someone in order to reach a mutually acceptable agreement.",
+      "roots": [
+        {
+          "part": "neg-",
+          "meaning": "Latin nec: not（不、否定）"
+        },
+        {
+          "part": "oti",
+          "meaning": "Latin otium: leisure, ease（清闲、悠闲）"
+        },
+        {
+          "part": "-ate",
+          "meaning": "verb suffix: to do or perform（动词后缀）"
+        }
+      ],
+      "etymology": "源自拉丁语 negotiari（做生意、洽谈事务），拆开来非常有趣：neg-（不）+ otium（清闲）——古罗马人把“没有清闲、忙于洽谈正事”叫做 negotium，后来演变为英语里的“谈判、协商条件”。",
+      "memory_hook": "晚上九点跟三岁娃讨价还价，或者下午跟 RTL/PM 谈 Spec 排期，都是彻底“没有清闲（neg + oti）”的硬核谈判（negotiate）！",
+      "derivatives": [
+        {
+          "word": "negotiation",
+          "pos": "n.",
+          "meaning_zh": "谈判；协商（如 bedtime negotiation / spec negotiation）"
+        },
+        {
+          "word": "negotiable",
+          "pos": "adj.",
+          "meaning_zh": "可商量的（反义词 non-negotiable 没得商量的）"
+        },
+        {
+          "word": "negotiator",
+          "pos": "n.",
+          "meaning_zh": "谈判者；协商人"
+        },
+        {
+          "word": "renegotiate",
+          "pos": "v.",
+          "meaning_zh": "重新协商（条件或排期）"
+        }
+      ],
+      "nuance_compare": "基础词 discuss 只是“一起讨论”；negotiate 强调双方立场或诉求不同，需要“有来有往谈条件、最终达成一致”，无论是跟孩子谈睡觉条件，还是在公司谈 tape-out 交付范围（negotiate the scope）都极度地道。",
+      "panel_numbers": [
+        2
+      ],
+      "extra_examples": [
+        {
+          "en": "We need to negotiate a cleaner interface contract with the firmware team before RTL freeze.",
+          "zh": "在 RTL 冻结前，咱们得跟固件团队协商出一份更干净的接口约定。",
+          "context": "work"
+        },
+        {
+          "en": "My three-year-old can negotiate an extra bedtime story like a seasoned lawyer.",
+          "zh": "我三岁儿子争取多听一个睡前故事的谈判架势，活像一位资深大律师。",
+          "context": "life"
+        }
+      ]
+    },
+    {
+      "id": "w_stubborn",
+      "term": "stubborn",
+      "phonetic": "/ˈstʌb.ən/",
+      "pos": "adj.",
+      "cefr": "B2",
+      "is_review": false,
+      "meaning_zh": "倔强的；固执不肯让步的；（Bug/覆盖率死角）顽固难解的",
+      "meaning_en": "Refusing to change one's mind or give in easily; also used for persistent bugs or technical problems that resist easy fixes.",
+      "roots": [
+        {
+          "part": "stub",
+          "meaning": "linked to Old English stubb: tree stump（词源学界普遍认为与“树桩”有关，像扎根地里拔不动的硬树桩）"
+        }
+      ],
+      "etymology": "源自中古英语 stiborn / stoburn（难以驯服、僵硬倔强的），词源学界普遍认为与古英语 stubb（树桩，现代英语 stub）有关——像深深扎在泥土里纹丝不动的硬树桩。除了形容小朋友倔脾气，工程师也超级爱用它形容“死活啃不动的顽固 Bug 或覆盖率死角”（a stubborn bug / stubborn coverage bin）。",
+      "memory_hook": "联想树桩（stub）：倔脾气的三岁娃不肯睡觉、以及卡在 99.9% 死活打不到的覆盖率角落，都像拔不动的硬树桩一样 stubborn！",
+      "derivatives": [
+        {
+          "word": "stubbornly",
+          "pos": "adv.",
+          "meaning_zh": "固执地；顽固地（如 coverage stayed stubbornly at 99%）"
+        },
+        {
+          "word": "stubbornness",
+          "pos": "n.",
+          "meaning_zh": "倔强；固执"
+        },
+        {
+          "word": "stub",
+          "pos": "n.",
+          "meaning_zh": "残段；桩代码（IC 验证里的空桩模块 stub module！）"
+        }
+      ],
+      "nuance_compare": "比起平淡的 difficult（困难的），用 stubborn 形容技术难题（a stubborn timing bug）既有画面感又带点幽默自嘲；形容孩子时语气也比 rude / bad 温和可爱得多。",
+      "panel_numbers": [
+        4
+      ],
+      "extra_examples": [
+        {
+          "en": "We spent the whole afternoon cracking one stubborn Ethernet corner-case coverage bin.",
+          "zh": "我们花了一整个下午才啃下那条顽固的以太网边界覆盖率死角。",
+          "context": "work"
+        },
+        {
+          "en": "Our cat is so stubborn that she refuses to move even when the laptop fan starts roaring.",
+          "zh": "咱家蓝白猫倔得很，就算笔记本风扇开始呼呼狂转也坚决不肯挪窝。",
+          "context": "life"
+        }
+      ]
+    },
+    {
+      "id": "w_distract",
+      "term": "distract",
+      "phonetic": "/dɪˈstrækt/",
+      "pos": "v.",
+      "cefr": "B2",
+      "is_review": false,
+      "meaning_zh": "转移注意力；使分心；岔开话题",
+      "meaning_en": "To pull someone's attention away from what they are focusing on or supposed to be doing.",
+      "roots": [
+        {
+          "part": "dis-",
+          "meaning": "Latin prefix: away, apart（分开、向旁拉走）"
+        },
+        {
+          "part": "tract",
+          "meaning": "Latin trahere / tractus: to pull, draw（拉、拽）"
+        }
+      ],
+      "etymology": "源自拉丁语 distrahere（拉开、牵引至别处），由 dis-（离开）+ trahere/tractus（拉）构成，字面意思就是“把人的注意力往旁边拉走”。词根 tract 是英语超级高产家族：attract（拉过来=吸引）、extract（拉出来=提取）、contract（拉紧=收缩/签合同）。",
+      "memory_hook": "把 tract 记成“拉”：孩子扔满地积木把老爸注意力“往外拉走（dis + tract）”= 分心！哄娃时反过来用星星灯 distract 他也是同一招。",
+      "derivatives": [
+        {
+          "word": "distraction",
+          "pos": "n.",
+          "meaning_zh": "让人分心的事；干扰项"
+        },
+        {
+          "word": "distracted",
+          "pos": "adj.",
+          "meaning_zh": "分心的；心不在焉的"
+        },
+        {
+          "word": "attract",
+          "pos": "v.",
+          "meaning_zh": "吸引（at- 朝向 + tract 拉）"
+        },
+        {
+          "word": "extract",
+          "pos": "v.",
+          "meaning_zh": "提取、抽取（ex- 向外 + tract 拉，如 extract logs）"
+        }
+      ],
+      "nuance_compare": "不要用中式直译 *break my focus* 或 *make me not focus*；地道口语和职场直接说 distract me / Don't get distracted by minor warnings（别被次要告警带偏分心）。",
+      "panel_numbers": [
+        4
+      ],
+      "extra_examples": [
+        {
+          "en": "Let's not get distracted by unrelated lint warnings while we're chasing this DMA blocker.",
+          "zh": "咱们追这个 DMA 阻塞 Bug 时，别被不相关的静态检查告警分散注意力。",
+          "context": "work"
+        },
+        {
+          "en": "Grandma used a shiny sliced tangerine to distract our son while Dad cleaned up the crayons.",
+          "zh": "奶奶拿一瓣亮晶晶的橘子转移了儿子的注意力，趁机让老爸把蜡笔收好。",
+          "context": "life"
+        }
+      ]
+    },
+    {
+      "id": "w_compromise",
+      "term": "compromise",
+      "phonetic": "/ˈkɒm.prə.maɪz/",
+      "pos": "n./v.",
+      "cefr": "B2",
+      "is_review": false,
+      "meaning_zh": "折中方案；妥协让步；（动词也可表）危及、损害",
+      "meaning_en": "An agreement reached by each side giving up part of its demand; as a verb, to settle a dispute by mutual concession (or to put quality/security at risk).",
+      "roots": [
+        {
+          "part": "com-",
+          "meaning": "Latin cum: together, mutually（共同、相互）"
+        },
+        {
+          "part": "pro-",
+          "meaning": "Latin prefix: forward（向前）"
+        },
+        {
+          "part": "mis",
+          "meaning": "Latin mittere / missus: to send, put forth（放出、送出 -> promittere 许诺，与 Day 1 的 intermittent 同源！）"
+        }
+      ],
+      "etymology": "源自拉丁语 compromittere（双方共同许诺遵守仲裁结果），由 com-（共同）+ promittere（许诺，即现代英语 promise，词根 mit/miss 正是 Day 1 学过的 intermittent 同源词根！）。在英文职场和家庭沟通中，reach a fair compromise（达成公平折中方案）是非常成熟务实的正面表达。",
+      "memory_hook": "顺便串联复习 Day 1 词根 mit/miss：com（共同）+ promise（承诺）= 双方各退一步“共同许诺”的折中方案（compromise）！",
+      "derivatives": [
+        {
+          "word": "uncompromising",
+          "pos": "adj.",
+          "meaning_zh": "不妥协的；毫不退让的（如 uncompromising quality）"
+        },
+        {
+          "word": "promise",
+          "pos": "n./v.",
+          "meaning_zh": "承诺（同源词：pro- 向前 + mis 送出）"
+        },
+        {
+          "word": "submit",
+          "pos": "v.",
+          "meaning_zh": "提交（sub- 向下 + mit 送）"
+        },
+        {
+          "word": "transmit",
+          "pos": "v.",
+          "meaning_zh": "传输、发送（trans- 穿过 + mit 送）"
+        }
+      ],
+      "nuance_compare": "中文里“妥协”有时略带贬义，但英语里 reach a compromise 在工程权衡（面积 vs 性能）和家庭沟通中是高度务实的褒义/中性词；另外记住第二层高频职场用法：compromise quality / timing（牺牲/损害质量或时序）。",
+      "panel_numbers": [
+        6,
+        7
+      ],
+      "extra_examples": [
+        {
+          "en": "Setting the DMA burst limit to 16 beats was a smart compromise between bandwidth and Video latency.",
+          "zh": "把 DMA 突发上限设为 16 拍，是在带宽和视频延迟之间很聪明的折中方案。",
+          "context": "work"
+        },
+        {
+          "en": "We reached a happy bedtime compromise: one dinosaur song, then straight under the quilt.",
+          "zh": "我们达成了皆大欢喜的睡前折中方案：唱一首恐龙歌，唱完乖乖钻被窝。",
+          "context": "life"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p_buy_time",
+      "term": "buy time",
+      "is_review": false,
+      "meaning_zh": "拖延时间；争取宝贵的缓冲时间",
+      "literal_vs_idiomatic": "字面是“花钱买时间”，地道含义是“靠小举动或临时措施，为自己多争取一点缓冲或拖延的时间”。",
+      "etymology_or_origin": "20 世纪初兴起于英美新闻与口语，把时间比作可以用策略或小小代价换取的稀缺资源——既能形容娃靠喝水/讲故事拖延睡觉，也能形容芯片团队靠临时方案争取排错时间。",
+      "memory_hook": "娃睡前喊“恐龙渴了要喝水”是在 buy time（拖时间）；项目里先加个小开关绕过崩溃让团队排查根因，也是在 buy us some time！",
+      "register": "spoken / workplace",
+      "synonyms_or_variants": [
+        "play for time（故意拖延时间）",
+        "stall for time（磨蹭拖时间）",
+        "gain some breathing room（争取喘息空间）"
+      ],
+      "panel_numbers": [
+        2
+      ],
+      "extra_examples": [
+        {
+          "en": "Adding a quick debug print bought us enough time to capture the exact trigger cycle.",
+          "zh": "加了一行临时调试打印，给我们争取到了抓准触发周期的时间。",
+          "context": "work"
+        },
+        {
+          "en": "Whenever bedtime approaches, my son asks five questions about dinosaurs just to buy time.",
+          "zh": "每次快到睡觉点，儿子就会连问五个恐龙问题来拖延时间。",
+          "context": "life"
+        }
+      ]
+    },
+    {
+      "id": "p_cave_in",
+      "term": "cave in",
+      "is_review": false,
+      "meaning_zh": "顶不住松口了；防线崩塌做出让步（本义：坍塌、塌陷）",
+      "literal_vs_idiomatic": "字面是“洞穴向内塌陷（cave + in）”，口语里生动比喻“本来打算坚持原则，结果被软磨硬泡或持续施压到防线失守、只好妥协答应”。",
+      "etymology_or_origin": "18 世纪最早用于采矿与建筑，指地道或屋顶向内塌方；19 世纪末引申为心理防线“扛不住了、彻底松口”，是日常口语和职场谈判里极富画面感的短语动词。",
+      "memory_hook": "老爸嘴上说着“九点必须睡”，结果儿子一眨大眼睛老爸防线瞬间“塌方（cave in）”差点再讲一本！",
+      "register": "spoken / colloquial",
+      "synonyms_or_variants": [
+        "give in（屈服让步）",
+        "back down（退让）",
+        "fold under pressure（在压力下松口）"
+      ],
+      "panel_numbers": [
+        3
+      ],
+      "extra_examples": [
+        {
+          "en": "The PM asked to skip two Ethernet stress tests, so I stood firm and didn't cave in.",
+          "zh": "项目经理提议跳过两条以太网压力测试，我顶住压力没有松口让步。",
+          "context": "work"
+        },
+        {
+          "en": "I promised no snacks before dinner, but I nearly caved in when our cat and son both gave me puppy eyes.",
+          "zh": "我本来坚持晚饭前不给零食，但猫和儿子齐刷刷用可怜眼神盯着我时，我差点就破防松口了。",
+          "context": "life"
+        }
+      ]
+    },
+    {
+      "id": "p_meet_halfway",
+      "term": "meet halfway",
+      "is_review": false,
+      "meaning_zh": "各退一步；在中间达成折中妥协",
+      "literal_vs_idiomatic": "字面是“走到半路汇合（meet someone halfway）”，地道含义是“不用硬碰硬，双方各让一步、在中间找到两全其美的方案”。",
+      "etymology_or_origin": "源自 17 世纪英语空间隐喻——两个人各自站在不同立场，谁也不肯彻底走去对方那边，于是各走一半路在中间握手言和。语气比 compromise 更亲切柔和。",
+      "memory_hook": "和今天核心词 compromise 是黄金搭档：哄娃说 'Let's meet halfway'，跟 RTL 同事商量功耗和面积权衡也能说 'Let's meet halfway'！",
+      "register": "spoken / workplace",
+      "synonyms_or_variants": [
+        "reach a compromise（达成折中）",
+        "find middle ground（找到中间立场）",
+        "split the difference（折中分摊差距）"
+      ],
+      "panel_numbers": [
+        6
+      ],
+      "extra_examples": [
+        {
+          "en": "RTL wanted a tiny FIFO and DV wanted huge margin, so we met halfway at 16 entries.",
+          "zh": "RTL 想做超小 FIFO，验证想要超大余量，最后我们各退一步定在了 16 项深度。",
+          "context": "work"
+        },
+        {
+          "en": "My wife wanted early dim sum and I wanted to sleep in, so we met halfway with 10 AM brunch.",
+          "zh": "老婆想早起吃早茶，我想睡懒觉，最后咱俩各退一步约了上午十点吃早午餐。",
+          "context": "life"
+        }
+      ]
+    },
+    {
+      "id": "p_pin_down",
+      "term": "pin down",
+      "is_review": true,
+      "meaning_zh": "精准锁定（根因、真实需求、具体时间）；把飘忽的问题钉死",
+      "literal_vs_idiomatic": "字面是“用图钉钉死/按住不动”，地道含义是“把模糊、乱跑的 Bug 根因、真实诉求或待定安排彻底锁定查清”。",
+      "etymology_or_origin": "源于摔跤运动（双肩压垫按住对手）与地图图钉的意象，既高频用于芯片调试锁定根因，也能像今天奶奶一样优雅地用来“锁定孩子心里真正想要的诉求”。",
+      "memory_hook": "【SRS 复习打卡 · 跨场景迁移】Day 1 你用 pin down 锁定 DMA 死锁根因；今天奶奶用 pin down 一秒锁定三岁娃的睡前小心思——工作生活全打通！",
+      "register": "workplace / spoken",
+      "synonyms_or_variants": [
+        "narrow down（逐步缩小范围）",
+        "zero in on（精准锁定）",
+        "nail down（敲定细节）"
+      ],
+      "panel_numbers": [
+        5,
+        8
+      ],
+      "extra_examples": [
+        {
+          "en": "Let's run a smaller directed test to pin down which video register triggers the flicker.",
+          "zh": "咱们跑个更小的定向用例，精准锁定到底是哪个视频寄存器触发了闪烁。",
+          "context": "work"
+        },
+        {
+          "en": "It's hard to pin down a weekend picnic time until Grandma checks the weather forecast.",
+          "zh": "在奶奶看完天气预报之前，周末野餐时间还真不好敲定。",
+          "context": "life"
+        }
+      ]
+    }
+  ],
+  "sentence_patterns": [
+    {
+      "id": "s_every_time_we_think",
+      "pattern": "Every time S + V ..., S2 + V2 ...",
+      "is_review": false,
+      "function_zh": "每次我们刚以为……，结果就……（接地气又超有喜剧节奏感的“墨菲定律/日常循环吐槽”黄金句型！）",
+      "structure_breakdown": "时间状语从句 Every time + 主语 + 谓语（注意 Every time 直接当连词用，后面绝不再加 when 或 that！）+ 逗号 + 主句（描绘总是紧接着发生的反转）。",
+      "usage_notes": "比 Day 1 的倒装句 `No sooner had ... than ...` 更口语、更轻松高频！既适合吐槽回归总在最后一步冒新 Bug，也适合跟家人调侃带娃和撸猫的固定剧本。",
+      "common_pitfalls_zh": "中国学习者最容易多加一个词：千万别写成 ❌ *Every time when we think...*（Every time 本身已经引导时间从句，直接接主语即可：✅ Every time we think...）！",
+      "panel_numbers": [
+        3,
+        8
+      ],
+      "extra_examples": [
+        {
+          "en": "Every time we think coverage is about to hit 100%, a new corner case pops up in regression.",
+          "zh": "每次我们刚以为覆盖率马上要冲到 100%，回归里就又蹦出一条新边界用例。",
+          "context": "work"
+        },
+        {
+          "en": "Every time my wife opens her laptop to revise her thesis, our British Shorthair cat sits right on the keyboard.",
+          "zh": "每次老婆一打开电脑改论文，咱家英短蓝白猫就准时一屁股坐到键盘上。",
+          "context": "life"
+        }
+      ]
+    },
+    {
+      "id": "s_rather_than_ing",
+      "pattern": "Rather than + V-ing ..., why don't we ...?",
+      "is_review": false,
+      "function_zh": "与其……，咱们不如……？（职场评审提替代方案、家庭化解僵局的高情商建设性建议神句！）",
+      "structure_breakdown": "对比状语 Rather than + 动名词（V-ing，表示要放弃的旧做法）+ 逗号 + 委婉提议句 why don't we + 动词原形（引出更聪明的新方案）？",
+      "usage_notes": "比起直接否定别人（Don't do X!），用 Rather than ..., why don't we ...? 既温和又显得思路特别有条理，在设计评审、Bug 分级讨论和家庭商量事情时百试百灵。",
+      "common_pitfalls_zh": "两大常见细节：① Rather than 放句首接动作时，用 V-ing（如 Rather than fighting / Rather than patching）最自然流畅，别漏掉 -ing 或误用 to；② 后半句 why don't we 后面跟动词原形（why don't we meet halfway），不要加 to。",
+      "panel_numbers": [
+        6
+      ],
+      "extra_examples": [
+        {
+          "en": "Rather than guessing from the log, why don't we open the waveform and check the handshake together?",
+          "zh": "与其盯着日志瞎猜，咱们不如直接拉出波形一起看握手信号？",
+          "context": "work"
+        },
+        {
+          "en": "Rather than rushing through dinner, why don't we save the toy cleanup until after bath time?",
+          "zh": "与其赶着吃晚饭，咱们不如等洗完澡再一起收玩具？",
+          "context": "life"
+        }
+      ]
+    },
+    {
+      "id": "s_correct_me_if_wrong",
+      "pattern": "Correct me if I'm wrong, but ...",
+      "is_review": true,
+      "function_zh": "如果我说/记错了请纠正我，但……（职场礼貌指正 Spec 与家庭幽默神补刀两不误的高情商开场白）",
+      "structure_breakdown": "礼貌缓冲句 Correct me if I'm wrong, + 转折连词 but + 你提出的客观事实或俏皮反问。",
+      "usage_notes": "【SRS 复习打卡 · 跨场景迁移】Day 1 用在公司温柔指出 RTL 描述符自循环 Bug；今天老婆用在家里笑着提醒“二十分钟前你不是已经读过最后一个故事了吗”，既幽默又毫无攻击性！",
+      "common_pitfalls_zh": "记住固定搭配：if I'm wrong（不用 *if I wrong*），后半句用 but 顺滑衔接具体事实或温和反问（but didn't you...?），千万别忘了逗号和 but。",
+      "panel_numbers": [
+        3
+      ],
+      "extra_examples": [
+        {
+          "en": "Correct me if I'm wrong, but this Video line buffer is supposed to reset on every frame start.",
+          "zh": "如果我理解错了请纠正我，但这个视频行缓冲器按理每帧开头都应该复位吧。",
+          "context": "work"
+        },
+        {
+          "en": "Correct me if I'm wrong, but didn't we agree that today was my turn to wash the dishes?",
+          "zh": "如果我记错了请纠正我，但咱们不是说好今天轮到我洗碗吗？",
+          "context": "life"
+        }
+      ]
+    }
+  ],
+  "daily_checkin_prompts": [
+    {
+      "prompt_id": "chk_01_comprehension",
+      "type": "comprehension",
+      "prompt_zh": "双杀词速记挑战：今天有好几个既能带娃又能用在芯片验证里的“一词双杀”表达（比如 `stall`、`stubborn`、`compromise`、`pin down`）——选 1 个说说它在你公司 IC 工作里和家里分别怎么用？",
+      "prompt_en": "Dual-use challenge: Pick 1 word or phrase from today (like 'stall', 'stubborn', 'compromise', or 'pin down') and share how it fits both IC work and home life!",
+      "target_ids": [
+        "w_stall",
+        "w_stubborn",
+        "w_compromise",
+        "p_pin_down"
+      ]
+    },
+    {
+      "prompt_id": "chk_02_sentence",
+      "type": "sentence_making",
+      "prompt_zh": "一句实战造句：用今天的句型（`Every time ...` / `Rather than V-ing ..., why don't we ...?`）或复习句型（`Correct me if I'm wrong, but ...`）结合你真实的带娃/撸猫或工作瞬间造 1 句英文！",
+      "prompt_en": "Write 1 original sentence using 'Every time ...', 'Rather than V-ing ..., why don't we ...?', or 'Correct me if I'm wrong, but ...'!",
+      "target_ids": [
+        "s_every_time_we_think",
+        "s_rather_than_ing",
+        "s_correct_me_if_wrong"
+      ]
+    },
+    {
+      "prompt_id": "chk_03_rating",
+      "type": "self_rating",
+      "prompt_zh": "一句话超轻量打卡：直接回一句大白话就行（无需 JSON！）——顺手说说首期家庭生活篇好不好玩（1–5 分）、难度体感觉如何，以及两个复习项（`pin down`、`Correct me if I'm wrong, but ...`）或新词里还有哪些模糊/不熟！",
+      "prompt_en": "Reply in one casual sentence with fun/difficulty feedback, whether 'pin down' and 'Correct me if I'm wrong, but ...' feel solid now, and any fuzzy items!",
+      "target_ids": [
+        "w_stall",
+        "w_negotiate",
+        "w_stubborn",
+        "w_distract",
+        "w_compromise",
+        "p_buy_time",
+        "p_cave_in",
+        "p_meet_halfway",
+        "p_pin_down",
+        "s_every_time_we_think",
+        "s_rather_than_ing",
+        "s_correct_me_if_wrong"
+      ]
+    }
+  ]
+}

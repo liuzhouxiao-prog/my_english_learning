@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seven Excuses Before Bedtime | 2026-12-22</title>
+  <style>
+    :root {
+      --parchment: #f8f3e6;
+      --parchment-deep: #efe6d2;
+      --paper: #fffdf7;
+      --border: #dfd2b5;
+      --ink: #2c2a25;
+      --muted: #6c6354;
+      --sage: #3b6954;
+      --sage-soft: #e6f0ea;
+      --amber: #c47427;
+      --amber-soft: #fdf0db;
+      --sky: #376584;
+      --sky-soft: #e5eff6;
+      --rose: #b4534a;
+      --rose-soft: #fceae7;
+      --shadow: 0 8px 24px rgba(56, 44, 24, 0.08);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #fdfaf2 0%, var(--parchment) 65%, var(--parchment-deep) 100%);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+    .hero {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    h1 {
+      margin: 0 0 4px;
+      font-family: Georgia, "Times New Roman", "Songti SC", serif;
+      font-size: clamp(1.45rem, 2.8vw, 2.05rem);
+      color: #233b30;
+      line-height: 1.25;
+    }
+    .subtitle {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+      color: var(--amber);
+      font-weight: 600;
+    }
+    .summary-zh {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .cast-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .badge-date { background: var(--sage); color: #fff; }
+    .badge-cat { background: var(--amber-soft); color: var(--amber); border-color: #ecd1a4; }
+    .badge-domain { background: var(--sage-soft); color: var(--sage); border-color: #c7dfd0; }
+    .badge-cefr { background: var(--sky-soft); color: var(--sky); border-color: #c5d9e8; }
+    .badge-style { background: #f3ece0; color: var(--muted); border-color: var(--border); }
+    .badge-review { background: var(--rose-soft); color: var(--rose); border-color: #ecc5c0; }
+    .badge-panel { background: #f3ede0; color: #5b5243; border-color: var(--border); }
+    .badge-phrase { background: var(--amber-soft); color: var(--amber); }
+    .badge-pattern { background: var(--sky-soft); color: var(--sky); }
+    .chip-muted {
+      display: inline-block;
+      background: #f4eee1;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 1px 9px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(248, 243, 230, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 14px rgba(56, 44, 24, 0.06);
+    }
+    .tabs, .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .tab-btn, .ctrl-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--ink);
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover, .ctrl-btn:hover {
+      border-color: var(--sage);
+      background: var(--sage-soft);
+    }
+    .tab-btn.is-active {
+      background: var(--sage);
+      color: #fff;
+      border-color: var(--sage);
+    }
+    .ctrl-btn.is-active {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: var(--amber);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.is-active { display: block; }
+    .flip-pager {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+    }
+    body.mode-flip .flip-pager { display: flex; }
+    body.mode-flip .panel-card { display: none; }
+    body.mode-flip .panel-card.is-active-page { display: block; }
+    body.hide-zh .zh-line { display: none !important; }
+    .panel-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px 18px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .panel-num {
+      font-weight: 700;
+      color: var(--sage);
+      letter-spacing: 0.03em;
+    }
+    .panel-frame {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #efe7d6;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .panel-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .narration-box {
+      background: #f7f0df;
+      border-left: 4px solid var(--amber);
+      border-radius: 0 10px 10px 0;
+      padding: 9px 14px;
+      margin-bottom: 12px;
+    }
+    .narr-en { margin: 0; font-style: italic; font-size: 0.95rem; color: #3c3428; }
+    .narr-zh { margin: 3px 0 0; font-size: 0.88rem; color: var(--muted); }
+    .dialogue-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 10px 12px;
+      background: #fcfaf3;
+      border: 1px solid #ece2cc;
+      border-radius: 12px;
+      margin-bottom: 8px;
+    }
+    .speaker-badge {
+      flex: 0 0 auto;
+      background: var(--sage-soft);
+      color: var(--sage);
+      border: 1px solid #c7dfd0;
+      border-radius: 8px;
+      padding: 2px 9px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .dialogue-body { flex: 1; min-width: 0; }
+    .dlg-en { margin: 0; font-size: 1.02rem; }
+    .dlg-zh { margin: 4px 0 0; font-size: 0.9rem; color: var(--muted); }
+    .target-inline {
+      appearance: none;
+      border: none;
+      border-bottom: 2px solid var(--amber);
+      background: var(--amber-soft);
+      color: #6b390c;
+      font: inherit;
+      font-weight: 700;
+      padding: 0 4px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .target-inline.type-phrase {
+      background: var(--sage-soft);
+      border-bottom-color: var(--sage);
+      color: #1f4c37;
+    }
+    .target-inline:hover { filter: brightness(0.95); }
+    .target-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .target-pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      display: inline-flex;
+      gap: 5px;
+      align-items: center;
+    }
+    .target-pill.type-word { border-color: #e6c696; background: #fff8eb; }
+    .target-pill.type-phrase { border-color: #bed9c9; background: #f3faf5; }
+    .target-pill.type-pattern { border-color: #bdd4e5; background: #f2f8fc; }
+    .target-pill:hover { transform: translateY(-1px); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+    .pill-kind {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      opacity: 0.72;
+    }
+    .section-title {
+      font-family: Georgia, "Songti SC", serif;
+      color: #233b30;
+      margin: 22px 0 12px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 6px;
+    }
+    .note-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .note-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .note-card-head h3 { margin: 0; font-size: 1.2rem; color: #22382e; }
+    .ipa { font-weight: 400; color: var(--muted); font-size: 0.95rem; }
+    .pos-tag { font-size: 0.85rem; color: var(--amber); font-weight: 600; }
+    .note-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+    .meaning-main { margin: 0 0 10px; font-size: 1rem; }
+    .meaning-en { color: var(--muted); font-size: 0.92rem; }
+    .note-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin: 10px 0 12px;
+    }
+    .note-grid h4 { margin: 0 0 6px; font-size: 0.88rem; color: var(--sage); }
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      background: #faf6eb;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .mini-table td {
+      padding: 6px 8px;
+      border-bottom: 1px solid #eadfca;
+      vertical-align: top;
+    }
+    .note-line { margin: 8px 0; font-size: 0.93rem; }
+    .callout {
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 10px 0;
+      font-size: 0.92rem;
+    }
+    .callout-hook { background: var(--sage-soft); border-left: 4px solid var(--sage); }
+    .callout-pitfall { background: var(--rose-soft); border-left: 4px solid var(--rose); color: #5b221d; }
+    .variants-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 8px 0; font-size: 0.88rem; }
+    .ex-list { margin: 10px 0 0; padding-left: 18px; font-size: 0.92rem; }
+    .ex-list li { margin-bottom: 8px; }
+    .ex-zh { color: var(--muted); font-size: 0.86rem; }
+    .ctx-tag {
+      display: inline-block;
+      background: #efe7d4;
+      color: #5b5243;
+      border-radius: 6px;
+      padding: 0 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      margin-right: 4px;
+    }
+    .checkin-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .prompt-item {
+      background: #faf6eb;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+    }
+    .prompt-zh { margin: 5px 0 2px; font-weight: 600; font-size: 0.94rem; }
+    .prompt-en { margin: 0; font-style: italic; color: var(--muted); font-size: 0.88rem; }
+    .field-group { margin: 14px 0; }
+    .field-group label { display: block; font-weight: 700; margin-bottom: 6px; font-size: 0.92rem; color: #243b30; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #faf6eb;
+      color: var(--ink);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip-btn.is-selected {
+      background: var(--sage);
+      color: #fff;
+      border-color: var(--sage);
+    }
+    .stars-row { display: flex; gap: 6px; }
+    .star-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #faf6eb;
+      color: #cbbda0;
+      font-size: 1.35rem;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .star-btn.is-lit { color: #d9822b; background: var(--amber-soft); border-color: #e6be85; }
+    .rate-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px dashed #e6dac0;
+    }
+    .rate-term { font-weight: 600; font-size: 0.92rem; }
+    .rate-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+    textarea, input[type="text"] {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font: inherit;
+      font-size: 0.93rem;
+      background: #fffefb;
+      color: var(--ink);
+    }
+    .preview-box {
+      background: #f5efe0;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.95rem;
+      white-space: pre-wrap;
+      margin: 10px 0 12px;
+    }
+    .copy-btn {
+      appearance: none;
+      border: none;
+      background: var(--sage);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .copy-btn:hover { filter: brightness(1.06); }
+    .copy-toast { margin-left: 10px; font-size: 0.88rem; color: var(--sage); font-weight: 600; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 28, 18, 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.is-open { display: flex; }
+    .modal-dialog {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      max-width: 660px;
+      width: 100%;
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: 20px 22px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.28);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .modal-close {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #f6efe0;
+      border-radius: 8px;
+      padding: 4px 10px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    @media (max-width: 640px) {
+      .dialogue-row { flex-direction: column; gap: 4px; }
+      .nav-bar { padding: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-top">
+        <span class="badge badge-date">2026-12-22</span>
+        <span class="badge badge-cat">life</span>
+        <span class="badge badge-domain">3-year-old son</span><span class="badge badge-domain">wife (PhD candidate)</span><span class="badge badge-domain">mother (primary childcare helper)</span><span class="badge badge-domain">British Shorthair blue-and-white cat</span>
+        <span class="badge badge-cefr">B2</span>
+        <span class="badge badge-style">Studio Ghibli</span>
+      </div>
+      <h1>Seven Excuses Before Bedtime</h1>
+      <p class="subtitle">睡前九点的七大拖延战术</p>
+      <p class="summary-zh">周二晚上九点，老爸信心满满想五分钟搞定三岁儿子睡觉，结果小家伙连环使出“恐龙口渴、要盖被子、还要听歌”等七大拖延绝招，直接把客厅变成漫天飞舞小恐龙和积木的“萌娃龙卷风”现场！博士老婆在门边笑着神补刀，英短蓝白猫高冷围观。关键时刻，全家最稳仲裁器奶奶端着星星小夜灯淡定出场，一句“各退一步挑一首睡前恐龙歌”五分钟温柔破局，一家人在柔和月光下喝着热茶开心收尾！</p>
+      <div class="cast-row"><strong>Cast:</strong> <span class="chip-muted">protagonist</span><span class="chip-muted">son</span><span class="chip-muted">wife</span><span class="chip-muted">grandma</span><span class="chip-muted">cat</span><span class="chip-muted">toddler_tornado</span></div>
+    </header>
+
+    <nav class="nav-bar" aria-label="Lesson Navigation">
+      <div class="tabs">
+        <button type="button" class="tab-btn is-active" data-tab="comic">📖 漫画阅读</button>
+        <button type="button" class="tab-btn" data-tab="notes">📚 词根词源笔记</button>
+        <button type="button" class="tab-btn" data-tab="checkin">⚡ 一句话打卡</button>
+      </div>
+      <div class="controls" id="comic-controls">
+        <button type="button" class="ctrl-btn is-active" id="btn-mode-scroll">连环滚动</button>
+        <button type="button" class="ctrl-btn" id="btn-mode-flip">翻页漫画</button>
+        <button type="button" class="ctrl-btn" id="btn-toggle-zh">隐藏中文</button>
+      </div>
+    </nav>
+
+    <section class="tab-panel is-active" id="tab-comic">
+      <div class="flip-pager" id="flip-pager">
+        <button type="button" class="ctrl-btn" id="btn-prev-panel">← 上一格</button>
+        <span id="flip-counter">Panel 1 / 8</span>
+        <button type="button" class="ctrl-btn" id="btn-next-panel">下一格 →</button>
+      </div>
+      <div id="panels-container">
+        <article class="panel-card is-active-page" data-panel-index="0" data-panel-number="1">  <div class="panel-head">    <span class="panel-num">Panel 1 / 8</span>    <span class="panel-hint">点击高亮词句查看词根词源</span>  </div>  <div class="panel-frame">    <img src="./images/panel_01.png" alt="Panel 1" loading="lazy">  </div>  <div class="narration-box"><p class="narr-en">Tuesday, 9:00 PM. Dad&#x27;s bedtime plan is simple: pajamas on, lights out in five minutes.</p><p class="narr-zh zh-line">周二晚上九点。老爸的哄睡计划很简单：换睡衣，五分钟内熄灯。</p></div>  <div class="dialogues-wrap"><div class="dialogue-row">  <span class="speaker-badge">protagonist</span>  <div class="dialogue-body">    <p class="dlg-en">Alright, little dinosaur, it&#x27;s nine o&#x27;clock! Time to brush your teeth—no more <button type="button" class="target-inline type-word" data-tid="w_stall" title="点击查看词根词源与例句">stalling</button> tonight.</p>    <p class="dlg-zh zh-line">好啦小恐龙，九点钟咯！该刷牙睡觉啦——今晚可不许再磨蹭拖延了。</p>    <div class="target-pills"><button type="button" class="target-pill type-word" data-tid="w_stall"><span class="pill-kind">word</span> stall</button></div>  </div></div><div class="dialogue-row">  <span class="speaker-badge">son</span>  <div class="dialogue-body">    <p class="dlg-en">Wait, Daddy! My green T-Rex is thirsty—he needs warm water first!</p>    <p class="dlg-zh zh-line">等等爸爸！我的小绿霸王龙渴啦——它得先喝温水！</p>      </div></div></div></article><article class="panel-card" data-panel-index="1" data-panel-number="2">  <div class="panel-head">    <span class="panel-num">Panel 2 / 8</span>    <span class="panel-hint">点击高亮词句查看词根词源</span>  </div>  <div class="panel-frame">    <img src="./images/panel_02.png" alt="Panel 2" loading="lazy">  </div>  <div class="narration-box"><p class="narr-en">One glass of water quickly turned into a full family negotiation.</p><p class="narr-zh zh-line">一杯温水眨眼间升级成了一场正式的家庭谈判。</p></div>  <div class="dialogues-wrap"><div class="dialogue-row">  <span class="speaker-badge">son</span>  <div class="dialogue-body">    <p class="dlg-en">And my dino needs a cozy blanket, and two belly rubs, and one more song!</p>    <p class="dlg-zh zh-line">而且小恐龙要盖暖暖的小被子，还要揉两下肚子，再听一首歌！</p>      </div></div><div class="dialogue-row">  <span class="speaker-badge">protagonist</span>  <div class="dialogue-body">    <p class="dlg-en">Hold on—I didn&#x27;t know I had to <button type="button" class="target-inline type-word" data-tid="w_negotiate" title="点击查看词根词源与例句">negotiate</button> a five-point deal just to put on pajamas!</p>    <p class="dlg-zh zh-line">等等——我可不知道穿个睡衣还得先谈妥一份五项条款的大协议！</p>    <div class="target-pills"><button type="button" class="target-pill type-word" data-tid="w_negotiate"><span class="pill-kind">word</span> negotiate</button></div>  </div></div><div class="dialogue-row">  <span class="speaker-badge">wife</span>  <div class="dialogue-body">    <p class="dlg-en">Careful—he&#x27;s just trying to <button type="button" class="target-inline type-phrase" data-tid="p_buy_time" title="点击查看词根词源与例句">buy time</button> before lights out!</p>    <p class="dlg-zh zh-line">小心点——他就是在熄灯前想方设法拖延时间呢！</p>    <div class="target-pills"><button type="button" class="target-pill type-phrase" data-tid="p_buy_time"><span class="pill-kind">phrase</span> buy time</button></div>  </div></div></div></article><article class="panel-card" data-panel-index="2" data-panel-number="3">  <div class="panel-head">    <span class="panel-num">Panel 3 / 8</span>    <span class="panel-hint">点击高亮词句查看词根词源</span>  </div>  <div class="panel-frame">    <img src="./images/panel_03.png" alt="Panel 3" loading="lazy">  </div>  <div class="narration-box"><p class="narr-en">PhD Mom knows Dad&#x27;s biggest weakness: he melts at the very first cute smile.</p><p class="narr-zh zh-line">博士妈妈最懂老爸的软肋：只要儿子一卖萌，老爸立马心软。</p></div>  <div class="dialogues-wrap"><div class="dialogue-row">  <span class="speaker-badge">wife</span>  <div class="dialogue-body">    <p class="dlg-en">Correct me if I&#x27;m wrong, but didn&#x27;t you already read him &#x27;one last story&#x27; twenty minutes ago?</p>    <p class="dlg-zh zh-line">如果我记错了请纠正我，但二十分钟前你不是就已经给他读过“最后一个故事”了吗？</p>    <div class="target-pills"><button type="button" class="target-pill type-pattern" data-tid="s_correct_me_if_wrong"><span class="pill-kind">pattern</span> Correct me if I&#x27;m wrong, but ... · 复习</button></div>  </div></div><div class="dialogue-row">  <span class="speaker-badge">protagonist</span>  <div class="dialogue-body">    <p class="dlg-en">Every time we think he&#x27;s finally sleepy, he invents a brand-new emergency—and I almost <button type="button" class="target-inline type-phrase" data-tid="p_cave_in" title="点击查看词根词源与例句">cave in</button>!</p>    <p class="dlg-zh zh-line">每次咱们刚以为他终于困了，他就能发明一个新的紧急状况——而且我差点又顶不住松口了！</p>    <div class="target-pills"><button type="button" class="target-pill type-pattern" data-tid="s_every_time_we_think"><span class="pill-kind">pattern</span> Every time S + V ..., S2 + V2 ...</button><button type="button" class="target-pill type-phrase" data-tid="p_cave_in"><span class="pill-kind">phrase</span> cave in</button></div>  </div></div></div></article><article class="panel-card" data-panel-index="3" data-panel-number="4">  <div class="panel-head">    <span class="panel-num">Panel 4 / 8</span>    <span class="panel-hint">点击高亮词句查看词根词源</span>  </div>  <div class="panel-frame">    <img src="./images/panel_04.png" alt="Panel 4" loading="lazy">  </div>  <div class="narration-box"><p class="narr-en">At 9:15 PM, toddler bedtime energy reaches maximum speed.</p><p class="narr-zh zh-line">晚上 9:15，三岁娃的睡前能量正式飙到最高档。</p></div>  <div class="dialogues-wrap"><div class="dialogue-row">  <span class="speaker-badge">son</span>  <div class="dialogue-body">    <p class="dlg-en">Roar! Dinosaurs never sleep when the moon is watching!</p>    <p class="dlg-zh zh-line">嗷呜！月亮公公还在看着呢，小恐龙才不睡觉！</p>      </div></div><div class="dialogue-row">  <span class="speaker-badge">protagonist</span>  <div class="dialogue-body">    <p class="dlg-en">Whoa! This little guy is way more <button type="button" class="target-inline type-word" data-tid="w_stubborn" title="点击查看词根词源与例句">stubborn</button> than any bug I debugged all week—and he&#x27;s trying to <button type="button" class="target-inline type-word" data-tid="w_distract" title="点击查看词根词源与例句">distract</button> me with flying blocks!</p>    <p class="dlg-zh zh-line">哇！这小家伙比我这周解过的所有 Bug 都要倔强——而且他还拿满天飞的积木分散我注意力！</p>    <div class="target-pills"><button type="button" class="target-pill type-word" data-tid="w_stubborn"><span class="pill-kind">word</span> stubborn</button><button type="button" class="target-pill type-word" data-tid="w_distract"><span class="pill-kind">word</span> distract</button></div>  </div></div></div></article><article class="panel-card" data-panel-index="4" data-panel-number="5">  <div class="panel-head">    <span class="panel-num">Panel 5 / 8</span>    <span class="panel-hint">点击高亮词句查看词根词源</span>  </div>  <div class="panel-frame">    <img src="./images/panel_05.png" alt="Panel 5" loading="lazy">  </div>  <div class="narration-box"><p class="narr-en">Then Grandma walked in—calm, smiling, and completely untouched by the bedtime storm.</p><p class="narr-zh zh-line">就在这时，奶奶淡定登场——面带微笑，对睡前风暴完全免疫。</p></div>  <div class="dialogues-wrap"><div class="dialogue-row">  <span class="speaker-badge">grandma</span>  <div class="dialogue-body">    <p class="dlg-en">Let&#x27;s <button type="button" class="target-inline type-phrase" data-tid="p_pin_down" title="点击查看词根词源与例句">pin down</button> what this little dinosaur really wants—does he want to pick tonight&#x27;s sleepy song?</p>    <p class="dlg-zh zh-line">咱们先精准锁定一下小恐龙真正想要什么——他是不是想自己点一首今晚的晚安歌呀？</p>    <div class="target-pills"><button type="button" class="target-pill type-phrase" data-tid="p_pin_down"><span class="pill-kind">phrase</span> pin down · 复习</button></div>  </div></div><div class="dialogue-row">  <span class="speaker-badge">protagonist</span>  <div class="dialogue-body">    <p class="dlg-en">Wait, that&#x27;s smart—I kept watching the clock instead of asking him!</p>    <p class="dlg-zh zh-line">哎呀，这招太高明了——我光顾着盯表催时间，居然忘了问他想听哪首歌！</p>      </div></div></div></article><article class="panel-card" data-panel-index="5" data-panel-number="6">  <div class="panel-head">    <span class="panel-num">Panel 6 / 8</span>    <span class="panel-hint">点击高亮词句查看词根词源</span>  </div>  <div class="panel-frame">    <img src="./images/panel_06.png" alt="Panel 6" loading="lazy">  </div>  <div class="narration-box"><p class="narr-en">Suddenly, the loud debate turns into a joyful little deal.</p><p class="narr-zh zh-line">热闹的拉锯战，瞬间变成了一场欢天喜地的小约定。</p></div>  <div class="dialogues-wrap"><div class="dialogue-row">  <span class="speaker-badge">grandma</span>  <div class="dialogue-body">    <p class="dlg-en">Rather than fighting over bedtime, why don&#x27;t we <button type="button" class="target-inline type-phrase" data-tid="p_meet_halfway" title="点击查看词根词源与例句">meet halfway</button>? One silly dinosaur song, then lights out!</p>    <p class="dlg-zh zh-line">与其为睡觉时间较劲，咱们不如各退一步？唱一首搞笑小恐龙歌，唱完就乖乖熄灯！</p>    <div class="target-pills"><button type="button" class="target-pill type-pattern" data-tid="s_rather_than_ing"><span class="pill-kind">pattern</span> Rather than + V-ing ..., why don&#x27;t we ...?</button><button type="button" class="target-pill type-phrase" data-tid="p_meet_halfway"><span class="pill-kind">phrase</span> meet halfway</button></div>  </div></div><div class="dialogue-row">  <span class="speaker-badge">protagonist</span>  <div class="dialogue-body">    <p class="dlg-en">Fair <button type="button" class="target-inline type-word" data-tid="w_compromise" title="点击查看词根词源与例句">compromise</button>! You pick the dinosaur song, and T-Rex climbs under the blanket with you.</p>    <p class="dlg-zh zh-line">很公平的折中方案！你来点恐龙歌，小霸王龙陪你一起钻被窝。</p>    <div class="target-pills"><button type="button" class="target-pill type-word" data-tid="w_compromise"><span class="pill-kind">word</span> compromise</button></div>  </div></div></div></article><article class="panel-card" data-panel-index="6" data-panel-number="7">  <div class="panel-head">    <span class="panel-num">Panel 7 / 8</span>    <span class="panel-hint">点击高亮词句查看词根词源</span>  </div>  <div class="panel-frame">    <img src="./images/panel_07.png" alt="Panel 7" loading="lazy">  </div>  <div class="narration-box"><p class="narr-en">Five minutes later, pajamas are on, the song is sung, and tiny eyes start to close.</p><p class="narr-zh zh-line">五分钟后，睡衣穿好、儿歌唱完，小眼睛乖乖合上了。</p></div>  <div class="dialogues-wrap"><div class="dialogue-row">  <span class="speaker-badge">son</span>  <div class="dialogue-body">    <p class="dlg-en">Goodnight, Daddy... goodnight, sleepy T-Rex...</p>    <p class="dlg-zh zh-line">晚安爸爸……晚安，困困的小霸王龙……</p>      </div></div><div class="dialogue-row">  <span class="speaker-badge">protagonist</span>  <div class="dialogue-body">    <p class="dlg-en">Goodnight, buddy. Looks like Grandma&#x27;s <button type="button" class="target-inline type-word" data-tid="w_compromise" title="点击查看词根词源与例句">compromise</button> worked like magic—no <button type="button" class="target-inline type-word" data-tid="w_stall" title="点击查看词根词源与例句">stalling</button> left at all.</p>    <p class="dlg-zh zh-line">晚安小宝贝。看来奶奶的折中方案简直像魔法一样管用——一点都不拖延啦。</p>    <div class="target-pills"><button type="button" class="target-pill type-word" data-tid="w_compromise"><span class="pill-kind">word</span> compromise</button><button type="button" class="target-pill type-word" data-tid="w_stall"><span class="pill-kind">word</span> stall</button></div>  </div></div></div></article><article class="panel-card" data-panel-index="7" data-panel-number="8">  <div class="panel-head">    <span class="panel-num">Panel 8 / 8</span>    <span class="panel-hint">点击高亮词句查看词根词源</span>  </div>  <div class="panel-frame">    <img src="./images/panel_08.png" alt="Panel 8" loading="lazy">  </div>  <div class="narration-box"><p class="narr-en">9:30 PM. Quiet bedroom, warm tea, and a peaceful evening for everyone.</p><p class="narr-zh zh-line">晚上 9:30。卧室安安静静，热茶飘香，全家终于迎来舒心的夜晚。</p></div>  <div class="dialogues-wrap"><div class="dialogue-row">  <span class="speaker-badge">wife</span>  <div class="dialogue-body">    <p class="dlg-en">Every time we think bedtime will take an hour, Grandma solves it in two minutes!</p>    <p class="dlg-zh zh-line">每次咱们刚以为哄睡要折腾一小时，老妈两分钟就能搞定！</p>    <div class="target-pills"><button type="button" class="target-pill type-pattern" data-tid="s_every_time_we_think"><span class="pill-kind">pattern</span> Every time S + V ..., S2 + V2 ...</button></div>  </div></div><div class="dialogue-row">  <span class="speaker-badge">protagonist</span>  <div class="dialogue-body">    <p class="dlg-en">True—she can <button type="button" class="target-inline type-phrase" data-tid="p_pin_down" title="点击查看词根词源与例句">pin down</button> the real issue faster than my best debugger! Cheers to Grandma!</p>    <p class="dlg-zh zh-line">确实——她精准锁定根因的速度比我最好用的调试器还快！敬老妈一杯！</p>    <div class="target-pills"><button type="button" class="target-pill type-phrase" data-tid="p_pin_down"><span class="pill-kind">phrase</span> pin down · 复习</button></div>  </div></div></div></article>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="tab-notes">
+      <h2 class="section-title">1. Core Vocabulary (核心词汇 · 词根词源与同源派生)</h2>
+      <div class="note-card" id="note-w_stall">  <div class="note-card-head">    <h3>stall       <span class="ipa">/stɔːl/</span>       <span class="pos-tag">v./n.</span></h3>    <div class="note-badges"><span class="badge badge-cefr">B2</span>      <span class="badge badge-panel">P1, P7</span></div>  </div>  <p class="meaning-main"><strong>（故意找借口）拖延时间；（芯片流水线/总线/发动机）停顿、卡滞</strong> — <span class="meaning-en">To deliberately delay or play for time; in hardware engineering, to halt or pause a pipeline or bus from advancing.</span></p>  <div class="note-grid">    <div><h4>🌱 词根词缀 (Word Roots)</h4><table class="mini-table"><tbody><tr><td><code>steall / stall</code></td><td>Old English steall: a standing place, fixed position（原地站住不动的地方，与 stand 同源）</td></tr></tbody></table></div>    <div><h4>🌿 同源派生词 (Cognates)</h4><table class="mini-table"><tbody><tr><td><strong>stalling</strong></td><td><code>n.</code></td><td>拖延战术；流水线停顿</td></tr><tr><td><strong>install</strong></td><td><code>v.</code></td><td>安装（in- 进入 + stall 放置到位）</td></tr><tr><td><strong>forestall</strong></td><td><code>v.</code></td><td>提前阻止、防患于未然（fore- 提前 + stall 拦住）</td></tr><tr><td><strong>standstill</strong></td><td><code>n.</code></td><td>完全停滞（如 come to a standstill）</td></tr></tbody></table></div>  </div>  <p class="note-line"><strong>📖 词源故事:</strong> 源自古英语 steall（站立处、固定不动的位置，原始印欧语词根 *stel- 表示“站定、安置”，与 install、forestall、stand 同源）。最初指马匹或车辆卡在泥里停住不动，后来既引申为口语里的“故意磨蹭拖时间”（stop stalling），也成为数字芯片验证里的核心词——DMA/CPU 流水线原地卡住不前就叫 pipeline stall 或 bus stall！</p>  <div class="callout callout-hook"><strong>💡 记忆钩子:</strong> 一词双杀超划算：在家三岁娃睡觉前原地磨蹭是 stalling，在公司 DMA 流水线被背压卡住不往前走也是 stalling——核心画面都是“原地停住不动”！</div>  <p class="note-line"><strong>⚖️ 近义辨析:</strong> 普通词 delay 偏中性客观（如航班延误）；stall 更有画面感——形容人时带有“磨磨蹭蹭、故意找借口拖时间”的俏皮感（No more stalling!），形容芯片硬件时专指“握手阻塞导致的流水线停顿”（pipeline stall）。</p>  <ul class="ex-list"><li><span class="ctx-tag">work</span> When the downstream video buffer fills up, the DMA channel has to stall for three clock cycles.<div class="ex-zh">当下游视频缓存写满时，DMA 通道必须停顿三个时钟周期。</div></li><li><span class="ctx-tag">life</span> Stop stalling and put on your shoes—we&#x27;re going to miss the morning park time!<div class="ex-zh">别再磨蹭拖时间啦，快穿鞋——咱们要错过早上逛公园的时间啦！</div></li></ul></div><div class="note-card" id="note-w_negotiate">  <div class="note-card-head">    <h3>negotiate       <span class="ipa">/nɪˈɡəʊ.ʃi.eɪt/</span>       <span class="pos-tag">v.</span></h3>    <div class="note-badges"><span class="badge badge-cefr">B2</span>      <span class="badge badge-panel">P2</span></div>  </div>  <p class="meaning-main"><strong>协商；谈判；讨价还价以达成协议</strong> — <span class="meaning-en">To discuss terms back and forth with someone in order to reach a mutually acceptable agreement.</span></p>  <div class="note-grid">    <div><h4>🌱 词根词缀 (Word Roots)</h4><table class="mini-table"><tbody><tr><td><code>neg-</code></td><td>Latin nec: not（不、否定）</td></tr><tr><td><code>oti</code></td><td>Latin otium: leisure, ease（清闲、悠闲）</td></tr><tr><td><code>-ate</code></td><td>verb suffix: to do or perform（动词后缀）</td></tr></tbody></table></div>    <div><h4>🌿 同源派生词 (Cognates)</h4><table class="mini-table"><tbody><tr><td><strong>negotiation</strong></td><td><code>n.</code></td><td>谈判；协商（如 bedtime negotiation / spec negotiation）</td></tr><tr><td><strong>negotiable</strong></td><td><code>adj.</code></td><td>可商量的（反义词 non-negotiable 没得商量的）</td></tr><tr><td><strong>negotiator</strong></td><td><code>n.</code></td><td>谈判者；协商人</td></tr><tr><td><strong>renegotiate</strong></td><td><code>v.</code></td><td>重新协商（条件或排期）</td></tr></tbody></table></div>  </div>  <p class="note-line"><strong>📖 词源故事:</strong> 源自拉丁语 negotiari（做生意、洽谈事务），拆开来非常有趣：neg-（不）+ otium（清闲）——古罗马人把“没有清闲、忙于洽谈正事”叫做 negotium，后来演变为英语里的“谈判、协商条件”。</p>  <div class="callout callout-hook"><strong>💡 记忆钩子:</strong> 晚上九点跟三岁娃讨价还价，或者下午跟 RTL/PM 谈 Spec 排期，都是彻底“没有清闲（neg + oti）”的硬核谈判（negotiate）！</div>  <p class="note-line"><strong>⚖️ 近义辨析:</strong> 基础词 discuss 只是“一起讨论”；negotiate 强调双方立场或诉求不同，需要“有来有往谈条件、最终达成一致”，无论是跟孩子谈睡觉条件，还是在公司谈 tape-out 交付范围（negotiate the scope）都极度地道。</p>  <ul class="ex-list"><li><span class="ctx-tag">work</span> We need to negotiate a cleaner interface contract with the firmware team before RTL freeze.<div class="ex-zh">在 RTL 冻结前，咱们得跟固件团队协商出一份更干净的接口约定。</div></li><li><span class="ctx-tag">life</span> My three-year-old can negotiate an extra bedtime story like a seasoned lawyer.<div class="ex-zh">我三岁儿子争取多听一个睡前故事的谈判架势，活像一位资深大律师。</div></li></ul></div><div class="note-card" id="note-w_stubborn">  <div class="note-card-head">    <h3>stubborn       <span class="ipa">/ˈstʌb.ən/</span>       <span class="pos-tag">adj.</span></h3>    <div class="note-badges"><span class="badge badge-cefr">B2</span>      <span class="badge badge-panel">P4</span></div>  </div>  <p class="meaning-main"><strong>倔强的；固执不肯让步的；（Bug/覆盖率死角）顽固难解的</strong> — <span class="meaning-en">Refusing to change one&#x27;s mind or give in easily; also used for persistent bugs or technical problems that resist easy fixes.</span></p>  <div class="note-grid">    <div><h4>🌱 词根词缀 (Word Roots)</h4><table class="mini-table"><tbody><tr><td><code>stub</code></td><td>linked to Old English stubb: tree stump（词源学界普遍认为与“树桩”有关，像扎根地里拔不动的硬树桩）</td></tr></tbody></table></div>    <div><h4>🌿 同源派生词 (Cognates)</h4><table class="mini-table"><tbody><tr><td><strong>stubbornly</strong></td><td><code>adv.</code></td><td>固执地；顽固地（如 coverage stayed stubbornly at 99%）</td></tr><tr><td><strong>stubbornness</strong></td><td><code>n.</code></td><td>倔强；固执</td></tr><tr><td><strong>stub</strong></td><td><code>n.</code></td><td>残段；桩代码（IC 验证里的空桩模块 stub module！）</td></tr></tbody></table></div>  </div>  <p class="note-line"><strong>📖 词源故事:</strong> 源自中古英语 stiborn / stoburn（难以驯服、僵硬倔强的），词源学界普遍认为与古英语 stubb（树桩，现代英语 stub）有关——像深深扎在泥土里纹丝不动的硬树桩。除了形容小朋友倔脾气，工程师也超级爱用它形容“死活啃不动的顽固 Bug 或覆盖率死角”（a stubborn bug / stubborn coverage bin）。</p>  <div class="callout callout-hook"><strong>💡 记忆钩子:</strong> 联想树桩（stub）：倔脾气的三岁娃不肯睡觉、以及卡在 99.9% 死活打不到的覆盖率角落，都像拔不动的硬树桩一样 stubborn！</div>  <p class="note-line"><strong>⚖️ 近义辨析:</strong> 比起平淡的 difficult（困难的），用 stubborn 形容技术难题（a stubborn timing bug）既有画面感又带点幽默自嘲；形容孩子时语气也比 rude / bad 温和可爱得多。</p>  <ul class="ex-list"><li><span class="ctx-tag">work</span> We spent the whole afternoon cracking one stubborn Ethernet corner-case coverage bin.<div class="ex-zh">我们花了一整个下午才啃下那条顽固的以太网边界覆盖率死角。</div></li><li><span class="ctx-tag">life</span> Our cat is so stubborn that she refuses to move even when the laptop fan starts roaring.<div class="ex-zh">咱家蓝白猫倔得很，就算笔记本风扇开始呼呼狂转也坚决不肯挪窝。</div></li></ul></div><div class="note-card" id="note-w_distract">  <div class="note-card-head">    <h3>distract       <span class="ipa">/dɪˈstrækt/</span>       <span class="pos-tag">v.</span></h3>    <div class="note-badges"><span class="badge badge-cefr">B2</span>      <span class="badge badge-panel">P4</span></div>  </div>  <p class="meaning-main"><strong>转移注意力；使分心；岔开话题</strong> — <span class="meaning-en">To pull someone&#x27;s attention away from what they are focusing on or supposed to be doing.</span></p>  <div class="note-grid">    <div><h4>🌱 词根词缀 (Word Roots)</h4><table class="mini-table"><tbody><tr><td><code>dis-</code></td><td>Latin prefix: away, apart（分开、向旁拉走）</td></tr><tr><td><code>tract</code></td><td>Latin trahere / tractus: to pull, draw（拉、拽）</td></tr></tbody></table></div>    <div><h4>🌿 同源派生词 (Cognates)</h4><table class="mini-table"><tbody><tr><td><strong>distraction</strong></td><td><code>n.</code></td><td>让人分心的事；干扰项</td></tr><tr><td><strong>distracted</strong></td><td><code>adj.</code></td><td>分心的；心不在焉的</td></tr><tr><td><strong>attract</strong></td><td><code>v.</code></td><td>吸引（at- 朝向 + tract 拉）</td></tr><tr><td><strong>extract</strong></td><td><code>v.</code></td><td>提取、抽取（ex- 向外 + tract 拉，如 extract logs）</td></tr></tbody></table></div>  </div>  <p class="note-line"><strong>📖 词源故事:</strong> 源自拉丁语 distrahere（拉开、牵引至别处），由 dis-（离开）+ trahere/tractus（拉）构成，字面意思就是“把人的注意力往旁边拉走”。词根 tract 是英语超级高产家族：attract（拉过来=吸引）、extract（拉出来=提取）、contract（拉紧=收缩/签合同）。</p>  <div class="callout callout-hook"><strong>💡 记忆钩子:</strong> 把 tract 记成“拉”：孩子扔满地积木把老爸注意力“往外拉走（dis + tract）”= 分心！哄娃时反过来用星星灯 distract 他也是同一招。</div>  <p class="note-line"><strong>⚖️ 近义辨析:</strong> 不要用中式直译 *break my focus* 或 *make me not focus*；地道口语和职场直接说 distract me / Don&#x27;t get distracted by minor warnings（别被次要告警带偏分心）。</p>  <ul class="ex-list"><li><span class="ctx-tag">work</span> Let&#x27;s not get distracted by unrelated lint warnings while we&#x27;re chasing this DMA blocker.<div class="ex-zh">咱们追这个 DMA 阻塞 Bug 时，别被不相关的静态检查告警分散注意力。</div></li><li><span class="ctx-tag">life</span> Grandma used a shiny sliced tangerine to distract our son while Dad cleaned up the crayons.<div class="ex-zh">奶奶拿一瓣亮晶晶的橘子转移了儿子的注意力，趁机让老爸把蜡笔收好。</div></li></ul></div><div class="note-card" id="note-w_compromise">  <div class="note-card-head">    <h3>compromise       <span class="ipa">/ˈkɒm.prə.maɪz/</span>       <span class="pos-tag">n./v.</span></h3>    <div class="note-badges"><span class="badge badge-cefr">B2</span>      <span class="badge badge-panel">P6, P7</span></div>  </div>  <p class="meaning-main"><strong>折中方案；妥协让步；（动词也可表）危及、损害</strong> — <span class="meaning-en">An agreement reached by each side giving up part of its demand; as a verb, to settle a dispute by mutual concession (or to put quality/security at risk).</span></p>  <div class="note-grid">    <div><h4>🌱 词根词缀 (Word Roots)</h4><table class="mini-table"><tbody><tr><td><code>com-</code></td><td>Latin cum: together, mutually（共同、相互）</td></tr><tr><td><code>pro-</code></td><td>Latin prefix: forward（向前）</td></tr><tr><td><code>mis</code></td><td>Latin mittere / missus: to send, put forth（放出、送出 -&gt; promittere 许诺，与 Day 1 的 intermittent 同源！）</td></tr></tbody></table></div>    <div><h4>🌿 同源派生词 (Cognates)</h4><table class="mini-table"><tbody><tr><td><strong>uncompromising</strong></td><td><code>adj.</code></td><td>不妥协的；毫不退让的（如 uncompromising quality）</td></tr><tr><td><strong>promise</strong></td><td><code>n./v.</code></td><td>承诺（同源词：pro- 向前 + mis 送出）</td></tr><tr><td><strong>submit</strong></td><td><code>v.</code></td><td>提交（sub- 向下 + mit 送）</td></tr><tr><td><strong>transmit</strong></td><td><code>v.</code></td><td>传输、发送（trans- 穿过 + mit 送）</td></tr></tbody></table></div>  </div>  <p class="note-line"><strong>📖 词源故事:</strong> 源自拉丁语 compromittere（双方共同许诺遵守仲裁结果），由 com-（共同）+ promittere（许诺，即现代英语 promise，词根 mit/miss 正是 Day 1 学过的 intermittent 同源词根！）。在英文职场和家庭沟通中，reach a fair compromise（达成公平折中方案）是非常成熟务实的正面表达。</p>  <div class="callout callout-hook"><strong>💡 记忆钩子:</strong> 顺便串联复习 Day 1 词根 mit/miss：com（共同）+ promise（承诺）= 双方各退一步“共同许诺”的折中方案（compromise）！</div>  <p class="note-line"><strong>⚖️ 近义辨析:</strong> 中文里“妥协”有时略带贬义，但英语里 reach a compromise 在工程权衡（面积 vs 性能）和家庭沟通中是高度务实的褒义/中性词；另外记住第二层高频职场用法：compromise quality / timing（牺牲/损害质量或时序）。</p>  <ul class="ex-list"><li><span class="ctx-tag">work</span> Setting the DMA burst limit to 16 beats was a smart compromise between bandwidth and Video latency.<div class="ex-zh">把 DMA 突发上限设为 16 拍，是在带宽和视频延迟之间很聪明的折中方案。</div></li><li><span class="ctx-tag">life</span> We reached a happy bedtime compromise: one dinosaur song, then straight under the quilt.<div class="ex-zh">我们达成了皆大欢喜的睡前折中方案：唱一首恐龙歌，唱完乖乖钻被窝。</div></li></ul></div>
+      <h2 class="section-title">2. Idiomatic Phrases &amp; Collocations (地道短语与搭配)</h2>
+      <div class="note-card" id="note-p_buy_time">  <div class="note-card-head">    <h3>buy time</h3>    <div class="note-badges"><span class="badge badge-phrase">spoken / workplace</span>      <span class="badge badge-panel">P2</span></div>  </div>  <p class="meaning-main"><strong>拖延时间；争取宝贵的缓冲时间</strong></p>  <p class="note-line"><strong>🔍 字面 vs. 地道:</strong> 字面是“花钱买时间”，地道含义是“靠小举动或临时措施，为自己多争取一点缓冲或拖延的时间”。</p>  <p class="note-line"><strong>📜 来源典故:</strong> 20 世纪初兴起于英美新闻与口语，把时间比作可以用策略或小小代价换取的稀缺资源——既能形容娃靠喝水/讲故事拖延睡觉，也能形容芯片团队靠临时方案争取排错时间。</p>  <div class="callout callout-hook"><strong>💡 记忆钩子:</strong> 娃睡前喊“恐龙渴了要喝水”是在 buy time（拖时间）；项目里先加个小开关绕过崩溃让团队排查根因，也是在 buy us some time！</div>  <div class="variants-row"><strong>近义替换:</strong> <span class="chip-muted">play for time（故意拖延时间）</span><span class="chip-muted">stall for time（磨蹭拖时间）</span><span class="chip-muted">gain some breathing room（争取喘息空间）</span></div>  <ul class="ex-list"><li><span class="ctx-tag">work</span> Adding a quick debug print bought us enough time to capture the exact trigger cycle.<div class="ex-zh">加了一行临时调试打印，给我们争取到了抓准触发周期的时间。</div></li><li><span class="ctx-tag">life</span> Whenever bedtime approaches, my son asks five questions about dinosaurs just to buy time.<div class="ex-zh">每次快到睡觉点，儿子就会连问五个恐龙问题来拖延时间。</div></li></ul></div><div class="note-card" id="note-p_cave_in">  <div class="note-card-head">    <h3>cave in</h3>    <div class="note-badges"><span class="badge badge-phrase">spoken / colloquial</span>      <span class="badge badge-panel">P3</span></div>  </div>  <p class="meaning-main"><strong>顶不住松口了；防线崩塌做出让步（本义：坍塌、塌陷）</strong></p>  <p class="note-line"><strong>🔍 字面 vs. 地道:</strong> 字面是“洞穴向内塌陷（cave + in）”，口语里生动比喻“本来打算坚持原则，结果被软磨硬泡或持续施压到防线失守、只好妥协答应”。</p>  <p class="note-line"><strong>📜 来源典故:</strong> 18 世纪最早用于采矿与建筑，指地道或屋顶向内塌方；19 世纪末引申为心理防线“扛不住了、彻底松口”，是日常口语和职场谈判里极富画面感的短语动词。</p>  <div class="callout callout-hook"><strong>💡 记忆钩子:</strong> 老爸嘴上说着“九点必须睡”，结果儿子一眨大眼睛老爸防线瞬间“塌方（cave in）”差点再讲一本！</div>  <div class="variants-row"><strong>近义替换:</strong> <span class="chip-muted">give in（屈服让步）</span><span class="chip-muted">back down（退让）</span><span class="chip-muted">fold under pressure（在压力下松口）</span></div>  <ul class="ex-list"><li><span class="ctx-tag">work</span> The PM asked to skip two Ethernet stress tests, so I stood firm and didn&#x27;t cave in.<div class="ex-zh">项目经理提议跳过两条以太网压力测试，我顶住压力没有松口让步。</div></li><li><span class="ctx-tag">life</span> I promised no snacks before dinner, but I nearly caved in when our cat and son both gave me puppy eyes.<div class="ex-zh">我本来坚持晚饭前不给零食，但猫和儿子齐刷刷用可怜眼神盯着我时，我差点就破防松口了。</div></li></ul></div><div class="note-card" id="note-p_meet_halfway">  <div class="note-card-head">    <h3>meet halfway</h3>    <div class="note-badges"><span class="badge badge-phrase">spoken / workplace</span>      <span class="badge badge-panel">P6</span></div>  </div>  <p class="meaning-main"><strong>各退一步；在中间达成折中妥协</strong></p>  <p class="note-line"><strong>🔍 字面 vs. 地道:</strong> 字面是“走到半路汇合（meet someone halfway）”，地道含义是“不用硬碰硬，双方各让一步、在中间找到两全其美的方案”。</p>  <p class="note-line"><strong>📜 来源典故:</strong> 源自 17 世纪英语空间隐喻——两个人各自站在不同立场，谁也不肯彻底走去对方那边，于是各走一半路在中间握手言和。语气比 compromise 更亲切柔和。</p>  <div class="callout callout-hook"><strong>💡 记忆钩子:</strong> 和今天核心词 compromise 是黄金搭档：哄娃说 &#x27;Let&#x27;s meet halfway&#x27;，跟 RTL 同事商量功耗和面积权衡也能说 &#x27;Let&#x27;s meet halfway&#x27;！</div>  <div class="variants-row"><strong>近义替换:</strong> <span class="chip-muted">reach a compromise（达成折中）</span><span class="chip-muted">find middle ground（找到中间立场）</span><span class="chip-muted">split the difference（折中分摊差距）</span></div>  <ul class="ex-list"><li><span class="ctx-tag">work</span> RTL wanted a tiny FIFO and DV wanted huge margin, so we met halfway at 16 entries.<div class="ex-zh">RTL 想做超小 FIFO，验证想要超大余量，最后我们各退一步定在了 16 项深度。</div></li><li><span class="ctx-tag">life</span> My wife wanted early dim sum and I wanted to sleep in, so we met halfway with 10 AM brunch.<div class="ex-zh">老婆想早起吃早茶，我想睡懒觉，最后咱俩各退一步约了上午十点吃早午餐。</div></li></ul></div><div class="note-card" id="note-p_pin_down">  <div class="note-card-head">    <h3>pin down</h3>    <div class="note-badges"><span class="badge badge-phrase">workplace / spoken</span>      <span class="badge badge-panel">P5, P8</span><span class="badge badge-review">SRS Review</span></div>  </div>  <p class="meaning-main"><strong>精准锁定（根因、真实需求、具体时间）；把飘忽的问题钉死</strong></p>  <p class="note-line"><strong>🔍 字面 vs. 地道:</strong> 字面是“用图钉钉死/按住不动”，地道含义是“把模糊、乱跑的 Bug 根因、真实诉求或待定安排彻底锁定查清”。</p>  <p class="note-line"><strong>📜 来源典故:</strong> 源于摔跤运动（双肩压垫按住对手）与地图图钉的意象，既高频用于芯片调试锁定根因，也能像今天奶奶一样优雅地用来“锁定孩子心里真正想要的诉求”。</p>  <div class="callout callout-hook"><strong>💡 记忆钩子:</strong> 【SRS 复习打卡 · 跨场景迁移】Day 1 你用 pin down 锁定 DMA 死锁根因；今天奶奶用 pin down 一秒锁定三岁娃的睡前小心思——工作生活全打通！</div>  <div class="variants-row"><strong>近义替换:</strong> <span class="chip-muted">narrow down（逐步缩小范围）</span><span class="chip-muted">zero in on（精准锁定）</span><span class="chip-muted">nail down（敲定细节）</span></div>  <ul class="ex-list"><li><span class="ctx-tag">work</span> Let&#x27;s run a smaller directed test to pin down which video register triggers the flicker.<div class="ex-zh">咱们跑个更小的定向用例，精准锁定到底是哪个视频寄存器触发了闪烁。</div></li><li><span class="ctx-tag">life</span> It&#x27;s hard to pin down a weekend picnic time until Grandma checks the weather forecast.<div class="ex-zh">在奶奶看完天气预报之前，周末野餐时间还真不好敲定。</div></li></ul></div>
+      <h2 class="section-title">3. Sentence Patterns (地道句型与中式英语避坑)</h2>
+      <div class="note-card" id="note-s_every_time_we_think">  <div class="note-card-head">    <h3>Every time S + V ..., S2 + V2 ...</h3>    <div class="note-badges"><span class="badge badge-pattern">Pattern</span>      <span class="badge badge-panel">P3, P8</span></div>  </div>  <p class="meaning-main"><strong>每次我们刚以为……，结果就……（接地气又超有喜剧节奏感的“墨菲定律/日常循环吐槽”黄金句型！）</strong></p>  <p class="note-line"><strong>🧩 结构拆解:</strong> 时间状语从句 Every time + 主语 + 谓语（注意 Every time 直接当连词用，后面绝不再加 when 或 that！）+ 逗号 + 主句（描绘总是紧接着发生的反转）。</p>  <p class="note-line"><strong>🎯 使用要点:</strong> 比 Day 1 的倒装句 `No sooner had ... than ...` 更口语、更轻松高频！既适合吐槽回归总在最后一步冒新 Bug，也适合跟家人调侃带娃和撸猫的固定剧本。</p>  <div class="callout callout-pitfall"><strong>⚠️ 中式英语避坑:</strong> 中国学习者最容易多加一个词：千万别写成 ❌ *Every time when we think...*（Every time 本身已经引导时间从句，直接接主语即可：✅ Every time we think...）！</div>  <ul class="ex-list"><li><span class="ctx-tag">work</span> Every time we think coverage is about to hit 100%, a new corner case pops up in regression.<div class="ex-zh">每次我们刚以为覆盖率马上要冲到 100%，回归里就又蹦出一条新边界用例。</div></li><li><span class="ctx-tag">life</span> Every time my wife opens her laptop to revise her thesis, our British Shorthair cat sits right on the keyboard.<div class="ex-zh">每次老婆一打开电脑改论文，咱家英短蓝白猫就准时一屁股坐到键盘上。</div></li></ul></div><div class="note-card" id="note-s_rather_than_ing">  <div class="note-card-head">    <h3>Rather than + V-ing ..., why don&#x27;t we ...?</h3>    <div class="note-badges"><span class="badge badge-pattern">Pattern</span>      <span class="badge badge-panel">P6</span></div>  </div>  <p class="meaning-main"><strong>与其……，咱们不如……？（职场评审提替代方案、家庭化解僵局的高情商建设性建议神句！）</strong></p>  <p class="note-line"><strong>🧩 结构拆解:</strong> 对比状语 Rather than + 动名词（V-ing，表示要放弃的旧做法）+ 逗号 + 委婉提议句 why don&#x27;t we + 动词原形（引出更聪明的新方案）？</p>  <p class="note-line"><strong>🎯 使用要点:</strong> 比起直接否定别人（Don&#x27;t do X!），用 Rather than ..., why don&#x27;t we ...? 既温和又显得思路特别有条理，在设计评审、Bug 分级讨论和家庭商量事情时百试百灵。</p>  <div class="callout callout-pitfall"><strong>⚠️ 中式英语避坑:</strong> 两大常见细节：① Rather than 放句首接动作时，用 V-ing（如 Rather than fighting / Rather than patching）最自然流畅，别漏掉 -ing 或误用 to；② 后半句 why don&#x27;t we 后面跟动词原形（why don&#x27;t we meet halfway），不要加 to。</div>  <ul class="ex-list"><li><span class="ctx-tag">work</span> Rather than guessing from the log, why don&#x27;t we open the waveform and check the handshake together?<div class="ex-zh">与其盯着日志瞎猜，咱们不如直接拉出波形一起看握手信号？</div></li><li><span class="ctx-tag">life</span> Rather than rushing through dinner, why don&#x27;t we save the toy cleanup until after bath time?<div class="ex-zh">与其赶着吃晚饭，咱们不如等洗完澡再一起收玩具？</div></li></ul></div><div class="note-card" id="note-s_correct_me_if_wrong">  <div class="note-card-head">    <h3>Correct me if I&#x27;m wrong, but ...</h3>    <div class="note-badges"><span class="badge badge-pattern">Pattern</span>      <span class="badge badge-panel">P3</span><span class="badge badge-review">SRS Review</span></div>  </div>  <p class="meaning-main"><strong>如果我说/记错了请纠正我，但……（职场礼貌指正 Spec 与家庭幽默神补刀两不误的高情商开场白）</strong></p>  <p class="note-line"><strong>🧩 结构拆解:</strong> 礼貌缓冲句 Correct me if I&#x27;m wrong, + 转折连词 but + 你提出的客观事实或俏皮反问。</p>  <p class="note-line"><strong>🎯 使用要点:</strong> 【SRS 复习打卡 · 跨场景迁移】Day 1 用在公司温柔指出 RTL 描述符自循环 Bug；今天老婆用在家里笑着提醒“二十分钟前你不是已经读过最后一个故事了吗”，既幽默又毫无攻击性！</p>  <div class="callout callout-pitfall"><strong>⚠️ 中式英语避坑:</strong> 记住固定搭配：if I&#x27;m wrong（不用 *if I wrong*），后半句用 but 顺滑衔接具体事实或温和反问（but didn&#x27;t you...?），千万别忘了逗号和 but。</div>  <ul class="ex-list"><li><span class="ctx-tag">work</span> Correct me if I&#x27;m wrong, but this Video line buffer is supposed to reset on every frame start.<div class="ex-zh">如果我理解错了请纠正我，但这个视频行缓冲器按理每帧开头都应该复位吧。</div></li><li><span class="ctx-tag">life</span> Correct me if I&#x27;m wrong, but didn&#x27;t we agree that today was my turn to wash the dishes?<div class="ex-zh">如果我记错了请纠正我，但咱们不是说好今天轮到我洗碗吗？</div></li></ul></div>
+    </section>
+
+    <section class="tab-panel" id="tab-checkin">
+      <div class="checkin-card">
+        <h2 class="section-title" style="margin-top:0;">⚡ 今日一句话极简打卡</h2>
+        <p style="margin-top:0;color:var(--muted);font-size:0.92rem;">不用写任何 JSON！轻点几下生成一段自然中文打卡消息，复制到 Antigravity 对话即可自动更新记忆曲线（SRS）与个人画像。</p>
+        <div class="prompt-item">  <span class="badge badge-panel">comprehension</span>  <p class="prompt-zh">双杀词速记挑战：今天有好几个既能带娃又能用在芯片验证里的“一词双杀”表达（比如 `stall`、`stubborn`、`compromise`、`pin down`）——选 1 个说说它在你公司 IC 工作里和家里分别怎么用？</p>  <p class="prompt-en">Dual-use challenge: Pick 1 word or phrase from today (like &#x27;stall&#x27;, &#x27;stubborn&#x27;, &#x27;compromise&#x27;, or &#x27;pin down&#x27;) and share how it fits both IC work and home life!</p></div><div class="prompt-item">  <span class="badge badge-panel">sentence_making</span>  <p class="prompt-zh">一句实战造句：用今天的句型（`Every time ...` / `Rather than V-ing ..., why don&#x27;t we ...?`）或复习句型（`Correct me if I&#x27;m wrong, but ...`）结合你真实的带娃/撸猫或工作瞬间造 1 句英文！</p>  <p class="prompt-en">Write 1 original sentence using &#x27;Every time ...&#x27;, &#x27;Rather than V-ing ..., why don&#x27;t we ...?&#x27;, or &#x27;Correct me if I&#x27;m wrong, but ...&#x27;!</p></div><div class="prompt-item">  <span class="badge badge-panel">self_rating</span>  <p class="prompt-zh">一句话超轻量打卡：直接回一句大白话就行（无需 JSON！）——顺手说说首期家庭生活篇好不好玩（1–5 分）、难度体感觉如何，以及两个复习项（`pin down`、`Correct me if I&#x27;m wrong, but ...`）或新词里还有哪些模糊/不熟！</p>  <p class="prompt-en">Reply in one casual sentence with fun/difficulty feedback, whether &#x27;pin down&#x27; and &#x27;Correct me if I&#x27;m wrong, but ...&#x27; feel solid now, and any fuzzy items!</p></div>
+
+        <div class="field-group">
+          <label>1. 今日难度感觉</label>
+          <div class="chip-row" id="diff-chips">
+            <button type="button" class="chip-btn" data-diff="偏简单">偏简单</button>
+            <button type="button" class="chip-btn is-selected" data-diff="刚好">刚好</button>
+            <button type="button" class="chip-btn" data-diff="偏难">偏难</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>2. 今日趣味评分 (1–5 星)</label>
+          <div class="stars-row" id="enjoy-stars">
+            <button type="button" class="star-btn is-lit" data-star="1">★</button>
+            <button type="button" class="star-btn is-lit" data-star="2">★</button>
+            <button type="button" class="star-btn is-lit" data-star="3">★</button>
+            <button type="button" class="star-btn is-lit" data-star="4">★</button>
+            <button type="button" class="star-btn is-lit" data-star="5">★</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>3. 词句掌握度速标（默认“熟”，点选模糊/不熟/已掌握即可）</label>
+          <div id="item-ratings-list"><div class="rate-row" data-tid="w_stall" data-term="stall">  <div class="rate-term"><span class="pill-kind">word</span> stall</div>  <div class="rate-chips">    <button type="button" class="chip-btn" data-status="已掌握">已掌握</button>    <button type="button" class="chip-btn is-selected" data-status="熟">熟</button>    <button type="button" class="chip-btn" data-status="模糊">模糊</button>    <button type="button" class="chip-btn" data-status="不熟">不熟</button>  </div></div><div class="rate-row" data-tid="w_negotiate" data-term="negotiate">  <div class="rate-term"><span class="pill-kind">word</span> negotiate</div>  <div class="rate-chips">    <button type="button" class="chip-btn" data-status="已掌握">已掌握</button>    <button type="button" class="chip-btn is-selected" data-status="熟">熟</button>    <button type="button" class="chip-btn" data-status="模糊">模糊</button>    <button type="button" class="chip-btn" data-status="不熟">不熟</button>  </div></div><div class="rate-row" data-tid="w_stubborn" data-term="stubborn">  <div class="rate-term"><span class="pill-kind">word</span> stubborn</div>  <div class="rate-chips">    <button type="button" class="chip-btn" data-status="已掌握">已掌握</button>    <button type="button" class="chip-btn is-selected" data-status="熟">熟</button>    <button type="button" class="chip-btn" data-status="模糊">模糊</button>    <button type="button" class="chip-btn" data-status="不熟">不熟</button>  </div></div><div class="rate-row" data-tid="w_distract" data-term="distract">  <div class="rate-term"><span class="pill-kind">word</span> distract</div>  <div class="rate-chips">    <button type="button" class="chip-btn" data-status="已掌握">已掌握</button>    <button type="button" class="chip-btn is-selected" data-status="熟">熟</button>    <button type="button" class="chip-btn" data-status="模糊">模糊</button>    <button type="button" class="chip-btn" data-status="不熟">不熟</button>  </div></div><div class="rate-row" data-tid="w_compromise" data-term="compromise">  <div class="rate-term"><span class="pill-kind">word</span> compromise</div>  <div class="rate-chips">    <button type="button" class="chip-btn" data-status="已掌握">已掌握</button>    <button type="button" class="chip-btn is-selected" data-status="熟">熟</button>    <button type="button" class="chip-btn" data-status="模糊">模糊</button>    <button type="button" class="chip-btn" data-status="不熟">不熟</button>  </div></div><div class="rate-row" data-tid="p_buy_time" data-term="buy time">  <div class="rate-term"><span class="pill-kind">phrase</span> buy time</div>  <div class="rate-chips">    <button type="button" class="chip-btn" data-status="已掌握">已掌握</button>    <button type="button" class="chip-btn is-selected" data-status="熟">熟</button>    <button type="button" class="chip-btn" data-status="模糊">模糊</button>    <button type="button" class="chip-btn" data-status="不熟">不熟</button>  </div></div><div class="rate-row" data-tid="p_cave_in" data-term="cave in">  <div class="rate-term"><span class="pill-kind">phrase</span> cave in</div>  <div class="rate-chips">    <button type="button" class="chip-btn" data-status="已掌握">已掌握</button>    <button type="button" class="chip-btn is-selected" data-status="熟">熟</button>    <button type="button" class="chip-btn" data-status="模糊">模糊</button>    <button type="button" class="chip-btn" data-status="不熟">不熟</button>  </div></div><div class="rate-row" data-tid="p_meet_halfway" data-term="meet halfway">  <div class="rate-term"><span class="pill-kind">phrase</span> meet halfway</div>  <div class="rate-chips">    <button type="button" class="chip-btn" data-status="已掌握">已掌握</button>    <button type="button" class="chip-btn is-selected" data-status="熟">熟</button>    <button type="button" class="chip-btn" data-status="模糊">模糊</button>    <button type="button" class="chip-btn" data-status="不熟">不熟</button>  </div></div><div class="rate-row" data-tid="p_pin_down" data-term="pin down">  <div class="rate-term"><span class="pill-kind">phrase</span> pin down</div>  <div class="rate-chips">    <button type="button" class="chip-btn" data-status="已掌握">已掌握</button>    <button type="button" class="chip-btn is-selected" data-status="熟">熟</button>    <button type="button" class="chip-btn" data-status="模糊">模糊</button>    <button type="button" class="chip-btn" data-status="不熟">不熟</button>  </div></div><div class="rate-row" data-tid="s_every_time_we_think" data-term="Every time S + V ..., S2 + V2 ...">  <div class="rate-term"><span class="pill-kind">pattern</span> Every time S + V ..., S2 + V2 ...</div>  <div class="rate-chips">    <button type="button" class="chip-btn" data-status="已掌握">已掌握</button>    <button type="button" class="chip-btn is-selected" data-status="熟">熟</button>    <button type="button" class="chip-btn" data-status="模糊">模糊</button>    <button type="button" class="chip-btn" data-status="不熟">不熟</button>  </div></div><div class="rate-row" data-tid="s_rather_than_ing" data-term="Rather than + V-ing ..., why don&#x27;t we ...?">  <div class="rate-term"><span class="pill-kind">pattern</span> Rather than + V-ing ..., why don&#x27;t we ...?</div>  <div class="rate-chips">    <button type="button" class="chip-btn" data-status="已掌握">已掌握</button>    <button type="button" class="chip-btn is-selected" data-status="熟">熟</button>    <button type="button" class="chip-btn" data-status="模糊">模糊</button>    <button type="button" class="chip-btn" data-status="不熟">不熟</button>  </div></div><div class="rate-row" data-tid="s_correct_me_if_wrong" data-term="Correct me if I&#x27;m wrong, but ...">  <div class="rate-term"><span class="pill-kind">pattern</span> Correct me if I&#x27;m wrong, but ...</div>  <div class="rate-chips">    <button type="button" class="chip-btn" data-status="已掌握">已掌握</button>    <button type="button" class="chip-btn is-selected" data-status="熟">熟</button>    <button type="button" class="chip-btn" data-status="模糊">模糊</button>    <button type="button" class="chip-btn" data-status="不熟">不熟</button>  </div></div></div>
+        </div>
+
+        <div class="field-group">
+          <label for="practice-input">4. 可选：用今天 1 个词/句型造一句英文</label>
+          <textarea id="practice-input" rows="2" placeholder="例如：No sooner had I fixed the bug than my toddler asked for five stories."></textarea>
+        </div>
+
+        <div class="field-group">
+          <label for="persona-note-input">5. 可选：顺手更新偏好或近况（工作模块、生活趣事、主题偏好等）</label>
+          <input type="text" id="persona-note-input" placeholder="例如：最近开始调 PCIe 模块了，以后多来点轻松吐槽梗！">
+        </div>
+
+        <div class="field-group">
+          <label>预览你的自然语言打卡消息</label>
+          <div class="preview-box" id="checkin-preview"></div>
+          <button type="button" class="copy-btn" id="btn-copy-checkin">📋 一键复制去对话打卡</button>
+          <span class="copy-toast" id="copy-toast"></span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="study-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <h3 id="modal-title" style="margin:0;"></h3>
+          <div id="modal-sub" style="color:var(--muted);font-size:0.9rem;"></div>
+        </div>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close">✕</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script id="lesson-data" type="application/json">{"date": "2026-12-22", "title_en": "Seven Excuses Before Bedtime", "title_zh": "睡前九点的七大拖延战术", "panel_count": 8, "targets": {"w_stall": {"_type": "word", "id": "w_stall", "term": "stall", "phonetic": "/stɔːl/", "pos": "v./n.", "cefr": "B2", "is_review": false, "meaning_zh": "（故意找借口）拖延时间；（芯片流水线/总线/发动机）停顿、卡滞", "meaning_en": "To deliberately delay or play for time; in hardware engineering, to halt or pause a pipeline or bus from advancing.", "roots": [{"part": "steall / stall", "meaning": "Old English steall: a standing place, fixed position（原地站住不动的地方，与 stand 同源）"}], "etymology": "源自古英语 steall（站立处、固定不动的位置，原始印欧语词根 *stel- 表示“站定、安置”，与 install、forestall、stand 同源）。最初指马匹或车辆卡在泥里停住不动，后来既引申为口语里的“故意磨蹭拖时间”（stop stalling），也成为数字芯片验证里的核心词——DMA/CPU 流水线原地卡住不前就叫 pipeline stall 或 bus stall！", "memory_hook": "一词双杀超划算：在家三岁娃睡觉前原地磨蹭是 stalling，在公司 DMA 流水线被背压卡住不往前走也是 stalling——核心画面都是“原地停住不动”！", "derivatives": [{"word": "stalling", "pos": "n.", "meaning_zh": "拖延战术；流水线停顿"}, {"word": "install", "pos": "v.", "meaning_zh": "安装（in- 进入 + stall 放置到位）"}, {"word": "forestall", "pos": "v.", "meaning_zh": "提前阻止、防患于未然（fore- 提前 + stall 拦住）"}, {"word": "standstill", "pos": "n.", "meaning_zh": "完全停滞（如 come to a standstill）"}], "nuance_compare": "普通词 delay 偏中性客观（如航班延误）；stall 更有画面感——形容人时带有“磨磨蹭蹭、故意找借口拖时间”的俏皮感（No more stalling!），形容芯片硬件时专指“握手阻塞导致的流水线停顿”（pipeline stall）。", "panel_numbers": [1, 7], "extra_examples": [{"en": "When the downstream video buffer fills up, the DMA channel has to stall for three clock cycles.", "zh": "当下游视频缓存写满时，DMA 通道必须停顿三个时钟周期。", "context": "work"}, {"en": "Stop stalling and put on your shoes—we're going to miss the morning park time!", "zh": "别再磨蹭拖时间啦，快穿鞋——咱们要错过早上逛公园的时间啦！", "context": "life"}]}, "w_negotiate": {"_type": "word", "id": "w_negotiate", "term": "negotiate", "phonetic": "/nɪˈɡəʊ.ʃi.eɪt/", "pos": "v.", "cefr": "B2", "is_review": false, "meaning_zh": "协商；谈判；讨价还价以达成协议", "meaning_en": "To discuss terms back and forth with someone in order to reach a mutually acceptable agreement.", "roots": [{"part": "neg-", "meaning": "Latin nec: not（不、否定）"}, {"part": "oti", "meaning": "Latin otium: leisure, ease（清闲、悠闲）"}, {"part": "-ate", "meaning": "verb suffix: to do or perform（动词后缀）"}], "etymology": "源自拉丁语 negotiari（做生意、洽谈事务），拆开来非常有趣：neg-（不）+ otium（清闲）——古罗马人把“没有清闲、忙于洽谈正事”叫做 negotium，后来演变为英语里的“谈判、协商条件”。", "memory_hook": "晚上九点跟三岁娃讨价还价，或者下午跟 RTL/PM 谈 Spec 排期，都是彻底“没有清闲（neg + oti）”的硬核谈判（negotiate）！", "derivatives": [{"word": "negotiation", "pos": "n.", "meaning_zh": "谈判；协商（如 bedtime negotiation / spec negotiation）"}, {"word": "negotiable", "pos": "adj.", "meaning_zh": "可商量的（反义词 non-negotiable 没得商量的）"}, {"word": "negotiator", "pos": "n.", "meaning_zh": "谈判者；协商人"}, {"word": "renegotiate", "pos": "v.", "meaning_zh": "重新协商（条件或排期）"}], "nuance_compare": "基础词 discuss 只是“一起讨论”；negotiate 强调双方立场或诉求不同，需要“有来有往谈条件、最终达成一致”，无论是跟孩子谈睡觉条件，还是在公司谈 tape-out 交付范围（negotiate the scope）都极度地道。", "panel_numbers": [2], "extra_examples": [{"en": "We need to negotiate a cleaner interface contract with the firmware team before RTL freeze.", "zh": "在 RTL 冻结前，咱们得跟固件团队协商出一份更干净的接口约定。", "context": "work"}, {"en": "My three-year-old can negotiate an extra bedtime story like a seasoned lawyer.", "zh": "我三岁儿子争取多听一个睡前故事的谈判架势，活像一位资深大律师。", "context": "life"}]}, "w_stubborn": {"_type": "word", "id": "w_stubborn", "term": "stubborn", "phonetic": "/ˈstʌb.ən/", "pos": "adj.", "cefr": "B2", "is_review": false, "meaning_zh": "倔强的；固执不肯让步的；（Bug/覆盖率死角）顽固难解的", "meaning_en": "Refusing to change one's mind or give in easily; also used for persistent bugs or technical problems that resist easy fixes.", "roots": [{"part": "stub", "meaning": "linked to Old English stubb: tree stump（词源学界普遍认为与“树桩”有关，像扎根地里拔不动的硬树桩）"}], "etymology": "源自中古英语 stiborn / stoburn（难以驯服、僵硬倔强的），词源学界普遍认为与古英语 stubb（树桩，现代英语 stub）有关——像深深扎在泥土里纹丝不动的硬树桩。除了形容小朋友倔脾气，工程师也超级爱用它形容“死活啃不动的顽固 Bug 或覆盖率死角”（a stubborn bug / stubborn coverage bin）。", "memory_hook": "联想树桩（stub）：倔脾气的三岁娃不肯睡觉、以及卡在 99.9% 死活打不到的覆盖率角落，都像拔不动的硬树桩一样 stubborn！", "derivatives": [{"word": "stubbornly", "pos": "adv.", "meaning_zh": "固执地；顽固地（如 coverage stayed stubbornly at 99%）"}, {"word": "stubbornness", "pos": "n.", "meaning_zh": "倔强；固执"}, {"word": "stub", "pos": "n.", "meaning_zh": "残段；桩代码（IC 验证里的空桩模块 stub module！）"}], "nuance_compare": "比起平淡的 difficult（困难的），用 stubborn 形容技术难题（a stubborn timing bug）既有画面感又带点幽默自嘲；形容孩子时语气也比 rude / bad 温和可爱得多。", "panel_numbers": [4], "extra_examples": [{"en": "We spent the whole afternoon cracking one stubborn Ethernet corner-case coverage bin.", "zh": "我们花了一整个下午才啃下那条顽固的以太网边界覆盖率死角。", "context": "work"}, {"en": "Our cat is so stubborn that she refuses to move even when the laptop fan starts roaring.", "zh": "咱家蓝白猫倔得很，就算笔记本风扇开始呼呼狂转也坚决不肯挪窝。", "context": "life"}]}, "w_distract": {"_type": "word", "id": "w_distract", "term": "distract", "phonetic": "/dɪˈstrækt/", "pos": "v.", "cefr": "B2", "is_review": false, "meaning_zh": "转移注意力；使分心；岔开话题", "meaning_en": "To pull someone's attention away from what they are focusing on or supposed to be doing.", "roots": [{"part": "dis-", "meaning": "Latin prefix: away, apart（分开、向旁拉走）"}, {"part": "tract", "meaning": "Latin trahere / tractus: to pull, draw（拉、拽）"}], "etymology": "源自拉丁语 distrahere（拉开、牵引至别处），由 dis-（离开）+ trahere/tractus（拉）构成，字面意思就是“把人的注意力往旁边拉走”。词根 tract 是英语超级高产家族：attract（拉过来=吸引）、extract（拉出来=提取）、contract（拉紧=收缩/签合同）。", "memory_hook": "把 tract 记成“拉”：孩子扔满地积木把老爸注意力“往外拉走（dis + tract）”= 分心！哄娃时反过来用星星灯 distract 他也是同一招。", "derivatives": [{"word": "distraction", "pos": "n.", "meaning_zh": "让人分心的事；干扰项"}, {"word": "distracted", "pos": "adj.", "meaning_zh": "分心的；心不在焉的"}, {"word": "attract", "pos": "v.", "meaning_zh": "吸引（at- 朝向 + tract 拉）"}, {"word": "extract", "pos": "v.", "meaning_zh": "提取、抽取（ex- 向外 + tract 拉，如 extract logs）"}], "nuance_compare": "不要用中式直译 *break my focus* 或 *make me not focus*；地道口语和职场直接说 distract me / Don't get distracted by minor warnings（别被次要告警带偏分心）。", "panel_numbers": [4], "extra_examples": [{"en": "Let's not get distracted by unrelated lint warnings while we're chasing this DMA blocker.", "zh": "咱们追这个 DMA 阻塞 Bug 时，别被不相关的静态检查告警分散注意力。", "context": "work"}, {"en": "Grandma used a shiny sliced tangerine to distract our son while Dad cleaned up the crayons.", "zh": "奶奶拿一瓣亮晶晶的橘子转移了儿子的注意力，趁机让老爸把蜡笔收好。", "context": "life"}]}, "w_compromise": {"_type": "word", "id": "w_compromise", "term": "compromise", "phonetic": "/ˈkɒm.prə.maɪz/", "pos": "n./v.", "cefr": "B2", "is_review": false, "meaning_zh": "折中方案；妥协让步；（动词也可表）危及、损害", "meaning_en": "An agreement reached by each side giving up part of its demand; as a verb, to settle a dispute by mutual concession (or to put quality/security at risk).", "roots": [{"part": "com-", "meaning": "Latin cum: together, mutually（共同、相互）"}, {"part": "pro-", "meaning": "Latin prefix: forward（向前）"}, {"part": "mis", "meaning": "Latin mittere / missus: to send, put forth（放出、送出 -> promittere 许诺，与 Day 1 的 intermittent 同源！）"}], "etymology": "源自拉丁语 compromittere（双方共同许诺遵守仲裁结果），由 com-（共同）+ promittere（许诺，即现代英语 promise，词根 mit/miss 正是 Day 1 学过的 intermittent 同源词根！）。在英文职场和家庭沟通中，reach a fair compromise（达成公平折中方案）是非常成熟务实的正面表达。", "memory_hook": "顺便串联复习 Day 1 词根 mit/miss：com（共同）+ promise（承诺）= 双方各退一步“共同许诺”的折中方案（compromise）！", "derivatives": [{"word": "uncompromising", "pos": "adj.", "meaning_zh": "不妥协的；毫不退让的（如 uncompromising quality）"}, {"word": "promise", "pos": "n./v.", "meaning_zh": "承诺（同源词：pro- 向前 + mis 送出）"}, {"word": "submit", "pos": "v.", "meaning_zh": "提交（sub- 向下 + mit 送）"}, {"word": "transmit", "pos": "v.", "meaning_zh": "传输、发送（trans- 穿过 + mit 送）"}], "nuance_compare": "中文里“妥协”有时略带贬义，但英语里 reach a compromise 在工程权衡（面积 vs 性能）和家庭沟通中是高度务实的褒义/中性词；另外记住第二层高频职场用法：compromise quality / timing（牺牲/损害质量或时序）。", "panel_numbers": [6, 7], "extra_examples": [{"en": "Setting the DMA burst limit to 16 beats was a smart compromise between bandwidth and Video latency.", "zh": "把 DMA 突发上限设为 16 拍，是在带宽和视频延迟之间很聪明的折中方案。", "context": "work"}, {"en": "We reached a happy bedtime compromise: one dinosaur song, then straight under the quilt.", "zh": "我们达成了皆大欢喜的睡前折中方案：唱一首恐龙歌，唱完乖乖钻被窝。", "context": "life"}]}, "p_buy_time": {"_type": "phrase", "id": "p_buy_time", "term": "buy time", "is_review": false, "meaning_zh": "拖延时间；争取宝贵的缓冲时间", "literal_vs_idiomatic": "字面是“花钱买时间”，地道含义是“靠小举动或临时措施，为自己多争取一点缓冲或拖延的时间”。", "etymology_or_origin": "20 世纪初兴起于英美新闻与口语，把时间比作可以用策略或小小代价换取的稀缺资源——既能形容娃靠喝水/讲故事拖延睡觉，也能形容芯片团队靠临时方案争取排错时间。", "memory_hook": "娃睡前喊“恐龙渴了要喝水”是在 buy time（拖时间）；项目里先加个小开关绕过崩溃让团队排查根因，也是在 buy us some time！", "register": "spoken / workplace", "synonyms_or_variants": ["play for time（故意拖延时间）", "stall for time（磨蹭拖时间）", "gain some breathing room（争取喘息空间）"], "panel_numbers": [2], "extra_examples": [{"en": "Adding a quick debug print bought us enough time to capture the exact trigger cycle.", "zh": "加了一行临时调试打印，给我们争取到了抓准触发周期的时间。", "context": "work"}, {"en": "Whenever bedtime approaches, my son asks five questions about dinosaurs just to buy time.", "zh": "每次快到睡觉点，儿子就会连问五个恐龙问题来拖延时间。", "context": "life"}]}, "p_cave_in": {"_type": "phrase", "id": "p_cave_in", "term": "cave in", "is_review": false, "meaning_zh": "顶不住松口了；防线崩塌做出让步（本义：坍塌、塌陷）", "literal_vs_idiomatic": "字面是“洞穴向内塌陷（cave + in）”，口语里生动比喻“本来打算坚持原则，结果被软磨硬泡或持续施压到防线失守、只好妥协答应”。", "etymology_or_origin": "18 世纪最早用于采矿与建筑，指地道或屋顶向内塌方；19 世纪末引申为心理防线“扛不住了、彻底松口”，是日常口语和职场谈判里极富画面感的短语动词。", "memory_hook": "老爸嘴上说着“九点必须睡”，结果儿子一眨大眼睛老爸防线瞬间“塌方（cave in）”差点再讲一本！", "register": "spoken / colloquial", "synonyms_or_variants": ["give in（屈服让步）", "back down（退让）", "fold under pressure（在压力下松口）"], "panel_numbers": [3], "extra_examples": [{"en": "The PM asked to skip two Ethernet stress tests, so I stood firm and didn't cave in.", "zh": "项目经理提议跳过两条以太网压力测试，我顶住压力没有松口让步。", "context": "work"}, {"en": "I promised no snacks before dinner, but I nearly caved in when our cat and son both gave me puppy eyes.", "zh": "我本来坚持晚饭前不给零食，但猫和儿子齐刷刷用可怜眼神盯着我时，我差点就破防松口了。", "context": "life"}]}, "p_meet_halfway": {"_type": "phrase", "id": "p_meet_halfway", "term": "meet halfway", "is_review": false, "meaning_zh": "各退一步；在中间达成折中妥协", "literal_vs_idiomatic": "字面是“走到半路汇合（meet someone halfway）”，地道含义是“不用硬碰硬，双方各让一步、在中间找到两全其美的方案”。", "etymology_or_origin": "源自 17 世纪英语空间隐喻——两个人各自站在不同立场，谁也不肯彻底走去对方那边，于是各走一半路在中间握手言和。语气比 compromise 更亲切柔和。", "memory_hook": "和今天核心词 compromise 是黄金搭档：哄娃说 'Let's meet halfway'，跟 RTL 同事商量功耗和面积权衡也能说 'Let's meet halfway'！", "register": "spoken / workplace", "synonyms_or_variants": ["reach a compromise（达成折中）", "find middle ground（找到中间立场）", "split the difference（折中分摊差距）"], "panel_numbers": [6], "extra_examples": [{"en": "RTL wanted a tiny FIFO and DV wanted huge margin, so we met halfway at 16 entries.", "zh": "RTL 想做超小 FIFO，验证想要超大余量，最后我们各退一步定在了 16 项深度。", "context": "work"}, {"en": "My wife wanted early dim sum and I wanted to sleep in, so we met halfway with 10 AM brunch.", "zh": "老婆想早起吃早茶，我想睡懒觉，最后咱俩各退一步约了上午十点吃早午餐。", "context": "life"}]}, "p_pin_down": {"_type": "phrase", "id": "p_pin_down", "term": "pin down", "is_review": true, "meaning_zh": "精准锁定（根因、真实需求、具体时间）；把飘忽的问题钉死", "literal_vs_idiomatic": "字面是“用图钉钉死/按住不动”，地道含义是“把模糊、乱跑的 Bug 根因、真实诉求或待定安排彻底锁定查清”。", "etymology_or_origin": "源于摔跤运动（双肩压垫按住对手）与地图图钉的意象，既高频用于芯片调试锁定根因，也能像今天奶奶一样优雅地用来“锁定孩子心里真正想要的诉求”。", "memory_hook": "【SRS 复习打卡 · 跨场景迁移】Day 1 你用 pin down 锁定 DMA 死锁根因；今天奶奶用 pin down 一秒锁定三岁娃的睡前小心思——工作生活全打通！", "register": "workplace / spoken", "synonyms_or_variants": ["narrow down（逐步缩小范围）", "zero in on（精准锁定）", "nail down（敲定细节）"], "panel_numbers": [5, 8], "extra_examples": [{"en": "Let's run a smaller directed test to pin down which video register triggers the flicker.", "zh": "咱们跑个更小的定向用例，精准锁定到底是哪个视频寄存器触发了闪烁。", "context": "work"}, {"en": "It's hard to pin down a weekend picnic time until Grandma checks the weather forecast.", "zh": "在奶奶看完天气预报之前，周末野餐时间还真不好敲定。", "context": "life"}]}, "s_every_time_we_think": {"_type": "pattern", "id": "s_every_time_we_think", "pattern": "Every time S + V ..., S2 + V2 ...", "is_review": false, "function_zh": "每次我们刚以为……，结果就……（接地气又超有喜剧节奏感的“墨菲定律/日常循环吐槽”黄金句型！）", "structure_breakdown": "时间状语从句 Every time + 主语 + 谓语（注意 Every time 直接当连词用，后面绝不再加 when 或 that！）+ 逗号 + 主句（描绘总是紧接着发生的反转）。", "usage_notes": "比 Day 1 的倒装句 `No sooner had ... than ...` 更口语、更轻松高频！既适合吐槽回归总在最后一步冒新 Bug，也适合跟家人调侃带娃和撸猫的固定剧本。", "common_pitfalls_zh": "中国学习者最容易多加一个词：千万别写成 ❌ *Every time when we think...*（Every time 本身已经引导时间从句，直接接主语即可：✅ Every time we think...）！", "panel_numbers": [3, 8], "extra_examples": [{"en": "Every time we think coverage is about to hit 100%, a new corner case pops up in regression.", "zh": "每次我们刚以为覆盖率马上要冲到 100%，回归里就又蹦出一条新边界用例。", "context": "work"}, {"en": "Every time my wife opens her laptop to revise her thesis, our British Shorthair cat sits right on the keyboard.", "zh": "每次老婆一打开电脑改论文，咱家英短蓝白猫就准时一屁股坐到键盘上。", "context": "life"}]}, "s_rather_than_ing": {"_type": "pattern", "id": "s_rather_than_ing", "pattern": "Rather than + V-ing ..., why don't we ...?", "is_review": false, "function_zh": "与其……，咱们不如……？（职场评审提替代方案、家庭化解僵局的高情商建设性建议神句！）", "structure_breakdown": "对比状语 Rather than + 动名词（V-ing，表示要放弃的旧做法）+ 逗号 + 委婉提议句 why don't we + 动词原形（引出更聪明的新方案）？", "usage_notes": "比起直接否定别人（Don't do X!），用 Rather than ..., why don't we ...? 既温和又显得思路特别有条理，在设计评审、Bug 分级讨论和家庭商量事情时百试百灵。", "common_pitfalls_zh": "两大常见细节：① Rather than 放句首接动作时，用 V-ing（如 Rather than fighting / Rather than patching）最自然流畅，别漏掉 -ing 或误用 to；② 后半句 why don't we 后面跟动词原形（why don't we meet halfway），不要加 to。", "panel_numbers": [6], "extra_examples": [{"en": "Rather than guessing from the log, why don't we open the waveform and check the handshake together?", "zh": "与其盯着日志瞎猜，咱们不如直接拉出波形一起看握手信号？", "context": "work"}, {"en": "Rather than rushing through dinner, why don't we save the toy cleanup until after bath time?", "zh": "与其赶着吃晚饭，咱们不如等洗完澡再一起收玩具？", "context": "life"}]}, "s_correct_me_if_wrong": {"_type": "pattern", "id": "s_correct_me_if_wrong", "pattern": "Correct me if I'm wrong, but ...", "is_review": true, "function_zh": "如果我说/记错了请纠正我，但……（职场礼貌指正 Spec 与家庭幽默神补刀两不误的高情商开场白）", "structure_breakdown": "礼貌缓冲句 Correct me if I'm wrong, + 转折连词 but + 你提出的客观事实或俏皮反问。", "usage_notes": "【SRS 复习打卡 · 跨场景迁移】Day 1 用在公司温柔指出 RTL 描述符自循环 Bug；今天老婆用在家里笑着提醒“二十分钟前你不是已经读过最后一个故事了吗”，既幽默又毫无攻击性！", "common_pitfalls_zh": "记住固定搭配：if I'm wrong（不用 *if I wrong*），后半句用 but 顺滑衔接具体事实或温和反问（but didn't you...?），千万别忘了逗号和 but。", "panel_numbers": [3], "extra_examples": [{"en": "Correct me if I'm wrong, but this Video line buffer is supposed to reset on every frame start.", "zh": "如果我理解错了请纠正我，但这个视频行缓冲器按理每帧开头都应该复位吧。", "context": "work"}, {"en": "Correct me if I'm wrong, but didn't we agree that today was my turn to wash the dishes?", "zh": "如果我记错了请纠正我，但咱们不是说好今天轮到我洗碗吗？", "context": "life"}]}}}</script>
+  <script>
+    (function () {
+      const data = JSON.parse(document.getElementById("lesson-data").textContent || "{}");
+      const targets = data.targets || {};
+      const totalPanels = Number(data.panel_count || 0);
+      let currentPanel = 0;
+
+      function esc(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      // Tabs
+      const tabBtns = document.querySelectorAll(".tab-btn");
+      const tabPanels = document.querySelectorAll(".tab-panel");
+      const comicControls = document.getElementById("comic-controls");
+      tabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetTab = btn.dataset.tab;
+          tabBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+          tabPanels.forEach((p) => p.classList.toggle("is-active", p.id === "tab-" + targetTab));
+          comicControls.style.display = targetTab === "comic" ? "flex" : "none";
+        });
+      });
+
+      // Reading mode toggle (Scroll vs Flip)
+      const btnScroll = document.getElementById("btn-mode-scroll");
+      const btnFlip = document.getElementById("btn-mode-flip");
+      const panelCards = document.querySelectorAll(".panel-card");
+      const flipCounter = document.getElementById("flip-counter");
+
+      function showPanel(idx) {
+        if (!totalPanels) return;
+        currentPanel = Math.max(0, Math.min(totalPanels - 1, idx));
+        panelCards.forEach((card, i) => card.classList.toggle("is-active-page", i === currentPanel));
+        flipCounter.textContent = "Panel " + (currentPanel + 1) + " / " + totalPanels;
+      }
+
+      btnScroll.addEventListener("click", () => {
+        document.body.classList.remove("mode-flip");
+        btnScroll.classList.add("is-active");
+        btnFlip.classList.remove("is-active");
+      });
+      btnFlip.addEventListener("click", () => {
+        document.body.classList.add("mode-flip");
+        btnFlip.classList.add("is-active");
+        btnScroll.classList.remove("is-active");
+        showPanel(currentPanel);
+      });
+      document.getElementById("btn-prev-panel").addEventListener("click", () => showPanel(currentPanel - 1));
+      document.getElementById("btn-next-panel").addEventListener("click", () => showPanel(currentPanel + 1));
+
+      // Hide/Show Chinese toggle
+      const btnZh = document.getElementById("btn-toggle-zh");
+      btnZh.addEventListener("click", () => {
+        const hidden = document.body.classList.toggle("hide-zh");
+        btnZh.textContent = hidden ? "显示中文" : "隐藏中文";
+        btnZh.classList.toggle("is-active", hidden);
+      });
+
+      // Study Popover Modal
+      const modal = document.getElementById("study-modal");
+      const modalTitle = document.getElementById("modal-title");
+      const modalSub = document.getElementById("modal-sub");
+      const modalBody = document.getElementById("modal-body");
+
+      function openStudyModal(tid) {
+        const item = targets[tid];
+        if (!item) return;
+        const kind = item._type;
+        modalTitle.textContent = kind === "pattern" ? item.pattern : item.term;
+        if (kind === "word") {
+          modalSub.textContent = [item.phonetic, item.pos, item.cefr, item.is_review ? "SRS Review" : ""].filter(Boolean).join(" · ");
+        } else if (kind === "phrase") {
+          modalSub.textContent = ["Phrase", item.register, item.is_review ? "SRS Review" : ""].filter(Boolean).join(" · ");
+        } else {
+          modalSub.textContent = ["Sentence Pattern", item.is_review ? "SRS Review" : ""].filter(Boolean).join(" · ");
+        }
+
+        let htmlParts = [];
+        if (kind === "word") {
+          htmlParts.push('<p class="meaning-main"><strong>' + esc(item.meaning_zh) + '</strong> — <span class="meaning-en">' + esc(item.meaning_en) + "</span></p>");
+          if (Array.isArray(item.roots) && item.roots.length) {
+            const rows = item.roots.map((r) => "<tr><td><code>" + esc(r.part) + "</code></td><td>" + esc(r.meaning) + "</td></tr>").join("");
+            htmlParts.push('<h4>🌱 词根词缀</h4><table class="mini-table"><tbody>' + rows + "</tbody></table>");
+          }
+          if (item.etymology) htmlParts.push('<p class="note-line"><strong>📖 词源故事:</strong> ' + esc(item.etymology) + "</p>");
+          if (item.memory_hook) htmlParts.push('<div class="callout callout-hook"><strong>💡 记忆钩子:</strong> ' + esc(item.memory_hook) + "</div>");
+          if (Array.isArray(item.derivatives) && item.derivatives.length) {
+            const rows = item.derivatives.map((d) => "<tr><td><strong>" + esc(d.word) + "</strong></td><td><code>" + esc(d.pos) + "</code></td><td>" + esc(d.meaning_zh) + "</td></tr>").join("");
+            htmlParts.push('<h4>🌿 同源派生词</h4><table class="mini-table"><tbody>' + rows + "</tbody></table>");
+          }
+          if (item.nuance_compare) htmlParts.push('<p class="note-line"><strong>⚖️ 近义辨析:</strong> ' + esc(item.nuance_compare) + "</p>");
+        } else if (kind === "phrase") {
+          htmlParts.push('<p class="meaning-main"><strong>' + esc(item.meaning_zh) + "</strong></p>");
+          if (item.literal_vs_idiomatic) htmlParts.push('<p class="note-line"><strong>🔍 字面 vs. 地道:</strong> ' + esc(item.literal_vs_idiomatic) + "</p>");
+          if (item.etymology_or_origin) htmlParts.push('<p class="note-line"><strong>📜 来源典故:</strong> ' + esc(item.etymology_or_origin) + "</p>");
+          if (item.memory_hook) htmlParts.push('<div class="callout callout-hook"><strong>💡 记忆钩子:</strong> ' + esc(item.memory_hook) + "</div>");
+          if (Array.isArray(item.synonyms_or_variants) && item.synonyms_or_variants.length) {
+            htmlParts.push('<p class="note-line"><strong>近义替换:</strong> ' + item.synonyms_or_variants.map((v) => '<span class="chip-muted">' + esc(v) + "</span>").join(" ") + "</p>");
+          }
+        } else {
+          htmlParts.push('<p class="meaning-main"><strong>' + esc(item.function_zh) + "</strong></p>");
+          if (item.structure_breakdown) htmlParts.push('<p class="note-line"><strong>🧩 结构拆解:</strong> ' + esc(item.structure_breakdown) + "</p>");
+          if (item.usage_notes) htmlParts.push('<p class="note-line"><strong>🎯 使用要点:</strong> ' + esc(item.usage_notes) + "</p>");
+          if (item.common_pitfalls_zh) htmlParts.push('<div class="callout callout-pitfall"><strong>⚠️ 中式英语避坑:</strong> ' + esc(item.common_pitfalls_zh) + "</div>");
+        }
+        if (Array.isArray(item.extra_examples) && item.extra_examples.length) {
+          const exs = item.extra_examples.map((ex) => '<li><span class="ctx-tag">' + esc(ex.context) + "</span> " + esc(ex.en) + '<div class="ex-zh">' + esc(ex.zh) + "</div></li>").join("");
+          htmlParts.push('<h4>💬 拓展例句</h4><ul class="ex-list">' + exs + "</ul>");
+        }
+        modalBody.innerHTML = htmlParts.join("");
+        modal.classList.add("is-open");
+      }
+
+      function closeModal() { modal.classList.remove("is-open"); }
+      document.getElementById("modal-close").addEventListener("click", closeModal);
+      modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+      document.addEventListener("click", (e) => {
+        const trigger = e.target.closest("[data-tid]");
+        if (trigger && !trigger.closest("#item-ratings-list")) {
+          openStudyModal(trigger.dataset.tid);
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") { closeModal(); return; }
+        const tag = (document.activeElement && document.activeElement.tagName || "").toLowerCase();
+        if (tag === "input" || tag === "textarea" || modal.classList.contains("is-open")) return;
+        if (document.body.classList.contains("mode-flip")) {
+          if (e.key === "ArrowLeft") showPanel(currentPanel - 1);
+          if (e.key === "ArrowRight") showPanel(currentPanel + 1);
+        }
+      });
+
+      // Quick Check-in Natural-Language Composer
+      let selectedDiff = "刚好";
+      let selectedStars = 5;
+      const previewEl = document.getElementById("checkin-preview");
+      const practiceEl = document.getElementById("practice-input");
+      const personaNoteEl = document.getElementById("persona-note-input");
+
+      function updateCheckinMessage() {
+        const groups = { "已掌握": [], "模糊": [], "不熟": [] };
+        document.querySelectorAll("#item-ratings-list .rate-row").forEach((row) => {
+          const active = row.querySelector(".chip-btn.is-selected");
+          const status = active ? active.dataset.status : "熟";
+          if (groups[status]) groups[status].push(row.dataset.term);
+        });
+        const parts = [
+          "【" + (data.date || "今日") + " 英语漫画打卡】今天难度" + selectedDiff + "，趣味度打 " + selectedStars + "/5 星！"
+        ];
+        if (groups["已掌握"].length) parts.push("已掌握：" + groups["已掌握"].join("、") + "；");
+        if (groups["模糊"].length) parts.push("有点模糊（明天多复现）：" + groups["模糊"].join("、") + "；");
+        if (groups["不熟"].length) parts.push("还不熟：" + groups["不熟"].join("、") + "；");
+        if (!groups["模糊"].length && !groups["不熟"].length) parts.push("今天词句基本都消化啦！");
+        else parts.push("其余词句都熟悉。");
+        const sentence = (practiceEl.value || "").trim();
+        if (sentence) parts.push("今日造句：" + sentence);
+        const note = (personaNoteEl.value || "").trim();
+        if (note) parts.push("顺便说一句：" + note);
+        previewEl.textContent = parts.join(" ");
+      }
+
+      document.querySelectorAll("#diff-chips .chip-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#diff-chips .chip-btn").forEach((b) => b.classList.remove("is-selected"));
+          btn.classList.add("is-selected");
+          selectedDiff = btn.dataset.diff;
+          updateCheckinMessage();
+        });
+      });
+      document.querySelectorAll("#enjoy-stars .star-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedStars = Number(btn.dataset.star || 5);
+          document.querySelectorAll("#enjoy-stars .star-btn").forEach((b) => {
+            b.classList.toggle("is-lit", Number(b.dataset.star) <= selectedStars);
+          });
+          updateCheckinMessage();
+        });
+      });
+      document.querySelectorAll("#item-ratings-list .rate-row").forEach((row) => {
+        row.querySelectorAll(".chip-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            row.querySelectorAll(".chip-btn").forEach((b) => b.classList.remove("is-selected"));
+            btn.classList.add("is-selected");
+            updateCheckinMessage();
+          });
+        });
+      });
+      practiceEl.addEventListener("input", updateCheckinMessage);
+      personaNoteEl.addEventListener("input", updateCheckinMessage);
+      updateCheckinMessage();
+
+      const toast = document.getElementById("copy-toast");
+      document.getElementById("btn-copy-checkin").addEventListener("click", async () => {
+        const msg = previewEl.textContent || "";
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(msg);
+          } else {
+            throw new Error("fallback");
+          }
+        } catch (_err) {
+          const ta = document.createElement("textarea");
+          ta.value = msg;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+        toast.textContent = "已复制！直接粘贴到 Antigravity 对话即可打卡";
+        setTimeout(() => { toast.textContent = ""; }, 3000);
+      });
+    })();
+  </script>
+</body>
+</html>

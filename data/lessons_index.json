@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-21T02:49:44Z",
+  "updated_at": "2026-12-22T02:01:43Z",
   "lessons": [
     {
       "date": "2026-12-18",
@@ -41,6 +41,29 @@
       "interaction_recorded": true,
       "difficulty_rating": "just_right",
       "path": "lessons/2026-12-21"
+    },
+    {
+      "date": "2026-12-22",
+      "lesson_id": "lesson-2026-12-22",
+      "title_en": "Seven Excuses Before Bedtime",
+      "title_zh": "睡前九点的七大拖延战术",
+      "category": "life",
+      "domains": [
+        "3-year-old son",
+        "wife (PhD candidate)",
+        "mother (primary childcare helper)",
+        "British Shorthair blue-and-white cat"
+      ],
+      "panel_count": 8,
+      "target_counts": {
+        "words": 5,
+        "phrases": 4,
+        "patterns": 3,
+        "reviews": 2
+      },
+      "interaction_recorded": false,
+      "difficulty_rating": null,
+      "path": "lessons/2026-12-22"
     }
   ]
 }
