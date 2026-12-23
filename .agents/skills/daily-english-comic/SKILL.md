@@ -37,7 +37,7 @@ dependencies in v1) using a **Two-Layer Architecture**:
 | Trigger / User Intent | Mode | Primary Outputs |
 | --- | --- | --- |
 | New user card plugged in, `guides_status` is `missing`/`stale`/`unconfirmed`, or `needs_cast_sheet` is true ("初始化人物卡", "生成定妆照", "确认角色卡") | **Mode 0: Onboarding, Guide Compilation, Cast Sheet & Confirmation** | `profile/guides/<user_id>/{visual,pedagogy}_guide.md`, `assets/characters/<user_id>/cast_sheet.png`, 角色卡确认单 + preview, `card_confirmed: true` & `cast_sheet_locked: true` |
-| Daily 08:00 scheduled run, "generate today's lesson", "今天的英语漫画" | **Mode A: Daily Lesson Generation** | `lessons/YYYY-MM-DD/` (`lesson.json`, 8 PNGs, `lesson.html`, `lesson.md`, `notes.md`, `interaction_template.json`) + ledger registration |
+| Daily 08:00 scheduled run, "generate today's lesson", "今天的英语漫画" | **Mode A: Daily Lesson Generation** | `lessons/YYYY-MM-DD/` (`lesson.json`, 8 PNGs, `lesson.html`, `lesson.md`, `notes.md`, `interaction_template.json`) + ledger registration + auto-open `lesson.html` in built-in browser |
 | User replies with a casual 1-sentence check-in, ratings, practice sentences, persona tweaks, or proposal decisions ("打卡", "批准提案", "修改人物卡") | **Mode B: 1-Sentence Check-in & Tiered Persona Evolution** | `lessons/YYYY-MM-DD/interaction.json`, `interaction.md` + SM-2/profile evolution + Tier-1 auto-tuning / Tier-2 proposals |
 | User asks for review export, Anki deck, progress stats, or handbook ("汇总", "导出复习") | **Mode C: Corpus Aggregation & Review Export** | `exports/` (`all_vocab.json`, `all_vocab.csv`, `anki_cards.tsv`, `all_lessons_summary.json`, `review_handbook.md`, `learning_stats.json`) |
 
@@ -151,7 +151,7 @@ python3 <SKILL_DIR>/scripts/prepare_daily_brief.py \
 
 **Guide & Cast-Sheet Gate**:
 - If `needs_guide_compilation` is `true` (`"missing"` or `"stale"`): run **Mode 0 Step 3** before authoring `lesson.json`.
-- If `needs_cast_sheet` is `true` and interactive: run **Mode 0 Steps 4–6**; in unattended daily cron runs, generate `cast_sheet.png` (or fall back to Panel-1 chaining if unavailable), deliver today's lesson smoothly, and invite confirmation in Step 9.
+- If `needs_cast_sheet` is `true` and interactive: run **Mode 0 Steps 4–6**; in unattended daily cron runs, generate `cast_sheet.png` (or fall back to Panel-1 chaining if unavailable), deliver today's lesson smoothly, and invite confirmation in Step 10.
 
 ### Step 3 — Load Contracts & Compiled Per-User Guides
 Read [output-schemas.md](./references/output-schemas.md), `<REPO>/profile/guides/<user_id>/visual_guide.md`, and `<REPO>/profile/guides/<user_id>/pedagogy_guide.md`.
@@ -206,9 +206,20 @@ git -C <REPO> pull --rebase origin main && git -C <REPO> push origin main
 
 *(If GitHub is offline/disconnected or push fails, leave the clean local commit in place and inform the user.)*
 
-### Step 9 — Present the Daily Lesson in Antigravity Chat
-Link all three reader outputs:
-- **`lessons/<DATE>/lesson.html`** (offline Studio Ghibli interactive comic reader: Scroll/Flip modes, Hide/Show Chinese toggle, clickable word-root popovers, 1-click check-in composer)
+### Step 9 — Auto-Open `lesson.html` in the Built-In Browser
+Immediately after committing/pushing, open `<REPO>/lessons/<DATE>/lesson.html` directly in Antigravity's built-in browser so the learner can view today's interactive comic reader right away:
+1. **Start (or reuse) a local daemon HTTP server** rooted at `<REPO>` using `run_command` with **`IsDaemon: true`** (default loopback port `8765`; if already running in this conversation, reuse it; if occupied by another process, pick another free port such as `8766`):
+   ```bash
+   python3 -m http.server 8765 --bind 127.0.0.1 --directory <REPO>
+   ```
+2. **Open in the built-in browser via the `browser` subagent** (`invoke_subagent` with `TypeName: "browser"`, `Model: "flash"` — or send a message to the already-open comic reader browser subagent in the same conversation):
+   - Navigate directly to `http://localhost:<PORT>/lessons/<DATE>/lesson.html` without probing the port first with `curl`/`ss`/`lsof`.
+   - Confirm the lesson title, all `1..panel_count` Studio Ghibli panel images (`HTTP 200`, zero broken images), and reader tabs load cleanly, then leave the page open at the top on Panel 1 (`📖 漫画阅读`).
+   - *(If the `browser` subagent is unavailable in a headless/CLI-only run, note it briefly and proceed smoothly to Step 10 without failing delivery.)*
+
+### Step 10 — Present the Daily Lesson in Antigravity Chat
+Confirm that `lessons/<DATE>/lesson.html` is open in the built-in browser preview, and link all three reader outputs:
+- **`lessons/<DATE>/lesson.html`** (offline Studio Ghibli interactive comic reader: Scroll/Flip modes, Hide/Show Chinese toggle, clickable word-root popovers, 1-click check-in composer; if GitHub Pages is active for the repo, also include the live `https://<owner>.github.io/<repo>/lessons/<DATE>/lesson.html` URL for external browser viewing — never tell the user to open a remote `localhost` URL in their own external browser)
 - **`lessons/<DATE>/lesson.md`** (GitHub-browsable comic reader)
 - **`lessons/<DATE>/notes.md`** (full word-root, etymology & pattern notes)
 
