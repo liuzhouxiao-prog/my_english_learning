@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Polite Ethernet Traffic Jam | 2026-12-23</title>
+  <style>
+    :root {
+      --parchment: #f8f3e6;
+      --parchment-deep: #efe6d2;
+      --paper: #fffdf7;
+      --border: #dfd2b5;
+      --ink: #2c2a25;
+      --muted: #6c6354;
+      --sage: #3b6954;
+      --sage-soft: #e6f0ea;
+      --amber: #c47427;
+      --amber-soft: #fdf0db;
+      --sky: #376584;
+      --sky-soft: #e5eff6;
+      --rose: #b4534a;
+      --rose-soft: #fceae7;
+      --shadow: 0 8px 24px rgba(56, 44, 24, 0.08);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #fdfaf2 0%, var(--parchment) 65%, var(--parchment-deep) 100%);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+    .hero {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    h1 {
+      margin: 0 0 4px;
+      font-family: Georgia, "Times New Roman", "Songti SC", serif;
+      font-size: clamp(1.45rem, 2.8vw, 2.05rem);
+      color: #233b30;
+      line-height: 1.25;
+    }
+    .subtitle {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+      color: var(--amber);
+      font-weight: 600;
+    }
+    .summary-zh {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .cast-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .badge-date { background: var(--sage); color: #fff; }
+    .badge-cat { background: var(--amber-soft); color: var(--amber); border-color: #ecd1a4; }
+    .badge-domain { background: var(--sage-soft); color: var(--sage); border-color: #c7dfd0; }
+    .badge-cefr { background: var(--sky-soft); color: var(--sky); border-color: #c5d9e8; }
+    .badge-style { background: #f3ece0; color: var(--muted); border-color: var(--border); }
+    .badge-review { background: var(--rose-soft); color: var(--rose); border-color: #ecc5c0; }
+    .badge-panel { background: #f3ede0; color: #5b5243; border-color: var(--border); }
+    .badge-phrase { background: var(--amber-soft); color: var(--amber); }
+    .badge-pattern { background: var(--sky-soft); color: var(--sky); }
+    .chip-muted {
+      display: inline-block;
+      background: #f4eee1;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 1px 9px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(248, 243, 230, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 14px rgba(56, 44, 24, 0.06);
+    }
+    .tabs, .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .tab-btn, .ctrl-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--ink);
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover, .ctrl-btn:hover {
+      border-color: var(--sage);
+      background: var(--sage-soft);
+    }
+    .tab-btn.is-active {
+      background: var(--sage);
+      color: #fff;
+      border-color: var(--sage);
+    }
+    .ctrl-btn.is-active {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: var(--amber);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.is-active { display: block; }
+    .flip-pager {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+    }
+    body.mode-flip .flip-pager { display: flex; }
+    body.mode-flip .panel-card { display: none; }
+    body.mode-flip .panel-card.is-active-page { display: block; }
+    body.hide-zh .zh-line { display: none !important; }
+    .panel-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px 18px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .panel-num {
+      font-weight: 700;
+      color: var(--sage);
+      letter-spacing: 0.03em;
+    }
+    .panel-frame {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #efe7d6;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .panel-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .narration-box {
+      background: #f7f0df;
+      border-left: 4px solid var(--amber);
+      border-radius: 0 10px 10px 0;
+      padding: 9px 14px;
+      margin-bottom: 12px;
+    }
+    .narr-en { margin: 0; font-style: italic; font-size: 0.95rem; color: #3c3428; }
+    .narr-zh { margin: 3px 0 0; font-size: 0.88rem; color: var(--muted); }
+    .dialogue-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 10px 12px;
+      background: #fcfaf3;
+      border: 1px solid #ece2cc;
+      border-radius: 12px;
+      margin-bottom: 8px;
+    }
+    .speaker-badge {
+      flex: 0 0 auto;
+      background: var(--sage-soft);
+      color: var(--sage);
+      border: 1px solid #c7dfd0;
+      border-radius: 8px;
+      padding: 2px 9px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .dialogue-body { flex: 1; min-width: 0; }
+    .dlg-en { margin: 0; font-size: 1.02rem; }
+    .dlg-zh { margin: 4px 0 0; font-size: 0.9rem; color: var(--muted); }
+    .target-inline {
+      appearance: none;
+      border: none;
+      border-bottom: 2px solid var(--amber);
+      background: var(--amber-soft);
+      color: #6b390c;
+      font: inherit;
+      font-weight: 700;
+      padding: 0 4px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .target-inline.type-phrase {
+      background: var(--sage-soft);
+      border-bottom-color: var(--sage);
+      color: #1f4c37;
+    }
+    .target-inline:hover { filter: brightness(0.95); }
+    .target-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .target-pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      display: inline-flex;
+      gap: 5px;
+      align-items: center;
+    }
+    .target-pill.type-word { border-color: #e6c696; background: #fff8eb; }
+    .target-pill.type-phrase { border-color: #bed9c9; background: #f3faf5; }
+    .target-pill.type-pattern { border-color: #bdd4e5; background: #f2f8fc; }
+    .target-pill:hover { transform: translateY(-1px); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+    .pill-kind {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      opacity: 0.72;
+    }
+    .section-title {
+      font-family: Georgia, "Songti SC", serif;
+      color: #233b30;
+      margin: 22px 0 12px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 6px;
+    }
+    .note-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .note-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .note-card-head h3 { margin: 0; font-size: 1.2rem; color: #22382e; }
+    .ipa { font-weight: 400; color: var(--muted); font-size: 0.95rem; }
+    .pos-tag { font-size: 0.85rem; color: var(--amber); font-weight: 600; }
+    .note-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+    .meaning-main { margin: 0 0 10px; font-size: 1rem; }
+    .meaning-en { color: var(--muted); font-size: 0.92rem; }
+    .note-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin: 10px 0 12px;
+    }
+    .note-grid h4 { margin: 0 0 6px; font-size: 0.88rem; color: var(--sage); }
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      background: #faf6eb;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .mini-table td {
+      padding: 6px 8px;
+      border-bottom: 1px solid #eadfca;
+      vertical-align: top;
+    }
+    .note-line { margin: 8px 0; font-size: 0.93rem; }
+    .callout {
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 10px 0;
+      font-size: 0.92rem;
+    }
+    .callout-hook { background: var(--sage-soft); border-left: 4px solid var(--sage); }
+    .callout-pitfall { background: var(--rose-soft); border-left: 4px solid var(--rose); color: #5b221d; }
+    .variants-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 8px 0; font-size: 0.88rem; }
+    .ex-list { margin: 10px 0 0; padding-left: 18px; font-size: 0.92rem; }
+    .ex-list li { margin-bottom: 8px; }
+    .ex-zh { color: var(--muted); font-size: 0.86rem; }
+    .ctx-tag {
+      display: inline-block;
+      background: #efe7d4;
+      color: #5b5243;
+      border-radius: 6px;
+      padding: 0 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      margin-right: 4px;
+    }
+    .checkin-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .prompt-item {
+      background: #faf6eb;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+    }
+    .prompt-zh { margin: 5px 0 2px; font-weight: 600; font-size: 0.94rem; }
+    .prompt-en { margin: 0; font-style: italic; color: var(--muted); font-size: 0.88rem; }
+    .field-group { margin: 14px 0; }
+    .field-group label { display: block; font-weight: 700; margin-bottom: 6px; font-size: 0.92rem; color: #243b30; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #faf6eb;
+      color: var(--ink);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip-btn.is-selected {
+      background: var(--sage);
+      color: #fff;
+      border-color: var(--sage);
+    }
+    .stars-row { display: flex; gap: 6px; }
+    .star-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #faf6eb;
+      color: #cbbda0;
+      font-size: 1.35rem;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .star-btn.is-lit { color: #d9822b; background: var(--amber-soft); border-color: #e6be85; }
+    .rate-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px dashed #e6dac0;
+    }
+    .rate-term { font-weight: 600; font-size: 0.92rem; }
+    .rate-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+    textarea, input[type="text"] {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font: inherit;
+      font-size: 0.93rem;
+      background: #fffefb;
+      color: var(--ink);
+    }
+    .preview-box {
+      background: #f5efe0;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.95rem;
+      white-space: pre-wrap;
+      margin: 10px 0 12px;
+    }
+    .copy-btn {
+      appearance: none;
+      border: none;
+      background: var(--sage);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .copy-btn:hover { filter: brightness(1.06); }
+    .copy-toast { margin-left: 10px; font-size: 0.88rem; color: var(--sage); font-weight: 600; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 28, 18, 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.is-open { display: flex; }
+    .modal-dialog {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      max-width: 660px;
+      width: 100%;
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: 20px 22px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.28);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .modal-close {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #f6efe0;
+      border-radius: 8px;
+      padding: 4px 10px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    @media (max-width: 640px) {
+      .dialogue-row { flex-direction: column; gap: 4px; }
+      .nav-bar { padding: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-top">
+        <span class="badge badge-date">2026-12-23</span>
+        <span class="badge badge-cat">work</span>
+        <span class="badge badge-domain">Ethernet</span>
+        <span class="badge badge-cefr">B2</span>
+        <span class="badge badge-style">Studio Ghibli</span>
+      </div>
+      <h1>The Polite Ethernet Traffic Jam</h1>
+      <p class="subtitle">以太网流控“您先请”礼貌大堵车</p>
+      <p class="summary-zh">周三上午 10:00，主角与 RTL 搭档趁分支冻结前给以太网流控跑一轮背靠背（back-to-back）压力测试，结果不到三秒双向吞吐量直接掉零彻底卡死（lock up）！波形背后，两只带着折纸纸飞机翅膀的电蓝色以太网小精灵（eth_phantom）正对着彼此不停鞠躬“您先请——不，您先请”，把满天发光信封堵成史上最客气的大堵车。在验证 Lead 建议暂缓合入后，三人一眼锁定暂停水位阈值设太低的元凶（culprit），调高阈值并跑通双向压测，全线飘绿（green across the board）开心干饭去！</p>
+      <div class="cast-row"><strong>Cast:</strong> <span class="chip-muted">protagonist</span><span class="chip-muted">rtl_colleague</span><span class="chip-muted">dv_lead</span><span class="chip-muted">eth_phantom</span></div>
+    </header>
+
+    <nav class="nav-bar" aria-label="Lesson Navigation">
+      <div class="tabs">
+        <button type="button" class="tab-btn is-active" data-tab="comic">📖 漫画阅读</button>
+        <button type="button" class="tab-btn" data-tab="notes">📚 词根词源笔记</button>
+        <button type="button" class="tab-btn" data-tab="checkin">⚡ 一句话打卡</button>
+      </div>
+      <div class="controls" id="comic-controls">
+        <button type="button" class="ctrl-btn is-active" id="btn-mode-scroll">连环滚动</button>
+        <button type="button" class="ctrl-btn" id="btn-mode-flip">翻页漫画</button>
+        <button type="button" class="ctrl-btn" id="btn-toggle-zh">隐藏中文</button>
+      </div>
+    </nav>
+
+    <section class="tab-panel is-active" id="tab-comic">
+      <div class="flip-pager" id="flip-pager">
+        <button type="button" class="ctrl-btn" id="btn-prev-panel">← 上一格</button>
+        <span id="flip-counter">Panel 1 / 8</span>
+        <button type="button" class="ctrl-btn" id="btn-next-panel">下一格 →</button>
+      </div>
+      <div id="panels-container">
+        <article class="panel-card is-active-page" data-panel-index="0" data-panel-number="1">  <div class="panel-head">    <span class="panel-num">Panel 1 / 8</span>    <span class="panel-hint">点击高亮词句查看词根词源</span>  </div>  <div class="panel-frame">    <img src="./images/panel_01.png" alt="Panel 1" loading="lazy">  </div>  <div class="narration-box"><p class="narr-en">Wednesday, 10:00 AM. Time to stress-test the new Ethernet flow control before the afternoon freeze.</p><p class="narr-zh zh-line">周三上午 10:00。趁下午冻结分支前，先给新的以太网流控逻辑来一轮压力测试。</p></div>  <div class="dialogues-wrap"><div class="dialogue-row">  <span class="speaker-badge">protagonist</span>  <div class="dialogue-body">    <p class="dlg-en">Sending <button type="button" class="target-inline type-phrase" data-tid="p_back_to_back" title="点击查看词根词源与例句">back-to-back</button> Ethernet frames on both ports now—let&#x27;s see how the new flow control handles full speed!</p>    <p class="dlg-zh zh-line">现在往两个端口发背靠背连续以太网帧——看看这套新流控在满速下表现怎么样！</p>    <div class="target-pills"><button type="button" class="target-pill type-phrase" data-tid="p_back_to_back"><span class="pill-kind">phrase</span> back-to-back</button></div>  </div></div><div class="dialogue-row">  <span class="speaker-badge">rtl_colleague</span>  <div class="dialogue-body">    <p class="dlg-en">No worries! As soon as a buffer gets <button type="button" class="target-inline type-word" data-tid="w_congested" title="点击查看词根词源与例句">congested</button>, the pause frames will politely slow things down.</p>    <p class="dlg-zh zh-line">放心！只要缓冲区一开始拥塞，流控暂停帧就会客客气气地把速率降下来。</p>    <div class="target-pills"><button type="button" class="target-pill type-word" data-tid="w_congested"><span class="pill-kind">word</span> congested</button></div>  </div></div></div></article><article class="panel-card" data-panel-index="1" data-panel-number="2">  <div class="panel-head">    <span class="panel-num">Panel 2 / 8</span>    <span class="panel-hint">点击高亮词句查看词根词源</span>  </div>  <div class="panel-frame">    <img src="./images/panel_02.png" alt="Panel 2" loading="lazy">  </div>  <div class="narration-box"><p class="narr-en">Three seconds later, packet throughput drops all the way to zero.</p><p class="narr-zh zh-line">三秒钟后，整条链路的数据包吞吐量直接掉到了零。</p></div>  <div class="dialogues-wrap"><div class="dialogue-row">  <span class="speaker-badge">protagonist</span>  <div class="dialogue-body">    <p class="dlg-en">Wait a second—both ports just stopped moving! Did our Ethernet link completely <button type="button" class="target-inline type-phrase" data-tid="p_lock_up" title="点击查看词根词源与例句">lock up</button>?</p>    <p class="dlg-zh zh-line">等一下——两个端口怎么全都不动了！咱们的以太网链路彻底死锁卡死了吗？</p>    <div class="target-pills"><button type="button" class="target-pill type-phrase" data-tid="p_lock_up"><span class="pill-kind">phrase</span> lock up · 复习</button></div>  </div></div><div class="dialogue-row">  <span class="speaker-badge">rtl_colleague</span>  <div class="dialogue-body">    <p class="dlg-en">Whoa, neither side is sending a single frame! The last thing we need right now is a mystery deadlock before freeze.</p>    <p class="dlg-zh zh-line">哇，两边连一帧都不发了！眼下冻结前咱们最不想碰到的就是个莫名其妙的死锁。</p>    <div class="target-pills"><button type="button" class="target-pill type-pattern" data-tid="s_the_last_thing_we_need"><span class="pill-kind">pattern</span> The last thing we need right now is ...</button></div>  </div></div></div></article><article class="panel-card" data-panel-index="2" data-panel-number="3">  <div class="panel-head">    <span class="panel-num">Panel 3 / 8</span>    <span class="panel-hint">点击高亮词句查看词根词源</span>  </div>  <div class="panel-frame">    <img src="./images/panel_03.png" alt="Panel 3" loading="lazy">  </div>  <div class="narration-box"><p class="narr-en">Good news travels fast, and frozen Ethernet simulations travel even faster.</p><p class="narr-zh zh-line">好事传得快，仿真彻底卡死的消息传得更快。</p></div>  <div class="dialogues-wrap"><div class="dialogue-row">  <span class="speaker-badge">dv_lead</span>  <div class="dialogue-body">    <p class="dlg-en">Hold on—should we <button type="button" class="target-inline type-phrase" data-tid="p_hold_off_on" title="点击查看词根词源与例句">hold off on</button> merging the Ethernet branch until we see what stopped the traffic?</p>    <p class="dlg-zh zh-line">先等一下——在查清是什么堵死流量之前，咱们是不是先暂缓合并以太网分支？</p>    <div class="target-pills"><button type="button" class="target-pill type-phrase" data-tid="p_hold_off_on"><span class="pill-kind">phrase</span> hold off on</button></div>  </div></div><div class="dialogue-row">  <span class="speaker-badge">protagonist</span>  <div class="dialogue-body">    <p class="dlg-en">Definitely! Let&#x27;s zoom in on the exact cycle that created this <button type="button" class="target-inline type-word" data-tid="w_bottleneck" title="点击查看词根词源与例句">bottleneck</button>.</p>    <p class="dlg-zh zh-line">必须的！咱们赶紧放大到制造这个瓶颈的那一个时钟周期看看。</p>    <div class="target-pills"><button type="button" class="target-pill type-word" data-tid="w_bottleneck"><span class="pill-kind">word</span> bottleneck</button></div>  </div></div></div></article><article class="panel-card" data-panel-index="3" data-panel-number="4">  <div class="panel-head">    <span class="panel-num">Panel 4 / 8</span>    <span class="panel-hint">点击高亮词句查看词根词源</span>  </div>  <div class="panel-frame">    <img src="./images/panel_04.png" alt="Panel 4" loading="lazy">  </div>  <div class="narration-box"><p class="narr-en">Inside the waveform, both ports are stuck in the world&#x27;s politest traffic jam.</p><p class="narr-zh zh-line">波形背后，两个端口正在上演史上最客气的礼貌大堵车。</p></div>  <div class="dialogues-wrap"><div class="dialogue-row">  <span class="speaker-badge">protagonist</span>  <div class="dialogue-body">    <p class="dlg-en">Ha! Look at those pause frames—Port A says &#x27;after you&#x27;, Port B says &#x27;no, after you&#x27;, and our polite flow control just <button type="button" class="target-inline type-word" data-tid="w_backfire" title="点击查看词根词源与例句">backfired</button>!</p>    <p class="dlg-zh zh-line">哈哈！快看这些暂停帧——A 口说“您先请”，B 口说“不，您先请”，咱这礼貌流控直接适得其反了！</p>    <div class="target-pills"><button type="button" class="target-pill type-word" data-tid="w_backfire"><span class="pill-kind">word</span> backfire</button></div>  </div></div><div class="dialogue-row">  <span class="speaker-badge">rtl_colleague</span>  <div class="dialogue-body">    <p class="dlg-en">Wait, I see it! Each port keeps sending a fresh pause frame that <button type="button" class="target-inline type-word" data-tid="w_trigger" title="点击查看词根词源与例句">triggers</button> the other port to pause again!</p>    <p class="dlg-zh zh-line">等等，我看出门道了！每个端口都在不断发新的暂停帧，反过来又触发对方继续暂停！</p>    <div class="target-pills"><button type="button" class="target-pill type-word" data-tid="w_trigger"><span class="pill-kind">word</span> trigger</button></div>  </div></div></div></article><article class="panel-card" data-panel-index="4" data-panel-number="5">  <div class="panel-head">    <span class="panel-num">Panel 5 / 8</span>    <span class="panel-hint">点击高亮词句查看词根词源</span>  </div>  <div class="panel-frame">    <img src="./images/panel_05.png" alt="Panel 5" loading="lazy">  </div>  <div class="narration-box"><p class="narr-en">One quick look at the buffer limits shows the whole loop.</p><p class="narr-zh zh-line">往缓冲区水位限制上一瞄，整个死循环瞬间原形毕露。</p></div>  <div class="dialogues-wrap"><div class="dialogue-row">  <span class="speaker-badge">protagonist</span>  <div class="dialogue-body">    <p class="dlg-en">Found the <button type="button" class="target-inline type-word" data-tid="w_culprit" title="点击查看词根词源与例句">culprit</button>! The pause limit was set way too low, so even two normal packets <button type="button" class="target-inline type-word" data-tid="w_trigger" title="点击查看词根词源与例句">trigger</button> a full pause.</p>    <p class="dlg-zh zh-line">找到罪魁祸首了！暂停水位设得太低，连正常来两个数据包都会直接触发全量暂停。</p>    <div class="target-pills"><button type="button" class="target-pill type-word" data-tid="w_culprit"><span class="pill-kind">word</span> culprit · 复习</button><button type="button" class="target-pill type-word" data-tid="w_trigger"><span class="pill-kind">word</span> trigger</button></div>  </div></div><div class="dialogue-row">  <span class="speaker-badge">dv_lead</span>  <div class="dialogue-body">    <p class="dlg-en">That explains why <button type="button" class="target-inline type-phrase" data-tid="p_back_to_back" title="点击查看词根词源与例句">back-to-back</button> traffic turned into an instant traffic jam.</p>    <p class="dlg-zh zh-line">这就解释了为什么背靠背流量一上来就瞬间堵成一锅粥。</p>    <div class="target-pills"><button type="button" class="target-pill type-phrase" data-tid="p_back_to_back"><span class="pill-kind">phrase</span> back-to-back</button></div>  </div></div></div></article><article class="panel-card" data-panel-index="5" data-panel-number="6">  <div class="panel-head">    <span class="panel-num">Panel 6 / 8</span>    <span class="panel-hint">点击高亮词句查看词根词源</span>  </div>  <div class="panel-frame">    <img src="./images/panel_06.png" alt="Panel 6" loading="lazy">  </div>  <div class="narration-box"><p class="narr-en">Raise the pause limit, add a clean release level, and the overly polite loop breaks.</p><p class="narr-zh zh-line">调高暂停水位、加上清晰的恢复水位，这场客套死循环立刻破解。</p></div>  <div class="dialogues-wrap"><div class="dialogue-row">  <span class="speaker-badge">rtl_colleague</span>  <div class="dialogue-body">    <p class="dlg-en">If I raise the pause level to 75% and release at 40%, neither port will <button type="button" class="target-inline type-phrase" data-tid="p_lock_up" title="点击查看词根词源与例句">lock up</button> under heavy traffic.</p>    <p class="dlg-zh zh-line">如果我把暂停水位提到 75%、降到 40% 再恢复，重负载下两个端口都不会再死锁卡死了。</p>    <div class="target-pills"><button type="button" class="target-pill type-phrase" data-tid="p_lock_up"><span class="pill-kind">phrase</span> lock up · 复习</button></div>  </div></div><div class="dialogue-row">  <span class="speaker-badge">protagonist</span>  <div class="dialogue-body">    <p class="dlg-en">Sounds solid! Would it make sense to <button type="button" class="target-inline type-word" data-tid="w_verify" title="点击查看词根词源与例句">verify</button> a two-way stress test before we merge the branch?</p>    <p class="dlg-zh zh-line">听起来很稳！在合并分支之前，先验证一轮双向压力测试是不是更稳妥？</p>    <div class="target-pills"><button type="button" class="target-pill type-pattern" data-tid="s_would_it_make_sense"><span class="pill-kind">pattern</span> Would it make sense to ... before ...?</button><button type="button" class="target-pill type-word" data-tid="w_verify"><span class="pill-kind">word</span> verify</button></div>  </div></div></div></article><article class="panel-card" data-panel-index="6" data-panel-number="7">  <div class="panel-head">    <span class="panel-num">Panel 7 / 8</span>    <span class="panel-hint">点击高亮词句查看词根词源</span>  </div>  <div class="panel-frame">    <img src="./images/panel_07.png" alt="Panel 7" loading="lazy">  </div>  <div class="narration-box"><p class="narr-en">Five minutes later, ten thousand frames fly smoothly in both directions—without a single stall.</p><p class="narr-zh zh-line">五分钟后，一万个双向数据包丝滑飞驰——全程零停顿。</p></div>  <div class="dialogues-wrap"><div class="dialogue-row">  <span class="speaker-badge">protagonist</span>  <div class="dialogue-body">    <p class="dlg-en">Every single Ethernet stress case passed—we&#x27;re <button type="button" class="target-inline type-phrase" data-tid="p_green_across_the_board" title="点击查看词根词源与例句">green across the board</button>!</p>    <p class="dlg-zh zh-line">每一条以太网压力用例全过了——咱们全线飘绿！</p>    <div class="target-pills"><button type="button" class="target-pill type-phrase" data-tid="p_green_across_the_board"><span class="pill-kind">phrase</span> green across the board</button></div>  </div></div><div class="dialogue-row">  <span class="speaker-badge">dv_lead</span>  <div class="dialogue-body">    <p class="dlg-en">Zero <button type="button" class="target-inline type-word" data-tid="w_bottleneck" title="点击查看词根词源与例句">bottlenecks</button> and smooth flow control—now that&#x27;s how you <button type="button" class="target-inline type-word" data-tid="w_verify" title="点击查看词根词源与例句">verify</button> an interface!</p>    <p class="dlg-zh zh-line">零瓶颈、流控丝滑——这才叫专业接口验证！</p>    <div class="target-pills"><button type="button" class="target-pill type-word" data-tid="w_bottleneck"><span class="pill-kind">word</span> bottleneck</button><button type="button" class="target-pill type-word" data-tid="w_verify"><span class="pill-kind">word</span> verify</button></div>  </div></div></div></article><article class="panel-card" data-panel-index="7" data-panel-number="8">  <div class="panel-head">    <span class="panel-num">Panel 8 / 8</span>    <span class="panel-hint">点击高亮词句查看词根词源</span>  </div>  <div class="panel-frame">    <img src="./images/panel_08.png" alt="Panel 8" loading="lazy">  </div>  <div class="narration-box"><p class="narr-en">11:45 AM. Clean merge, happy ports, and plenty of time for a relaxed team lunch.</p><p class="narr-zh zh-line">上午 11:45。代码稳稳合入，端口丝滑畅通，还能从容去吃顿舒心的团队午饭。</p></div>  <div class="dialogues-wrap"><div class="dialogue-row">  <span class="speaker-badge">rtl_colleague</span>  <div class="dialogue-body">    <p class="dlg-en">Good thing we decided to <button type="button" class="target-inline type-phrase" data-tid="p_hold_off_on" title="点击查看词根词源与例句">hold off on</button> that merge earlier—lunch is on me today!</p>    <p class="dlg-zh zh-line">幸亏刚才决定先暂缓合代码——今天午饭我请客！</p>    <div class="target-pills"><button type="button" class="target-pill type-phrase" data-tid="p_hold_off_on"><span class="pill-kind">phrase</span> hold off on</button></div>  </div></div><div class="dialogue-row">  <span class="speaker-badge">protagonist</span>  <div class="dialogue-body">    <p class="dlg-en">Deal! And the last thing we need right now is an overly polite lunch line—let&#x27;s go!</p>    <p class="dlg-zh zh-line">一言为定！而且眼下咱们最不想碰到的就是排午饭也客气堵车——走起！</p>    <div class="target-pills"><button type="button" class="target-pill type-pattern" data-tid="s_the_last_thing_we_need"><span class="pill-kind">pattern</span> The last thing we need right now is ...</button></div>  </div></div></div></article>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="tab-notes">
+      <h2 class="section-title">1. Core Vocabulary (核心词汇 · 词根词源与同源派生)</h2>
+      <div class="note-card" id="note-w_congested">  <div class="note-card-head">    <h3>congested       <span class="ipa">/kənˈdʒes.tɪd/</span>       <span class="pos-tag">adj.</span></h3>    <div class="note-badges"><span class="badge badge-cefr">B2</span>      <span class="badge badge-panel">P1</span></div>  </div>  <p class="meaning-main"><strong>拥塞的；堵得水泄不通的（常用于网络/缓冲区流量拥塞、交通拥堵或鼻塞）</strong> — <span class="meaning-en">Overcrowded or blocked with too much traffic, data packets, or people so flow slows down heavily.</span></p>  <div class="note-grid">    <div><h4>🌱 词根词缀 (Word Roots)</h4><table class="mini-table"><tbody><tr><td><code>con-</code></td><td>Latin cum: together（一起、全部）</td></tr><tr><td><code>gest</code></td><td>Latin gerere / gestus: to carry, heap up（搬运、堆积）</td></tr><tr><td><code>-ed</code></td><td>adjective suffix（形容词后缀，表处于……状态）</td></tr></tbody></table></div>    <div><h4>🌿 同源派生词 (Cognates)</h4><table class="mini-table"><tbody><tr><td><strong>congestion</strong></td><td><code>n.</code></td><td>拥塞；交通堵塞（以太网必背：congestion control 拥塞控制）</td></tr><tr><td><strong>digest</strong></td><td><code>v.</code></td><td>消化、吸收（同源词根 gest：di- 分开 + gest 搬运）</td></tr><tr><td><strong>suggest</strong></td><td><code>v.</code></td><td>建议、提议（sub- 从下往上 + gest 带出）</td></tr><tr><td><strong>gesture</strong></td><td><code>n.</code></td><td>手势、姿态（gest 携带/表达动作）</td></tr></tbody></table></div>  </div>  <p class="note-line"><strong>📖 词源故事:</strong> 源自拉丁语 congerere（堆积到一起），由 con-（一起）+ gerere/gestus（搬运、堆叠）构成，字面意为“全堆挤在一处动弹不得”。在以太网与通信协议中，它的名词形式 congestion（拥塞，如 congestion control 拥塞控制）几乎是标配词汇；日常生活中形容早高峰堵车（congested roads）和感冒鼻塞也极其常用。</p>  <div class="callout callout-hook"><strong>💡 记忆钩子:</strong> 联想以太网缓冲区和早高峰高架：数据信封/汽车全被“一起堆（con + gest）”在路口动弹不得，这就是 congested！</div>  <p class="note-line"><strong>⚖️ 近义辨析:</strong> 基础词 busy 或 full 只能说“忙/满了”；congested 精准表达“因为流量过大堆挤在一起导致的阻塞感”，在网络协议、DMA 总线和交通场景里比 busy 专业地道得多。</p>  <ul class="ex-list"><li><span class="ctx-tag">work</span> When the shared AXI fabric gets congested, video frames need higher priority than background DMA copies.<div class="ex-zh">当共享 AXI 总线拥塞时，视频帧需要比后台 DMA 拷贝更高的优先级。</div></li><li><span class="ctx-tag">life</span> The highway gets heavily congested every Friday evening, so we waited until after dinner to drive over.<div class="ex-zh">每周五傍晚高速都堵得水泄不通，所以我们吃完晚饭才开车过去。</div></li></ul></div><div class="note-card" id="note-w_bottleneck">  <div class="note-card-head">    <h3>bottleneck       <span class="ipa">/ˈbɒt.əl.nek/</span>       <span class="pos-tag">n./v.</span></h3>    <div class="note-badges"><span class="badge badge-cefr">B2</span>      <span class="badge badge-panel">P3, P7</span></div>  </div>  <p class="meaning-main"><strong>瓶颈；卡脖子环节；限制整体速度的窄口</strong> — <span class="meaning-en">A narrow point in a pipeline, bus, or workflow that slows down overall throughput or progress.</span></p>  <div class="note-grid">    <div><h4>🌱 词根词缀 (Word Roots)</h4><table class="mini-table"><tbody><tr><td><code>bottle</code></td><td>Old French boteille &lt; Late Latin butticula: small vessel（瓶子）</td></tr><tr><td><code>neck</code></td><td>Old English hnecca: neck（细窄的瓶颈/脖子）</td></tr></tbody></table></div>    <div><h4>🌿 同源派生词 (Cognates)</h4><table class="mini-table"><tbody><tr><td><strong>bottlenecked</strong></td><td><code>adj.</code></td><td>遭遇瓶颈受阻的</td></tr><tr><td><strong>chokepoint</strong></td><td><code>n.</code></td><td>咽喉卡点（近义工程词）</td></tr><tr><td><strong>throughput</strong></td><td><code>n.</code></td><td>吞吐量（常与 bottleneck 成对出现）</td></tr></tbody></table></div>  </div>  <p class="note-line"><strong>📖 词源故事:</strong> 19 世纪末从物理意象“细长的瓶子脖子”引申为工程与管理术语：瓶身再宽大，水流倒出速度依然被最细的瓶颈（bottle + neck）死死卡住。在芯片架构分析、带宽调优、回归排队乃至项目管理里都是超高频高频词。</p>  <div class="callout callout-hook"><strong>💡 记忆钩子:</strong> 倒水时水流再猛，到了细瓶口（bottle + neck）也只能排长队——芯片里吞吐卡壳的那个模块，就是 performance bottleneck！</div>  <p class="note-line"><strong>⚖️ 近义辨析:</strong> 比起笼统的 slow part 或 problem，bottleneck 一语道破“全局效率卡在某一个局部窄口上”，常搭配动词 hit / create / clear / remove a bottleneck。</p>  <ul class="ex-list"><li><span class="ctx-tag">work</span> Profiling showed that the memory arbiter—not the Ethernet MAC—was our main bandwidth bottleneck.<div class="ex-zh">性能分析显示，我们主要的带宽瓶颈在于内存仲裁器，而不是以太网 MAC。</div></li><li><span class="ctx-tag">life</span> Getting our toddler&#x27;s shoes on is always the biggest morning bottleneck before heading to the park.<div class="ex-zh">给三岁儿子穿鞋永远是早上出门逛公园前最大的卡脖子瓶颈。</div></li></ul></div><div class="note-card" id="note-w_backfire">  <div class="note-card-head">    <h3>backfire       <span class="ipa">/ˌbækˈfaɪər/</span>       <span class="pos-tag">v.</span></h3>    <div class="note-badges"><span class="badge badge-cefr">B2</span>      <span class="badge badge-panel">P4</span></div>  </div>  <p class="meaning-main"><strong>适得其反；弄巧成拙；产生反效果</strong> — <span class="meaning-en">To have the exact opposite effect of what was intended, often creating an embarrassing or comical problem.</span></p>  <div class="note-grid">    <div><h4>🌱 词根词缀 (Word Roots)</h4><table class="mini-table"><tbody><tr><td><code>back</code></td><td>Old English bæc: backward, in reverse（向后、反向）</td></tr><tr><td><code>fire</code></td><td>Old English fȳr: fire, ignition（点火、喷火）</td></tr></tbody></table></div>    <div><h4>🌿 同源派生词 (Cognates)</h4><table class="mini-table"><tbody><tr><td><strong>misfire</strong></td><td><code>v.</code></td><td>哑火；未达到预期效果（mis- 错 + fire 点火）</td></tr><tr><td><strong>backlash</strong></td><td><code>n.</code></td><td>强烈反弹（back 向后 + lash 抽打）</td></tr><tr><td><strong>firepower</strong></td><td><code>n.</code></td><td>火力；实力</td></tr></tbody></table></div>  </div>  <p class="note-line"><strong>📖 词源故事:</strong> 原为 19 世纪末的机械与军工术语，指内燃机排气管或火炮点火异常“向后回火”烧到自己；20 世纪初幽默地引申为“本想帮个大忙的聪明计划反而适得其反、帮了倒忙”。</p>  <div class="callout callout-hook"><strong>💡 记忆钩子:</strong> 以太网流控本来是好心防拥堵，结果一开枪“向后回火（back + fire）”把两个端口客客气气堵成死锁——这就是 backfire！</div>  <p class="note-line"><strong>⚖️ 近义辨析:</strong> 国内学习者常费劲地说 *have the opposite effect* 或 *make things worse*；地道口语和复盘会上只需一个清脆的动词：That quick tweak completely backfired!（那个临时改动完全适得其反了！）</p>  <ul class="ex-list"><li><span class="ctx-tag">work</span> Turning on full waveform dumping for all 500 tests backfired and filled up our shared disk in ten minutes.<div class="ex-zh">给全部 500 条用例都开了全波形导出，结果适得其反，十分钟就把共享磁盘塞爆了。</div></li><li><span class="ctx-tag">life</span> Hiding the extra cookies on the top shelf backfired when our British Shorthair cat jumped up and knocked the jar down.<div class="ex-zh">把多余的饼干藏到最上层柜子结果适得其反，咱家英短蓝白猫一跃而上把罐子碰翻了。</div></li></ul></div><div class="note-card" id="note-w_trigger">  <div class="note-card-head">    <h3>trigger       <span class="ipa">/ˈtrɪɡ.ər/</span>       <span class="pos-tag">v./n.</span></h3>    <div class="note-badges"><span class="badge badge-cefr">B2</span>      <span class="badge badge-panel">P4, P5</span></div>  </div>  <p class="meaning-main"><strong>触发；引发；（硬件/波形）触发条件、触发器；扳机</strong> — <span class="meaning-en">To set off or activate an event, hardware mechanism, assertion, or chain reaction immediately.</span></p>  <div class="note-grid">    <div><h4>🌱 词根词缀 (Word Roots)</h4><table class="mini-table"><tbody><tr><td><code>trekker / trigger</code></td><td>Dutch trekker: puller, trigger（扣动器、扳机，源自中古荷兰语 trecken 拉动，与英语 trek 同源）</td></tr></tbody></table></div>    <div><h4>🌿 同源派生词 (Cognates)</h4><table class="mini-table"><tbody><tr><td><strong>retrigger</strong></td><td><code>v.</code></td><td>重新触发（芯片定时器和看门狗超常用！）</td></tr><tr><td><strong>triggered</strong></td><td><code>adj.</code></td><td>被触发的（如 edge-triggered 边沿触发！）</td></tr><tr><td><strong>triggering</strong></td><td><code>adj.</code></td><td>引发性的、触发的</td></tr></tbody></table></div>  </div>  <p class="note-line"><strong>📖 词源故事:</strong> 17 世纪借自荷兰语 trekker（拉动器、枪械扳机，源自 trecken 拉，与英语 trek 跋涉同源）。从“轻轻一扣扳机瞬间击发”，演变为芯片工程里无处不在的核心动词：波形抓触发条件（trigger condition）、拉起断言（trigger an assertion）、触发中断（trigger an interrupt）或触发流控暂停！</p>  <div class="callout callout-hook"><strong>💡 记忆钩子:</strong> 手指一扣“扳机（trigger）”，啪地立刻触发连锁反应——硬件里触发中断、触发暂停帧、触发断言全用 trigger！</div>  <p class="note-line"><strong>⚖️ 近义辨析:</strong> 相比宽泛的 cause（导致）或 start（开始），trigger 极具瞬时感和精准度，强调“满足特定条件瞬间引爆后续动作”，芯片 Spec 里 edge-triggered（边沿触发）和 level-triggered（电平触发）更是天天见。</p>  <ul class="ex-list"><li><span class="ctx-tag">work</span> Let&#x27;s check which register write actually triggers the DMA channel reset.<div class="ex-zh">咱们查一下到底是哪一次寄存器写入真正触发了 DMA 通道复位。</div></li><li><span class="ctx-tag">life</span> Even the faint sound of a snack bag opening instantly triggers our cat to sprint into the kitchen.<div class="ex-zh">哪怕撕零食袋的动静再小，也能瞬间触发咱家猫一路冲进厨房。</div></li></ul></div><div class="note-card" id="note-w_verify">  <div class="note-card-head">    <h3>verify       <span class="ipa">/ˈver.ɪ.faɪ/</span>       <span class="pos-tag">v.</span></h3>    <div class="note-badges"><span class="badge badge-cefr">B2</span>      <span class="badge badge-panel">P6, P7</span></div>  </div>  <p class="meaning-main"><strong>验证；核实；证实无误（IC 验证工程师本命动词！）</strong> — <span class="meaning-en">To confirm through systematic testing, waveforms, or evidence that a design, fix, or claim is true and works as specified.</span></p>  <div class="note-grid">    <div><h4>🌱 词根词缀 (Word Roots)</h4><table class="mini-table"><tbody><tr><td><code>ver</code></td><td>Latin verus: true（真实的，与 very、verdict 同源）</td></tr><tr><td><code>-ify</code></td><td>Latin facere: to make（使成为、化为）</td></tr></tbody></table></div>    <div><h4>🌿 同源派生词 (Cognates)</h4><table class="mini-table"><tbody><tr><td><strong>verification</strong></td><td><code>n.</code></td><td>验证（如 frontend verification 前端验证）</td></tr><tr><td><strong>verifiable</strong></td><td><code>adj.</code></td><td>可验证的；可核实的</td></tr><tr><td><strong>verdict</strong></td><td><code>n.</code></td><td>裁决；最终结论（ver 真 + dict 说）</td></tr><tr><td><strong>unverified</strong></td><td><code>adj.</code></td><td>未经验证核实的</td></tr></tbody></table></div>  </div>  <p class="note-line"><strong>📖 词源故事:</strong> 源自拉丁语 verificare（证明为真），由词根 ver（真实）+ -ify（使成为）组合而成。它正是你职业头衔 Digital IC Frontend Verification Engineer 的词根来源！同源词 verdict（ver 真 + dict 说 = 裁决/定论）也极其好用。</p>  <div class="callout callout-hook"><strong>💡 记忆钩子:</strong> 你的本命动词：ver（真）+ ify（使之成立）= 用测试和波形“证伪存真”，确保芯片流片前每一条行为都 100% 真实可靠！</div>  <p class="note-line"><strong>⚖️ 近义辨析:</strong> 基础词 check 偏向随手“看一眼/查一下”；verify 强调“对照 Spec 或测试基准严谨验证通过”，发邮件汇报时说 I&#x27;ve verified the fix across all corner cases 瞬间拉满专业感。</p>  <ul class="ex-list"><li><span class="ctx-tag">work</span> We still need to verify the Ethernet pause-frame fix with random packet sizes before sign-off.<div class="ex-zh">签核之前，我们还需要用随机包长再验证一遍以太网暂停帧的修复。</div></li><li><span class="ctx-tag">life</span> Let me verify the park opening hours online before we pack the stroller and snacks.<div class="ex-zh">收拾婴儿车和零食之前，我先上网核实一下公园的开放时间。</div></li></ul></div><div class="note-card" id="note-w_culprit">  <div class="note-card-head">    <h3>culprit       <span class="ipa">/ˈkʌl.prɪt/</span>       <span class="pos-tag">n.</span></h3>    <div class="note-badges"><span class="badge badge-cefr">C1</span>      <span class="badge badge-panel">P5</span><span class="badge badge-review">SRS Review</span></div>  </div>  <p class="meaning-main"><strong>罪魁祸首；（故障、Bug 或麻烦的）元凶</strong> — <span class="meaning-en">The root cause, person, or specific signal responsible for a bug, failure, or mischievous mess.</span></p>  <div class="note-grid">    <div><h4>🌱 词根词缀 (Word Roots)</h4><table class="mini-table"><tbody><tr><td><code>culp</code></td><td>Latin culpa: fault, blame, guilt（过错、罪责）</td></tr></tbody></table></div>    <div><h4>🌿 同源派生词 (Cognates)</h4><table class="mini-table"><tbody><tr><td><strong>culpable</strong></td><td><code>adj.</code></td><td>应受责备的；有过的</td></tr><tr><td><strong>exculpate</strong></td><td><code>v.</code></td><td>开脱罪责；洗清嫌疑（ex- 去除 + culp 罪责）</td></tr><tr><td><strong>mea culpa</strong></td><td><code>phr.</code></td><td>我的错、我认锅（拉丁语常用职场自嘲表达）</td></tr></tbody></table></div>  </div>  <p class="note-line"><strong>📖 词源故事:</strong> 源自 17 世纪英格兰法庭法语速记，词根为拉丁语 culpa（过错、责任，与 culpable 有责的、exculpate 开脱同源）。在硅谷与跨国硬件团队里，揪出 Bug 根因时最常脱口而出的一句话就是 &#x27;Found the culprit!&#x27;。</p>  <div class="callout callout-hook"><strong>💡 记忆钩子:</strong> 【SRS 复习打卡】Day 1 揪出 DMA 自循环指针元凶，今天再揪出以太网过低暂停阈值元凶——以后每次破案脱口而出 &#x27;Found the culprit!&#x27;！</div>  <p class="note-line"><strong>⚖️ 近义辨析:</strong> 比干巴巴的 reason 或 cause 生动十倍，像侦探破案一样自带戏剧张力，特别适合日常站会和 Bug 复盘。</p>  <ul class="ex-list"><li><span class="ctx-tag">work</span> After checking three waveforms, a missing clock-domain synchronizer turned out to be the real culprit.<div class="ex-zh">看了三份波形之后，原来少加了一级跨时钟域同步器才是真正的元凶。</div></li><li><span class="ctx-tag">life</span> The muddy paw prints on the play mat quickly pointed to our blue-and-white cat as the culprit.<div class="ex-zh">爬行垫上的小泥爪印一秒锁定了咱家蓝白猫就是作案元凶。</div></li></ul></div>
+      <h2 class="section-title">2. Idiomatic Phrases &amp; Collocations (地道短语与搭配)</h2>
+      <div class="note-card" id="note-p_back_to_back">  <div class="note-card-head">    <h3>back-to-back</h3>    <div class="note-badges"><span class="badge badge-phrase">workplace / IC industry idiom</span>      <span class="badge badge-panel">P1, P5</span></div>  </div>  <p class="meaning-main"><strong>背靠背的；无缝连续的（IC 行业地道表达：背靠背发包/背靠背突发传输）</strong></p>  <p class="note-line"><strong>🔍 字面 vs. 地道:</strong> 字面是“背贴着背”（中间不留缝隙）。在国内 IC 验证团队里，它就是每天挂在嘴边的“背靠背（发包/突发/读写）”——上一帧或上一笔传输刚结束，下一个时钟周期立刻紧跟下一笔，零空闲周期；在日常职场里也超常用于 back-to-back meetings（无缝连轴转的会议）。</p>  <p class="note-line"><strong>📜 来源典故:</strong> 17 世纪原指两人背靠背站立互相防御，19 世纪末演变为形容两件事或两笔数据紧挨着无缝连续发生，是芯片验证压力测试里的头号行业习语之一。</p>  <div class="callout callout-hook"><strong>💡 记忆钩子:</strong> 以后英文站会想说“跑个背靠背连续发包压测”，直接丝滑脱口而出：&#x27;Let&#x27;s send back-to-back Ethernet frames!&#x27;</div>  <div class="variants-row"><strong>近义替换:</strong> <span class="chip-muted">consecutive（连续的，偏书面）</span><span class="chip-muted">burst-to-burst（突发紧接突发）</span><span class="chip-muted">zero-bubble traffic（零气泡满载流量）</span></div>  <ul class="ex-list"><li><span class="ctx-tag">work</span> The DMA bug only shows up when we issue back-to-back write bursts with zero idle cycles.<div class="ex-zh">这个 DMA Bug 只有在零空闲周期连续发背靠背写突发时才会暴露出来。</div></li><li><span class="ctx-tag">work</span> I had three back-to-back reviews this morning, so I barely had time to finish my coffee.<div class="ex-zh">我今天早上连轴转开了三场评审会，咖啡都没顾上喝完。</div></li></ul></div><div class="note-card" id="note-p_hold_off_on">  <div class="note-card-head">    <h3>hold off on</h3>    <div class="note-badges"><span class="badge badge-phrase">workplace / spoken</span>      <span class="badge badge-panel">P3, P8</span></div>  </div>  <p class="meaning-main"><strong>先暂缓；先别急着（合代码、冻结分支或做某决定）</strong></p>  <p class="note-line"><strong>🔍 字面 vs. 地道:</strong> 字面是“先伸手挡住、推迟某事”，在英语职场里是非常礼貌、克制且高频的建议表达——提醒团队“先按兵不动，等查明情况再继续”。</p>  <p class="note-line"><strong>📜 来源典故:</strong> 由短语动词 hold off（推迟、暂缓）搭配介词 on（针对某项行动）固定而成；重点牢记介词 on 后面接名词或动名词（hold off on merging / hold off on the release）。</p>  <div class="callout callout-hook"><strong>💡 记忆钩子:</strong> 发现回归爆红时，千万别生硬喊 &#x27;Stop merging!&#x27;——温和又专业地说 &#x27;Let&#x27;s hold off on merging until we verify the fix!&#x27;</div>  <div class="variants-row"><strong>近义替换:</strong> <span class="chip-muted">pause for now（先暂停一下）</span><span class="chip-muted">put on hold（暂时搁置）</span><span class="chip-muted">wait on（先等等再做）</span></div>  <ul class="ex-list"><li><span class="ctx-tag">work</span> Could we hold off on freezing the Video RTL until tonight&#x27;s corner-case regression finishes?<div class="ex-zh">咱们能不能先暂缓冻结视频模块 RTL，等今晚的边界回归跑完再说？</div></li><li><span class="ctx-tag">life</span> Let&#x27;s hold off on buying more toy dinosaurs until we clear a corner of the bookshelf.<div class="ex-zh">在腾出书架一角之前，咱们先暂缓再买新恐龙玩具吧。</div></li></ul></div><div class="note-card" id="note-p_green_across_the_board">  <div class="note-card-head">    <h3>green across the board</h3>    <div class="note-badges"><span class="badge badge-phrase">workplace / IC industry idiom</span>      <span class="badge badge-panel">P7</span></div>  </div>  <p class="meaning-main"><strong>全线飘绿；所有回归测试用例全线通过！（IC 验证行业地道欢呼语）</strong></p>  <p class="note-line"><strong>🔍 字面 vs. 地道:</strong> across the board 字面是“横跨整张板子/记分牌”，意思是“全部、无一例外”。在芯片验证和持续集成看板里，通过（PASS）是绿色，失败（FAIL）是红色，合起来 green across the board 正好精准对应国内验证工程师最爱欢呼的“全线飘绿”！</p>  <p class="note-line"><strong>📜 来源典故:</strong> across the board 源自 19 世纪末赛马场投注板（betting board）上覆盖所有名次的“通押”术语，后泛指“全面地、无一例外”；在现代半导体验证与 CI 文化中自然长出了 green across the board 这个超有成就感的地道短语。</p>  <div class="callout callout-hook"><strong>💡 记忆钩子:</strong> 早上打开回归仪表盘，满屏绿灯零红字——在群里帅气发一句 &#x27;Regression is green across the board!&#x27; 瞬间拉满仪式感！</div>  <div class="variants-row"><strong>近义替换:</strong> <span class="chip-muted">100% pass rate（100% 通过率）</span><span class="chip-muted">all green（全绿）</span><span class="chip-muted">clean regression（干净全过的回归）</span></div>  <ul class="ex-list"><li><span class="ctx-tag">work</span> After fixing the Ethernet threshold, overnight regression came back green across the board!<div class="ex-zh">修完以太网阈值之后，夜间回归今早全线飘绿！</div></li><li><span class="ctx-tag">life</span> My wife&#x27;s advisor gave green lights across the board on her final dissertation chapters.<div class="ex-zh">老婆导师对她毕业论文的最后几章全线亮绿灯通过了。</div></li></ul></div><div class="note-card" id="note-p_lock_up">  <div class="note-card-head">    <h3>lock up</h3>    <div class="note-badges"><span class="badge badge-phrase">workplace / IC industry idiom</span>      <span class="badge badge-panel">P2, P6</span><span class="badge badge-review">SRS Review</span></div>  </div>  <p class="meaning-main"><strong>（硬件/总线/端口/系统）彻底死锁、卡死不动（IC 行业地道表达）</strong></p>  <p class="note-line"><strong>🔍 字面 vs. 地道:</strong> 字面是“锁死”，在数字 IC 验证和硬件调试中专指国内工程师天天挂嘴边的“卡死了 / 挂死 / 死锁不动了”（如 the Ethernet link locked up / the DMA channel locks up）。</p>  <p class="note-line"><strong>📜 来源典故:</strong> 由 lock（锁）+ up（彻底地）构成，早年形容机械齿轮彻底卡死抱死，如今广泛用于芯片状态机、总线握手和电脑系统彻底卡死无响应。</p>  <div class="callout callout-hook"><strong>💡 记忆钩子:</strong> 【SRS 复习打卡 · 行业地道词】记住和中文“卡死/死锁”的秒级映射：不需要每次都说正式词 deadlock，口语汇报直接说 &#x27;Both ports locked up!&#x27; 超级地道！</div>  <div class="variants-row"><strong>近义替换:</strong> <span class="chip-muted">hang（挂死、无响应）</span><span class="chip-muted">deadlock（死锁，偏正式名词/动词）</span><span class="chip-muted">freeze up（冻结卡住）</span></div>  <ul class="ex-list"><li><span class="ctx-tag">work</span> Without a timeout guard, a dropped handshake response can cause the entire bus to lock up.<div class="ex-zh">如果没有超时保护，丢掉一个握手响应就可能导致整条总线死锁卡死。</div></li><li><span class="ctx-tag">work</span> My old laptop used to lock up whenever I opened too many waveform windows at once.<div class="ex-zh">我以前那台旧电脑只要一次开太多波形窗口就会直接卡死。</div></li></ul></div>
+      <h2 class="section-title">3. Sentence Patterns (地道句型与中式英语避坑)</h2>
+      <div class="note-card" id="note-s_the_last_thing_we_need">  <div class="note-card-head">    <h3>The last thing we need right now is ...</h3>    <div class="note-badges"><span class="badge badge-pattern">Pattern</span>      <span class="badge badge-panel">P2, P8</span></div>  </div>  <p class="meaning-main"><strong>眼下咱们最不需要/最不想碰到的就是……（带一点幽默感与紧迫感的风险提醒神句！）</strong></p>  <p class="note-line"><strong>🧩 结构拆解:</strong> 主语 The last thing (that) we need right now（字面“最排在末尾才想要的东西”= 最不想要的东西！）+ 系动词 is + 名词短语 / 动名词（点出最怕发生的状况）。</p>  <p class="note-line"><strong>🎯 使用要点:</strong> 在流片冲刺、分支冻结或紧急排错时超级实用！比起干巴巴地说 &#x27;We don&#x27;t want a deadlock&#x27;，这句自带老练工程师的沉稳与冷幽默，瞬间让同事 get 到轻重缓急。</p>  <div class="callout callout-pitfall"><strong>⚠️ 中式英语避坑:</strong> ① 别漏掉定冠词 The（必须说 The last thing，不是 *Last thing*）；② 注意中文直译陷阱——千万别按字面理解为“最后一件要做的事”，在英语里 the last thing I want / need 固定表示“我最不想碰到/最不需要的事”！</div>  <ul class="ex-list"><li><span class="ctx-tag">work</span> The last thing we need right now is an untested RTL tweak one hour before tape-out sign-off.<div class="ex-zh">流片签核前一小时，咱们眼下最不想碰到的就是未经测试的 RTL 临时改动。</div></li><li><span class="ctx-tag">life</span> The last thing we need right now is a loud toy siren five minutes after the baby fell asleep!<div class="ex-zh">娃刚睡着五分钟，咱们眼下最不想听见的就是响亮的玩具警笛声！</div></li></ul></div><div class="note-card" id="note-s_would_it_make_sense">  <div class="note-card-head">    <h3>Would it make sense to ... before ...?</h3>    <div class="note-badges"><span class="badge badge-pattern">Pattern</span>      <span class="badge badge-panel">P6</span></div>  </div>  <p class="meaning-main"><strong>在……之前，先……是不是更合理/更稳妥？（高情商跨团队协作提议黄金问句！）</strong></p>  <p class="note-line"><strong>🧩 结构拆解:</strong> 委婉情态疑问句 Would it make sense + to 动词原形（你想提议的稳妥动作）+ before + 时间节点/从句（目标里程碑或后续动作）？</p>  <p class="note-line"><strong>🎯 使用要点:</strong> 在 RTL-vs-DV 对齐、测试计划评审和向 Lead/PM 提建议时简直是情商天花板！它不带命令口吻，而是邀请对方一起从工程逻辑判断“这么做合不合理”，极容易赢得团队一致赞同。</p>  <div class="callout callout-pitfall"><strong>⚠️ 中式英语避坑:</strong> ① 切记用不定式 to + 动词原形（Would it make sense to verify...），不要错用 V-ing（❌ *Would it make sense verifying...*）；② 避免生硬中式表达 *Is it reasonable that we do...*，地道职场永远首选 Would it make sense to ...?</div>  <ul class="ex-list"><li><span class="ctx-tag">work</span> Would it make sense to add a quick coverage assertion before we close this bug ticket?<div class="ex-zh">在关掉这张 Bug 单之前，顺手补一条覆盖率断言是不是更稳妥？</div></li><li><span class="ctx-tag">life</span> Would it make sense to grab groceries before picking up our son from Grandma&#x27;s?<div class="ex-zh">在去奶奶家接儿子之前，先顺路把菜买了是不是更合理？</div></li></ul></div>
+    </section>
+
+    <section class="tab-panel" id="tab-checkin">
+      <div class="checkin-card">
+        <h2 class="section-title" style="margin-top:0;">⚡ 今日一句话极简打卡</h2>
+        <p style="margin-top:0;color:var(--muted);font-size:0.92rem;">不用写任何 JSON！轻点几下生成一段自然中文打卡消息，复制到 Antigravity 对话即可自动更新记忆曲线（SRS）与个人画像。</p>
+        <div class="prompt-item">  <span class="badge badge-panel">comprehension</span>  <p class="prompt-zh">IC 行业地道表达速测：今天出现了三个半导体验证每天高频用的短语——`back-to-back`、`lock up` 和 `green across the board`，用一句话说说它们各自对应你们中文工作里的什么说法？</p>  <p class="prompt-en">Quick IC-idiom check: What exact Chinese engineering terms do &#x27;back-to-back&#x27;, &#x27;lock up&#x27;, and &#x27;green across the board&#x27; match in your daily work?</p></div><div class="prompt-item">  <span class="badge badge-panel">sentence_making</span>  <p class="prompt-zh">一句实战造句：挑今天最顺手的 1–2 个表达（比如 `hold off on` / `backfire` / `Would it make sense to ... before ...?` / `The last thing we need right now is ...`），结合你真实的工作或日常造 1 句英文！</p>  <p class="prompt-en">Write 1 original sentence using &#x27;hold off on&#x27;, &#x27;backfire&#x27;, &#x27;Would it make sense to ... before ...?&#x27;, or &#x27;The last thing we need right now is ...&#x27;!</p></div><div class="prompt-item">  <span class="badge badge-panel">self_rating</span>  <p class="prompt-zh">一句话超轻量打卡：直接回一句大白话就行（无需 JSON！）——顺手提一下今天以太网“您先请”堵车篇好不好玩（1–5 分）、难度体感觉如何，以及复习词（`culprit` / `lock up`）或新词里还有哪些模糊/不熟！</p>  <p class="prompt-en">Reply in one casual sentence with fun/difficulty feedback, whether &#x27;culprit&#x27; and &#x27;lock up&#x27; feel solid now, and any fuzzy items!</p></div>
+
+        <div class="field-group">
+          <label>1. 今日难度感觉</label>
+          <div class="chip-row" id="diff-chips">
+            <button type="button" class="chip-btn" data-diff="偏简单">偏简单</button>
+            <button type="button" class="chip-btn is-selected" data-diff="刚好">刚好</button>
+            <button type="button" class="chip-btn" data-diff="偏难">偏难</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>2. 今日趣味评分 (1–5 星)</label>
+          <div class="stars-row" id="enjoy-stars">
+            <button type="button" class="star-btn is-lit" data-star="1">★</button>
+            <button type="button" class="star-btn is-lit" data-star="2">★</button>
+            <button type="button" class="star-btn is-lit" data-star="3">★</button>
+            <button type="button" class="star-btn is-lit" data-star="4">★</button>
+            <button type="button" class="star-btn is-lit" data-star="5">★</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>3. 词句掌握度速标（默认“熟”，点选模糊/不熟/已掌握即可）</label>
+          <div id="item-ratings-list"><div class="rate-row" data-tid="w_congested" data-term="congested">  <div class="rate-term"><span class="pill-kind">word</span> congested</div>  <div class="rate-chips">    <button type="button" class="chip-btn" data-status="已掌握">已掌握</button>    <button type="button" class="chip-btn is-selected" data-status="熟">熟</button>    <button type="button" class="chip-btn" data-status="模糊">模糊</button>    <button type="button" class="chip-btn" data-status="不熟">不熟</button>  </div></div><div class="rate-row" data-tid="w_bottleneck" data-term="bottleneck">  <div class="rate-term"><span class="pill-kind">word</span> bottleneck</div>  <div class="rate-chips">    <button type="button" class="chip-btn" data-status="已掌握">已掌握</button>    <button type="button" class="chip-btn is-selected" data-status="熟">熟</button>    <button type="button" class="chip-btn" data-status="模糊">模糊</button>    <button type="button" class="chip-btn" data-status="不熟">不熟</button>  </div></div><div class="rate-row" data-tid="w_backfire" data-term="backfire">  <div class="rate-term"><span class="pill-kind">word</span> backfire</div>  <div class="rate-chips">    <button type="button" class="chip-btn" data-status="已掌握">已掌握</button>    <button type="button" class="chip-btn is-selected" data-status="熟">熟</button>    <button type="button" class="chip-btn" data-status="模糊">模糊</button>    <button type="button" class="chip-btn" data-status="不熟">不熟</button>  </div></div><div class="rate-row" data-tid="w_trigger" data-term="trigger">  <div class="rate-term"><span class="pill-kind">word</span> trigger</div>  <div class="rate-chips">    <button type="button" class="chip-btn" data-status="已掌握">已掌握</button>    <button type="button" class="chip-btn is-selected" data-status="熟">熟</button>    <button type="button" class="chip-btn" data-status="模糊">模糊</button>    <button type="button" class="chip-btn" data-status="不熟">不熟</button>  </div></div><div class="rate-row" data-tid="w_verify" data-term="verify">  <div class="rate-term"><span class="pill-kind">word</span> verify</div>  <div class="rate-chips">    <button type="button" class="chip-btn" data-status="已掌握">已掌握</button>    <button type="button" class="chip-btn is-selected" data-status="熟">熟</button>    <button type="button" class="chip-btn" data-status="模糊">模糊</button>    <button type="button" class="chip-btn" data-status="不熟">不熟</button>  </div></div><div class="rate-row" data-tid="w_culprit" data-term="culprit">  <div class="rate-term"><span class="pill-kind">word</span> culprit</div>  <div class="rate-chips">    <button type="button" class="chip-btn" data-status="已掌握">已掌握</button>    <button type="button" class="chip-btn is-selected" data-status="熟">熟</button>    <button type="button" class="chip-btn" data-status="模糊">模糊</button>    <button type="button" class="chip-btn" data-status="不熟">不熟</button>  </div></div><div class="rate-row" data-tid="p_back_to_back" data-term="back-to-back">  <div class="rate-term"><span class="pill-kind">phrase</span> back-to-back</div>  <div class="rate-chips">    <button type="button" class="chip-btn" data-status="已掌握">已掌握</button>    <button type="button" class="chip-btn is-selected" data-status="熟">熟</button>    <button type="button" class="chip-btn" data-status="模糊">模糊</button>    <button type="button" class="chip-btn" data-status="不熟">不熟</button>  </div></div><div class="rate-row" data-tid="p_hold_off_on" data-term="hold off on">  <div class="rate-term"><span class="pill-kind">phrase</span> hold off on</div>  <div class="rate-chips">    <button type="button" class="chip-btn" data-status="已掌握">已掌握</button>    <button type="button" class="chip-btn is-selected" data-status="熟">熟</button>    <button type="button" class="chip-btn" data-status="模糊">模糊</button>    <button type="button" class="chip-btn" data-status="不熟">不熟</button>  </div></div><div class="rate-row" data-tid="p_green_across_the_board" data-term="green across the board">  <div class="rate-term"><span class="pill-kind">phrase</span> green across the board</div>  <div class="rate-chips">    <button type="button" class="chip-btn" data-status="已掌握">已掌握</button>    <button type="button" class="chip-btn is-selected" data-status="熟">熟</button>    <button type="button" class="chip-btn" data-status="模糊">模糊</button>    <button type="button" class="chip-btn" data-status="不熟">不熟</button>  </div></div><div class="rate-row" data-tid="p_lock_up" data-term="lock up">  <div class="rate-term"><span class="pill-kind">phrase</span> lock up</div>  <div class="rate-chips">    <button type="button" class="chip-btn" data-status="已掌握">已掌握</button>    <button type="button" class="chip-btn is-selected" data-status="熟">熟</button>    <button type="button" class="chip-btn" data-status="模糊">模糊</button>    <button type="button" class="chip-btn" data-status="不熟">不熟</button>  </div></div><div class="rate-row" data-tid="s_the_last_thing_we_need" data-term="The last thing we need right now is ...">  <div class="rate-term"><span class="pill-kind">pattern</span> The last thing we need right now is ...</div>  <div class="rate-chips">    <button type="button" class="chip-btn" data-status="已掌握">已掌握</button>    <button type="button" class="chip-btn is-selected" data-status="熟">熟</button>    <button type="button" class="chip-btn" data-status="模糊">模糊</button>    <button type="button" class="chip-btn" data-status="不熟">不熟</button>  </div></div><div class="rate-row" data-tid="s_would_it_make_sense" data-term="Would it make sense to ... before ...?">  <div class="rate-term"><span class="pill-kind">pattern</span> Would it make sense to ... before ...?</div>  <div class="rate-chips">    <button type="button" class="chip-btn" data-status="已掌握">已掌握</button>    <button type="button" class="chip-btn is-selected" data-status="熟">熟</button>    <button type="button" class="chip-btn" data-status="模糊">模糊</button>    <button type="button" class="chip-btn" data-status="不熟">不熟</button>  </div></div></div>
+        </div>
+
+        <div class="field-group">
+          <label for="practice-input">4. 可选：用今天 1 个词/句型造一句英文</label>
+          <textarea id="practice-input" rows="2" placeholder="例如：No sooner had I fixed the bug than my toddler asked for five stories."></textarea>
+        </div>
+
+        <div class="field-group">
+          <label for="persona-note-input">5. 可选：顺手更新偏好或近况（工作模块、生活趣事、主题偏好等）</label>
+          <input type="text" id="persona-note-input" placeholder="例如：最近开始调 PCIe 模块了，以后多来点轻松吐槽梗！">
+        </div>
+
+        <div class="field-group">
+          <label>预览你的自然语言打卡消息</label>
+          <div class="preview-box" id="checkin-preview"></div>
+          <button type="button" class="copy-btn" id="btn-copy-checkin">📋 一键复制去对话打卡</button>
+          <span class="copy-toast" id="copy-toast"></span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="study-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <h3 id="modal-title" style="margin:0;"></h3>
+          <div id="modal-sub" style="color:var(--muted);font-size:0.9rem;"></div>
+        </div>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close">✕</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script id="lesson-data" type="application/json">{"date": "2026-12-23", "title_en": "The Polite Ethernet Traffic Jam", "title_zh": "以太网流控“您先请”礼貌大堵车", "panel_count": 8, "targets": {"w_congested": {"_type": "word", "id": "w_congested", "term": "congested", "phonetic": "/kənˈdʒes.tɪd/", "pos": "adj.", "cefr": "B2", "is_review": false, "meaning_zh": "拥塞的；堵得水泄不通的（常用于网络/缓冲区流量拥塞、交通拥堵或鼻塞）", "meaning_en": "Overcrowded or blocked with too much traffic, data packets, or people so flow slows down heavily.", "roots": [{"part": "con-", "meaning": "Latin cum: together（一起、全部）"}, {"part": "gest", "meaning": "Latin gerere / gestus: to carry, heap up（搬运、堆积）"}, {"part": "-ed", "meaning": "adjective suffix（形容词后缀，表处于……状态）"}], "etymology": "源自拉丁语 congerere（堆积到一起），由 con-（一起）+ gerere/gestus（搬运、堆叠）构成，字面意为“全堆挤在一处动弹不得”。在以太网与通信协议中，它的名词形式 congestion（拥塞，如 congestion control 拥塞控制）几乎是标配词汇；日常生活中形容早高峰堵车（congested roads）和感冒鼻塞也极其常用。", "memory_hook": "联想以太网缓冲区和早高峰高架：数据信封/汽车全被“一起堆（con + gest）”在路口动弹不得，这就是 congested！", "derivatives": [{"word": "congestion", "pos": "n.", "meaning_zh": "拥塞；交通堵塞（以太网必背：congestion control 拥塞控制）"}, {"word": "digest", "pos": "v.", "meaning_zh": "消化、吸收（同源词根 gest：di- 分开 + gest 搬运）"}, {"word": "suggest", "pos": "v.", "meaning_zh": "建议、提议（sub- 从下往上 + gest 带出）"}, {"word": "gesture", "pos": "n.", "meaning_zh": "手势、姿态（gest 携带/表达动作）"}], "nuance_compare": "基础词 busy 或 full 只能说“忙/满了”；congested 精准表达“因为流量过大堆挤在一起导致的阻塞感”，在网络协议、DMA 总线和交通场景里比 busy 专业地道得多。", "panel_numbers": [1], "extra_examples": [{"en": "When the shared AXI fabric gets congested, video frames need higher priority than background DMA copies.", "zh": "当共享 AXI 总线拥塞时，视频帧需要比后台 DMA 拷贝更高的优先级。", "context": "work"}, {"en": "The highway gets heavily congested every Friday evening, so we waited until after dinner to drive over.", "zh": "每周五傍晚高速都堵得水泄不通，所以我们吃完晚饭才开车过去。", "context": "life"}]}, "w_bottleneck": {"_type": "word", "id": "w_bottleneck", "term": "bottleneck", "phonetic": "/ˈbɒt.əl.nek/", "pos": "n./v.", "cefr": "B2", "is_review": false, "meaning_zh": "瓶颈；卡脖子环节；限制整体速度的窄口", "meaning_en": "A narrow point in a pipeline, bus, or workflow that slows down overall throughput or progress.", "roots": [{"part": "bottle", "meaning": "Old French boteille < Late Latin butticula: small vessel（瓶子）"}, {"part": "neck", "meaning": "Old English hnecca: neck（细窄的瓶颈/脖子）"}], "etymology": "19 世纪末从物理意象“细长的瓶子脖子”引申为工程与管理术语：瓶身再宽大，水流倒出速度依然被最细的瓶颈（bottle + neck）死死卡住。在芯片架构分析、带宽调优、回归排队乃至项目管理里都是超高频高频词。", "memory_hook": "倒水时水流再猛，到了细瓶口（bottle + neck）也只能排长队——芯片里吞吐卡壳的那个模块，就是 performance bottleneck！", "derivatives": [{"word": "bottlenecked", "pos": "adj.", "meaning_zh": "遭遇瓶颈受阻的"}, {"word": "chokepoint", "pos": "n.", "meaning_zh": "咽喉卡点（近义工程词）"}, {"word": "throughput", "pos": "n.", "meaning_zh": "吞吐量（常与 bottleneck 成对出现）"}], "nuance_compare": "比起笼统的 slow part 或 problem，bottleneck 一语道破“全局效率卡在某一个局部窄口上”，常搭配动词 hit / create / clear / remove a bottleneck。", "panel_numbers": [3, 7], "extra_examples": [{"en": "Profiling showed that the memory arbiter—not the Ethernet MAC—was our main bandwidth bottleneck.", "zh": "性能分析显示，我们主要的带宽瓶颈在于内存仲裁器，而不是以太网 MAC。", "context": "work"}, {"en": "Getting our toddler's shoes on is always the biggest morning bottleneck before heading to the park.", "zh": "给三岁儿子穿鞋永远是早上出门逛公园前最大的卡脖子瓶颈。", "context": "life"}]}, "w_backfire": {"_type": "word", "id": "w_backfire", "term": "backfire", "phonetic": "/ˌbækˈfaɪər/", "pos": "v.", "cefr": "B2", "is_review": false, "meaning_zh": "适得其反；弄巧成拙；产生反效果", "meaning_en": "To have the exact opposite effect of what was intended, often creating an embarrassing or comical problem.", "roots": [{"part": "back", "meaning": "Old English bæc: backward, in reverse（向后、反向）"}, {"part": "fire", "meaning": "Old English fȳr: fire, ignition（点火、喷火）"}], "etymology": "原为 19 世纪末的机械与军工术语，指内燃机排气管或火炮点火异常“向后回火”烧到自己；20 世纪初幽默地引申为“本想帮个大忙的聪明计划反而适得其反、帮了倒忙”。", "memory_hook": "以太网流控本来是好心防拥堵，结果一开枪“向后回火（back + fire）”把两个端口客客气气堵成死锁——这就是 backfire！", "derivatives": [{"word": "misfire", "pos": "v.", "meaning_zh": "哑火；未达到预期效果（mis- 错 + fire 点火）"}, {"word": "backlash", "pos": "n.", "meaning_zh": "强烈反弹（back 向后 + lash 抽打）"}, {"word": "firepower", "pos": "n.", "meaning_zh": "火力；实力"}], "nuance_compare": "国内学习者常费劲地说 *have the opposite effect* 或 *make things worse*；地道口语和复盘会上只需一个清脆的动词：That quick tweak completely backfired!（那个临时改动完全适得其反了！）", "panel_numbers": [4], "extra_examples": [{"en": "Turning on full waveform dumping for all 500 tests backfired and filled up our shared disk in ten minutes.", "zh": "给全部 500 条用例都开了全波形导出，结果适得其反，十分钟就把共享磁盘塞爆了。", "context": "work"}, {"en": "Hiding the extra cookies on the top shelf backfired when our British Shorthair cat jumped up and knocked the jar down.", "zh": "把多余的饼干藏到最上层柜子结果适得其反，咱家英短蓝白猫一跃而上把罐子碰翻了。", "context": "life"}]}, "w_trigger": {"_type": "word", "id": "w_trigger", "term": "trigger", "phonetic": "/ˈtrɪɡ.ər/", "pos": "v./n.", "cefr": "B2", "is_review": false, "meaning_zh": "触发；引发；（硬件/波形）触发条件、触发器；扳机", "meaning_en": "To set off or activate an event, hardware mechanism, assertion, or chain reaction immediately.", "roots": [{"part": "trekker / trigger", "meaning": "Dutch trekker: puller, trigger（扣动器、扳机，源自中古荷兰语 trecken 拉动，与英语 trek 同源）"}], "etymology": "17 世纪借自荷兰语 trekker（拉动器、枪械扳机，源自 trecken 拉，与英语 trek 跋涉同源）。从“轻轻一扣扳机瞬间击发”，演变为芯片工程里无处不在的核心动词：波形抓触发条件（trigger condition）、拉起断言（trigger an assertion）、触发中断（trigger an interrupt）或触发流控暂停！", "memory_hook": "手指一扣“扳机（trigger）”，啪地立刻触发连锁反应——硬件里触发中断、触发暂停帧、触发断言全用 trigger！", "derivatives": [{"word": "retrigger", "pos": "v.", "meaning_zh": "重新触发（芯片定时器和看门狗超常用！）"}, {"word": "triggered", "pos": "adj.", "meaning_zh": "被触发的（如 edge-triggered 边沿触发！）"}, {"word": "triggering", "pos": "adj.", "meaning_zh": "引发性的、触发的"}], "nuance_compare": "相比宽泛的 cause（导致）或 start（开始），trigger 极具瞬时感和精准度，强调“满足特定条件瞬间引爆后续动作”，芯片 Spec 里 edge-triggered（边沿触发）和 level-triggered（电平触发）更是天天见。", "panel_numbers": [4, 5], "extra_examples": [{"en": "Let's check which register write actually triggers the DMA channel reset.", "zh": "咱们查一下到底是哪一次寄存器写入真正触发了 DMA 通道复位。", "context": "work"}, {"en": "Even the faint sound of a snack bag opening instantly triggers our cat to sprint into the kitchen.", "zh": "哪怕撕零食袋的动静再小，也能瞬间触发咱家猫一路冲进厨房。", "context": "life"}]}, "w_verify": {"_type": "word", "id": "w_verify", "term": "verify", "phonetic": "/ˈver.ɪ.faɪ/", "pos": "v.", "cefr": "B2", "is_review": false, "meaning_zh": "验证；核实；证实无误（IC 验证工程师本命动词！）", "meaning_en": "To confirm through systematic testing, waveforms, or evidence that a design, fix, or claim is true and works as specified.", "roots": [{"part": "ver", "meaning": "Latin verus: true（真实的，与 very、verdict 同源）"}, {"part": "-ify", "meaning": "Latin facere: to make（使成为、化为）"}], "etymology": "源自拉丁语 verificare（证明为真），由词根 ver（真实）+ -ify（使成为）组合而成。它正是你职业头衔 Digital IC Frontend Verification Engineer 的词根来源！同源词 verdict（ver 真 + dict 说 = 裁决/定论）也极其好用。", "memory_hook": "你的本命动词：ver（真）+ ify（使之成立）= 用测试和波形“证伪存真”，确保芯片流片前每一条行为都 100% 真实可靠！", "derivatives": [{"word": "verification", "pos": "n.", "meaning_zh": "验证（如 frontend verification 前端验证）"}, {"word": "verifiable", "pos": "adj.", "meaning_zh": "可验证的；可核实的"}, {"word": "verdict", "pos": "n.", "meaning_zh": "裁决；最终结论（ver 真 + dict 说）"}, {"word": "unverified", "pos": "adj.", "meaning_zh": "未经验证核实的"}], "nuance_compare": "基础词 check 偏向随手“看一眼/查一下”；verify 强调“对照 Spec 或测试基准严谨验证通过”，发邮件汇报时说 I've verified the fix across all corner cases 瞬间拉满专业感。", "panel_numbers": [6, 7], "extra_examples": [{"en": "We still need to verify the Ethernet pause-frame fix with random packet sizes before sign-off.", "zh": "签核之前，我们还需要用随机包长再验证一遍以太网暂停帧的修复。", "context": "work"}, {"en": "Let me verify the park opening hours online before we pack the stroller and snacks.", "zh": "收拾婴儿车和零食之前，我先上网核实一下公园的开放时间。", "context": "life"}]}, "w_culprit": {"_type": "word", "id": "w_culprit", "term": "culprit", "phonetic": "/ˈkʌl.prɪt/", "pos": "n.", "cefr": "C1", "is_review": true, "meaning_zh": "罪魁祸首；（故障、Bug 或麻烦的）元凶", "meaning_en": "The root cause, person, or specific signal responsible for a bug, failure, or mischievous mess.", "roots": [{"part": "culp", "meaning": "Latin culpa: fault, blame, guilt（过错、罪责）"}], "etymology": "源自 17 世纪英格兰法庭法语速记，词根为拉丁语 culpa（过错、责任，与 culpable 有责的、exculpate 开脱同源）。在硅谷与跨国硬件团队里，揪出 Bug 根因时最常脱口而出的一句话就是 'Found the culprit!'。", "memory_hook": "【SRS 复习打卡】Day 1 揪出 DMA 自循环指针元凶，今天再揪出以太网过低暂停阈值元凶——以后每次破案脱口而出 'Found the culprit!'！", "derivatives": [{"word": "culpable", "pos": "adj.", "meaning_zh": "应受责备的；有过的"}, {"word": "exculpate", "pos": "v.", "meaning_zh": "开脱罪责；洗清嫌疑（ex- 去除 + culp 罪责）"}, {"word": "mea culpa", "pos": "phr.", "meaning_zh": "我的错、我认锅（拉丁语常用职场自嘲表达）"}], "nuance_compare": "比干巴巴的 reason 或 cause 生动十倍，像侦探破案一样自带戏剧张力，特别适合日常站会和 Bug 复盘。", "panel_numbers": [5], "extra_examples": [{"en": "After checking three waveforms, a missing clock-domain synchronizer turned out to be the real culprit.", "zh": "看了三份波形之后，原来少加了一级跨时钟域同步器才是真正的元凶。", "context": "work"}, {"en": "The muddy paw prints on the play mat quickly pointed to our blue-and-white cat as the culprit.", "zh": "爬行垫上的小泥爪印一秒锁定了咱家蓝白猫就是作案元凶。", "context": "life"}]}, "p_back_to_back": {"_type": "phrase", "id": "p_back_to_back", "term": "back-to-back", "is_review": false, "meaning_zh": "背靠背的；无缝连续的（IC 行业地道表达：背靠背发包/背靠背突发传输）", "literal_vs_idiomatic": "字面是“背贴着背”（中间不留缝隙）。在国内 IC 验证团队里，它就是每天挂在嘴边的“背靠背（发包/突发/读写）”——上一帧或上一笔传输刚结束，下一个时钟周期立刻紧跟下一笔，零空闲周期；在日常职场里也超常用于 back-to-back meetings（无缝连轴转的会议）。", "etymology_or_origin": "17 世纪原指两人背靠背站立互相防御，19 世纪末演变为形容两件事或两笔数据紧挨着无缝连续发生，是芯片验证压力测试里的头号行业习语之一。", "memory_hook": "以后英文站会想说“跑个背靠背连续发包压测”，直接丝滑脱口而出：'Let's send back-to-back Ethernet frames!'", "register": "workplace / IC industry idiom", "synonyms_or_variants": ["consecutive（连续的，偏书面）", "burst-to-burst（突发紧接突发）", "zero-bubble traffic（零气泡满载流量）"], "panel_numbers": [1, 5], "extra_examples": [{"en": "The DMA bug only shows up when we issue back-to-back write bursts with zero idle cycles.", "zh": "这个 DMA Bug 只有在零空闲周期连续发背靠背写突发时才会暴露出来。", "context": "work"}, {"en": "I had three back-to-back reviews this morning, so I barely had time to finish my coffee.", "zh": "我今天早上连轴转开了三场评审会，咖啡都没顾上喝完。", "context": "work"}]}, "p_hold_off_on": {"_type": "phrase", "id": "p_hold_off_on", "term": "hold off on", "is_review": false, "meaning_zh": "先暂缓；先别急着（合代码、冻结分支或做某决定）", "literal_vs_idiomatic": "字面是“先伸手挡住、推迟某事”，在英语职场里是非常礼貌、克制且高频的建议表达——提醒团队“先按兵不动，等查明情况再继续”。", "etymology_or_origin": "由短语动词 hold off（推迟、暂缓）搭配介词 on（针对某项行动）固定而成；重点牢记介词 on 后面接名词或动名词（hold off on merging / hold off on the release）。", "memory_hook": "发现回归爆红时，千万别生硬喊 'Stop merging!'——温和又专业地说 'Let's hold off on merging until we verify the fix!'", "register": "workplace / spoken", "synonyms_or_variants": ["pause for now（先暂停一下）", "put on hold（暂时搁置）", "wait on（先等等再做）"], "panel_numbers": [3, 8], "extra_examples": [{"en": "Could we hold off on freezing the Video RTL until tonight's corner-case regression finishes?", "zh": "咱们能不能先暂缓冻结视频模块 RTL，等今晚的边界回归跑完再说？", "context": "work"}, {"en": "Let's hold off on buying more toy dinosaurs until we clear a corner of the bookshelf.", "zh": "在腾出书架一角之前，咱们先暂缓再买新恐龙玩具吧。", "context": "life"}]}, "p_green_across_the_board": {"_type": "phrase", "id": "p_green_across_the_board", "term": "green across the board", "is_review": false, "meaning_zh": "全线飘绿；所有回归测试用例全线通过！（IC 验证行业地道欢呼语）", "literal_vs_idiomatic": "across the board 字面是“横跨整张板子/记分牌”，意思是“全部、无一例外”。在芯片验证和持续集成看板里，通过（PASS）是绿色，失败（FAIL）是红色，合起来 green across the board 正好精准对应国内验证工程师最爱欢呼的“全线飘绿”！", "etymology_or_origin": "across the board 源自 19 世纪末赛马场投注板（betting board）上覆盖所有名次的“通押”术语，后泛指“全面地、无一例外”；在现代半导体验证与 CI 文化中自然长出了 green across the board 这个超有成就感的地道短语。", "memory_hook": "早上打开回归仪表盘，满屏绿灯零红字——在群里帅气发一句 'Regression is green across the board!' 瞬间拉满仪式感！", "register": "workplace / IC industry idiom", "synonyms_or_variants": ["100% pass rate（100% 通过率）", "all green（全绿）", "clean regression（干净全过的回归）"], "panel_numbers": [7], "extra_examples": [{"en": "After fixing the Ethernet threshold, overnight regression came back green across the board!", "zh": "修完以太网阈值之后，夜间回归今早全线飘绿！", "context": "work"}, {"en": "My wife's advisor gave green lights across the board on her final dissertation chapters.", "zh": "老婆导师对她毕业论文的最后几章全线亮绿灯通过了。", "context": "life"}]}, "p_lock_up": {"_type": "phrase", "id": "p_lock_up", "term": "lock up", "is_review": true, "meaning_zh": "（硬件/总线/端口/系统）彻底死锁、卡死不动（IC 行业地道表达）", "literal_vs_idiomatic": "字面是“锁死”，在数字 IC 验证和硬件调试中专指国内工程师天天挂嘴边的“卡死了 / 挂死 / 死锁不动了”（如 the Ethernet link locked up / the DMA channel locks up）。", "etymology_or_origin": "由 lock（锁）+ up（彻底地）构成，早年形容机械齿轮彻底卡死抱死，如今广泛用于芯片状态机、总线握手和电脑系统彻底卡死无响应。", "memory_hook": "【SRS 复习打卡 · 行业地道词】记住和中文“卡死/死锁”的秒级映射：不需要每次都说正式词 deadlock，口语汇报直接说 'Both ports locked up!' 超级地道！", "register": "workplace / IC industry idiom", "synonyms_or_variants": ["hang（挂死、无响应）", "deadlock（死锁，偏正式名词/动词）", "freeze up（冻结卡住）"], "panel_numbers": [2, 6], "extra_examples": [{"en": "Without a timeout guard, a dropped handshake response can cause the entire bus to lock up.", "zh": "如果没有超时保护，丢掉一个握手响应就可能导致整条总线死锁卡死。", "context": "work"}, {"en": "My old laptop used to lock up whenever I opened too many waveform windows at once.", "zh": "我以前那台旧电脑只要一次开太多波形窗口就会直接卡死。", "context": "work"}]}, "s_the_last_thing_we_need": {"_type": "pattern", "id": "s_the_last_thing_we_need", "pattern": "The last thing we need right now is ...", "is_review": false, "function_zh": "眼下咱们最不需要/最不想碰到的就是……（带一点幽默感与紧迫感的风险提醒神句！）", "structure_breakdown": "主语 The last thing (that) we need right now（字面“最排在末尾才想要的东西”= 最不想要的东西！）+ 系动词 is + 名词短语 / 动名词（点出最怕发生的状况）。", "usage_notes": "在流片冲刺、分支冻结或紧急排错时超级实用！比起干巴巴地说 'We don't want a deadlock'，这句自带老练工程师的沉稳与冷幽默，瞬间让同事 get 到轻重缓急。", "common_pitfalls_zh": "① 别漏掉定冠词 The（必须说 The last thing，不是 *Last thing*）；② 注意中文直译陷阱——千万别按字面理解为“最后一件要做的事”，在英语里 the last thing I want / need 固定表示“我最不想碰到/最不需要的事”！", "panel_numbers": [2, 8], "extra_examples": [{"en": "The last thing we need right now is an untested RTL tweak one hour before tape-out sign-off.", "zh": "流片签核前一小时，咱们眼下最不想碰到的就是未经测试的 RTL 临时改动。", "context": "work"}, {"en": "The last thing we need right now is a loud toy siren five minutes after the baby fell asleep!", "zh": "娃刚睡着五分钟，咱们眼下最不想听见的就是响亮的玩具警笛声！", "context": "life"}]}, "s_would_it_make_sense": {"_type": "pattern", "id": "s_would_it_make_sense", "pattern": "Would it make sense to ... before ...?", "is_review": false, "function_zh": "在……之前，先……是不是更合理/更稳妥？（高情商跨团队协作提议黄金问句！）", "structure_breakdown": "委婉情态疑问句 Would it make sense + to 动词原形（你想提议的稳妥动作）+ before + 时间节点/从句（目标里程碑或后续动作）？", "usage_notes": "在 RTL-vs-DV 对齐、测试计划评审和向 Lead/PM 提建议时简直是情商天花板！它不带命令口吻，而是邀请对方一起从工程逻辑判断“这么做合不合理”，极容易赢得团队一致赞同。", "common_pitfalls_zh": "① 切记用不定式 to + 动词原形（Would it make sense to verify...），不要错用 V-ing（❌ *Would it make sense verifying...*）；② 避免生硬中式表达 *Is it reasonable that we do...*，地道职场永远首选 Would it make sense to ...?", "panel_numbers": [6], "extra_examples": [{"en": "Would it make sense to add a quick coverage assertion before we close this bug ticket?", "zh": "在关掉这张 Bug 单之前，顺手补一条覆盖率断言是不是更稳妥？", "context": "work"}, {"en": "Would it make sense to grab groceries before picking up our son from Grandma's?", "zh": "在去奶奶家接儿子之前，先顺路把菜买了是不是更合理？", "context": "life"}]}}}</script>
+  <script>
+    (function () {
+      const data = JSON.parse(document.getElementById("lesson-data").textContent || "{}");
+      const targets = data.targets || {};
+      const totalPanels = Number(data.panel_count || 0);
+      let currentPanel = 0;
+
+      function esc(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      // Tabs
+      const tabBtns = document.querySelectorAll(".tab-btn");
+      const tabPanels = document.querySelectorAll(".tab-panel");
+      const comicControls = document.getElementById("comic-controls");
+      tabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetTab = btn.dataset.tab;
+          tabBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+          tabPanels.forEach((p) => p.classList.toggle("is-active", p.id === "tab-" + targetTab));
+          comicControls.style.display = targetTab === "comic" ? "flex" : "none";
+        });
+      });
+
+      // Reading mode toggle (Scroll vs Flip)
+      const btnScroll = document.getElementById("btn-mode-scroll");
+      const btnFlip = document.getElementById("btn-mode-flip");
+      const panelCards = document.querySelectorAll(".panel-card");
+      const flipCounter = document.getElementById("flip-counter");
+
+      function showPanel(idx) {
+        if (!totalPanels) return;
+        currentPanel = Math.max(0, Math.min(totalPanels - 1, idx));
+        panelCards.forEach((card, i) => card.classList.toggle("is-active-page", i === currentPanel));
+        flipCounter.textContent = "Panel " + (currentPanel + 1) + " / " + totalPanels;
+      }
+
+      btnScroll.addEventListener("click", () => {
+        document.body.classList.remove("mode-flip");
+        btnScroll.classList.add("is-active");
+        btnFlip.classList.remove("is-active");
+      });
+      btnFlip.addEventListener("click", () => {
+        document.body.classList.add("mode-flip");
+        btnFlip.classList.add("is-active");
+        btnScroll.classList.remove("is-active");
+        showPanel(currentPanel);
+      });
+      document.getElementById("btn-prev-panel").addEventListener("click", () => showPanel(currentPanel - 1));
+      document.getElementById("btn-next-panel").addEventListener("click", () => showPanel(currentPanel + 1));
+
+      // Hide/Show Chinese toggle
+      const btnZh = document.getElementById("btn-toggle-zh");
+      btnZh.addEventListener("click", () => {
+        const hidden = document.body.classList.toggle("hide-zh");
+        btnZh.textContent = hidden ? "显示中文" : "隐藏中文";
+        btnZh.classList.toggle("is-active", hidden);
+      });
+
+      // Study Popover Modal
+      const modal = document.getElementById("study-modal");
+      const modalTitle = document.getElementById("modal-title");
+      const modalSub = document.getElementById("modal-sub");
+      const modalBody = document.getElementById("modal-body");
+
+      function openStudyModal(tid) {
+        const item = targets[tid];
+        if (!item) return;
+        const kind = item._type;
+        modalTitle.textContent = kind === "pattern" ? item.pattern : item.term;
+        if (kind === "word") {
+          modalSub.textContent = [item.phonetic, item.pos, item.cefr, item.is_review ? "SRS Review" : ""].filter(Boolean).join(" · ");
+        } else if (kind === "phrase") {
+          modalSub.textContent = ["Phrase", item.register, item.is_review ? "SRS Review" : ""].filter(Boolean).join(" · ");
+        } else {
+          modalSub.textContent = ["Sentence Pattern", item.is_review ? "SRS Review" : ""].filter(Boolean).join(" · ");
+        }
+
+        let htmlParts = [];
+        if (kind === "word") {
+          htmlParts.push('<p class="meaning-main"><strong>' + esc(item.meaning_zh) + '</strong> — <span class="meaning-en">' + esc(item.meaning_en) + "</span></p>");
+          if (Array.isArray(item.roots) && item.roots.length) {
+            const rows = item.roots.map((r) => "<tr><td><code>" + esc(r.part) + "</code></td><td>" + esc(r.meaning) + "</td></tr>").join("");
+            htmlParts.push('<h4>🌱 词根词缀</h4><table class="mini-table"><tbody>' + rows + "</tbody></table>");
+          }
+          if (item.etymology) htmlParts.push('<p class="note-line"><strong>📖 词源故事:</strong> ' + esc(item.etymology) + "</p>");
+          if (item.memory_hook) htmlParts.push('<div class="callout callout-hook"><strong>💡 记忆钩子:</strong> ' + esc(item.memory_hook) + "</div>");
+          if (Array.isArray(item.derivatives) && item.derivatives.length) {
+            const rows = item.derivatives.map((d) => "<tr><td><strong>" + esc(d.word) + "</strong></td><td><code>" + esc(d.pos) + "</code></td><td>" + esc(d.meaning_zh) + "</td></tr>").join("");
+            htmlParts.push('<h4>🌿 同源派生词</h4><table class="mini-table"><tbody>' + rows + "</tbody></table>");
+          }
+          if (item.nuance_compare) htmlParts.push('<p class="note-line"><strong>⚖️ 近义辨析:</strong> ' + esc(item.nuance_compare) + "</p>");
+        } else if (kind === "phrase") {
+          htmlParts.push('<p class="meaning-main"><strong>' + esc(item.meaning_zh) + "</strong></p>");
+          if (item.literal_vs_idiomatic) htmlParts.push('<p class="note-line"><strong>🔍 字面 vs. 地道:</strong> ' + esc(item.literal_vs_idiomatic) + "</p>");
+          if (item.etymology_or_origin) htmlParts.push('<p class="note-line"><strong>📜 来源典故:</strong> ' + esc(item.etymology_or_origin) + "</p>");
+          if (item.memory_hook) htmlParts.push('<div class="callout callout-hook"><strong>💡 记忆钩子:</strong> ' + esc(item.memory_hook) + "</div>");
+          if (Array.isArray(item.synonyms_or_variants) && item.synonyms_or_variants.length) {
+            htmlParts.push('<p class="note-line"><strong>近义替换:</strong> ' + item.synonyms_or_variants.map((v) => '<span class="chip-muted">' + esc(v) + "</span>").join(" ") + "</p>");
+          }
+        } else {
+          htmlParts.push('<p class="meaning-main"><strong>' + esc(item.function_zh) + "</strong></p>");
+          if (item.structure_breakdown) htmlParts.push('<p class="note-line"><strong>🧩 结构拆解:</strong> ' + esc(item.structure_breakdown) + "</p>");
+          if (item.usage_notes) htmlParts.push('<p class="note-line"><strong>🎯 使用要点:</strong> ' + esc(item.usage_notes) + "</p>");
+          if (item.common_pitfalls_zh) htmlParts.push('<div class="callout callout-pitfall"><strong>⚠️ 中式英语避坑:</strong> ' + esc(item.common_pitfalls_zh) + "</div>");
+        }
+        if (Array.isArray(item.extra_examples) && item.extra_examples.length) {
+          const exs = item.extra_examples.map((ex) => '<li><span class="ctx-tag">' + esc(ex.context) + "</span> " + esc(ex.en) + '<div class="ex-zh">' + esc(ex.zh) + "</div></li>").join("");
+          htmlParts.push('<h4>💬 拓展例句</h4><ul class="ex-list">' + exs + "</ul>");
+        }
+        modalBody.innerHTML = htmlParts.join("");
+        modal.classList.add("is-open");
+      }
+
+      function closeModal() { modal.classList.remove("is-open"); }
+      document.getElementById("modal-close").addEventListener("click", closeModal);
+      modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+      document.addEventListener("click", (e) => {
+        const trigger = e.target.closest("[data-tid]");
+        if (trigger && !trigger.closest("#item-ratings-list")) {
+          openStudyModal(trigger.dataset.tid);
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") { closeModal(); return; }
+        const tag = (document.activeElement && document.activeElement.tagName || "").toLowerCase();
+        if (tag === "input" || tag === "textarea" || modal.classList.contains("is-open")) return;
+        if (document.body.classList.contains("mode-flip")) {
+          if (e.key === "ArrowLeft") showPanel(currentPanel - 1);
+          if (e.key === "ArrowRight") showPanel(currentPanel + 1);
+        }
+      });
+
+      // Quick Check-in Natural-Language Composer
+      let selectedDiff = "刚好";
+      let selectedStars = 5;
+      const previewEl = document.getElementById("checkin-preview");
+      const practiceEl = document.getElementById("practice-input");
+      const personaNoteEl = document.getElementById("persona-note-input");
+
+      function updateCheckinMessage() {
+        const groups = { "已掌握": [], "模糊": [], "不熟": [] };
+        document.querySelectorAll("#item-ratings-list .rate-row").forEach((row) => {
+          const active = row.querySelector(".chip-btn.is-selected");
+          const status = active ? active.dataset.status : "熟";
+          if (groups[status]) groups[status].push(row.dataset.term);
+        });
+        const parts = [
+          "【" + (data.date || "今日") + " 英语漫画打卡】今天难度" + selectedDiff + "，趣味度打 " + selectedStars + "/5 星！"
+        ];
+        if (groups["已掌握"].length) parts.push("已掌握：" + groups["已掌握"].join("、") + "；");
+        if (groups["模糊"].length) parts.push("有点模糊（明天多复现）：" + groups["模糊"].join("、") + "；");
+        if (groups["不熟"].length) parts.push("还不熟：" + groups["不熟"].join("、") + "；");
+        if (!groups["模糊"].length && !groups["不熟"].length) parts.push("今天词句基本都消化啦！");
+        else parts.push("其余词句都熟悉。");
+        const sentence = (practiceEl.value || "").trim();
+        if (sentence) parts.push("今日造句：" + sentence);
+        const note = (personaNoteEl.value || "").trim();
+        if (note) parts.push("顺便说一句：" + note);
+        previewEl.textContent = parts.join(" ");
+      }
+
+      document.querySelectorAll("#diff-chips .chip-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#diff-chips .chip-btn").forEach((b) => b.classList.remove("is-selected"));
+          btn.classList.add("is-selected");
+          selectedDiff = btn.dataset.diff;
+          updateCheckinMessage();
+        });
+      });
+      document.querySelectorAll("#enjoy-stars .star-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedStars = Number(btn.dataset.star || 5);
+          document.querySelectorAll("#enjoy-stars .star-btn").forEach((b) => {
+            b.classList.toggle("is-lit", Number(b.dataset.star) <= selectedStars);
+          });
+          updateCheckinMessage();
+        });
+      });
+      document.querySelectorAll("#item-ratings-list .rate-row").forEach((row) => {
+        row.querySelectorAll(".chip-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            row.querySelectorAll(".chip-btn").forEach((b) => b.classList.remove("is-selected"));
+            btn.classList.add("is-selected");
+            updateCheckinMessage();
+          });
+        });
+      });
+      practiceEl.addEventListener("input", updateCheckinMessage);
+      personaNoteEl.addEventListener("input", updateCheckinMessage);
+      updateCheckinMessage();
+
+      const toast = document.getElementById("copy-toast");
+      document.getElementById("btn-copy-checkin").addEventListener("click", async () => {
+        const msg = previewEl.textContent || "";
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(msg);
+          } else {
+            throw new Error("fallback");
+          }
+        } catch (_err) {
+          const ta = document.createElement("textarea");
+          ta.value = msg;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+        toast.textContent = "已复制！直接粘贴到 Antigravity 对话即可打卡";
+        setTimeout(() => { toast.textContent = ""; }, 3000);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,801 @@
+{
+  "schema_version": "1.0.0",
+  "lesson_id": "lesson-2026-12-23",
+  "date": "2026-12-23",
+  "title_en": "The Polite Ethernet Traffic Jam",
+  "title_zh": "以太网流控“您先请”礼貌大堵车",
+  "category": "work",
+  "domains": [
+    "Ethernet"
+  ],
+  "difficulty_cefr": "B2",
+  "tone_tags": [
+    "humorous",
+    "lively",
+    "slightly_exaggerated",
+    "uplifting"
+  ],
+  "art_style": "Studio Ghibli",
+  "cast": [
+    "protagonist",
+    "rtl_colleague",
+    "dv_lead",
+    "eth_phantom"
+  ],
+  "scenario_summary_zh": "周三上午 10:00，主角与 RTL 搭档趁分支冻结前给以太网流控跑一轮背靠背（back-to-back）压力测试，结果不到三秒双向吞吐量直接掉零彻底卡死（lock up）！波形背后，两只带着折纸纸飞机翅膀的电蓝色以太网小精灵（eth_phantom）正对着彼此不停鞠躬“您先请——不，您先请”，把满天发光信封堵成史上最客气的大堵车。在验证 Lead 建议暂缓合入后，三人一眼锁定暂停水位阈值设太低的元凶（culprit），调高阈值并跑通双向压测，全线飘绿（green across the board）开心干饭去！",
+  "panels": [
+    {
+      "panel_number": 1,
+      "image_file": "images/panel_01.png",
+      "scene_description_en": "Bright sunlit Wednesday morning in the cozy IC verification studio. Protagonist launches a high-speed Ethernet stress test at his dual-monitor desk (tiny green plush dinosaur perched atop the left monitor) while RTL colleague leans over with a confident cheerful grin holding a mug.",
+      "image_prompt": "Studio Ghibli hand-drawn 2D anime film still, warm hand-painted watercolor and opaque gouache background, soft cel-shaded characters with fine sepia-ink outlines. Establishing medium-wide shot inside a cozy sunlit digital IC verification studio on a bright Wednesday morning with crisp golden sunbeams pouring through tall windows and leafy potted plants on the sill. Seated happily at a lived-in wooden desk with dual widescreen monitors showing bright abstract glowing electric-blue streaming pulse lines (strictly zero text), a mechanical keyboard, and a tiny cute green plush toy dinosaur perched on top of the left monitor is the youthful 30-year-old Chinese male IC verification engineer from the reference cast sheet (character #3): NO glasses at all, clear bright dark eyes, soft tousled dark-brown hair with airy bangs, cheerful upbeat grin, dressed in his open relaxed light olive-beige cotton overshirt over a clean white crewneck tee and relaxed tapered navy trousers, tapping the enter key to launch a simulation. Leaning cheerfully beside his desk holding a ceramic coffee mug with a mischievous confident smile is the fixed 29-year-old Chinese male RTL designer from the reference cast sheet (character #2): neat slightly spiky short black hair, navy-and-white striped polo shirt with a dark lightweight headset resting around his neck, khaki pants. Maintain exact faces, NO glasses on protagonist, hairstyles, outfits, studio warmth, and Studio Ghibli watercolor style from the reference cast sheet. Strictly no text, no speech bubbles, no captions, no letters, no numbers, no logos, no watermarks.",
+      "narration_en": "Wednesday, 10:00 AM. Time to stress-test the new Ethernet flow control before the afternoon freeze.",
+      "narration_zh": "周三上午 10:00。趁下午冻结分支前，先给新的以太网流控逻辑来一轮压力测试。",
+      "dialogues": [
+        {
+          "speaker": "protagonist",
+          "en": "Sending back-to-back Ethernet frames on both ports now—let's see how the new flow control handles full speed!",
+          "zh": "现在往两个端口发背靠背连续以太网帧——看看这套新流控在满速下表现怎么样！",
+          "target_ids": [
+            "p_back_to_back"
+          ]
+        },
+        {
+          "speaker": "rtl_colleague",
+          "en": "No worries! As soon as a buffer gets congested, the pause frames will politely slow things down.",
+          "zh": "放心！只要缓冲区一开始拥塞，流控暂停帧就会客客气气地把速率降下来。",
+          "target_ids": [
+            "w_congested"
+          ]
+        }
+      ]
+    },
+    {
+      "panel_number": 2,
+      "image_file": "images/panel_02.png",
+      "scene_description_en": "Expressive medium close-up reaction shot as both monitors suddenly flatline into dead-still amber-and-blue horizontal lines with zero packet activity, leaving both engineers blinking in comic disbelief.",
+      "image_prompt": "Studio Ghibli hand-drawn 2D anime film still, warm hand-painted watercolor and opaque gouache background, soft cel-shaded characters with fine sepia-ink outlines. Expressive medium close-up reaction shot at the same cozy sunlit IC verification desk from the reference panel (tiny green plush dinosaur perched atop the left monitor). Both widescreen monitors cast a warm amber-blue glow onto their faces, displaying completely flat motionless horizontal signal lines with glowing amber warning pulses (pure abstract lines only, strictly zero text or numbers). On the left, the youthful 30-year-old protagonist (NO glasses, soft tousled dark-brown hair, open light olive-beige cotton overshirt over clean white tee) leans forward squinting at the screen with wide surprised eyes and raised eyebrows; beside him on the right, the lively 29-year-old RTL designer (spiky short black hair, navy-and-white striped polo, dark headset around neck) freezes mid-sip with his coffee mug halfway to his mouth in hilarious startled disbelief. Maintain exact faces, NO glasses on protagonist, hairstyles, outfits, desk props, and Studio Ghibli watercolor style from the reference images. Strictly no text, no speech bubbles, no captions, no letters, no numbers, no logos, no watermarks.",
+      "narration_en": "Three seconds later, packet throughput drops all the way to zero.",
+      "narration_zh": "三秒钟后，整条链路的数据包吞吐量直接掉到了零。",
+      "dialogues": [
+        {
+          "speaker": "protagonist",
+          "en": "Wait a second—both ports just stopped moving! Did our Ethernet link completely lock up?",
+          "zh": "等一下——两个端口怎么全都不动了！咱们的以太网链路彻底死锁卡死了吗？",
+          "target_ids": [
+            "p_lock_up"
+          ]
+        },
+        {
+          "speaker": "rtl_colleague",
+          "en": "Whoa, neither side is sending a single frame! The last thing we need right now is a mystery deadlock before freeze.",
+          "zh": "哇，两边连一帧都不发了！眼下冻结前咱们最不想碰到的就是个莫名其妙的死锁。",
+          "target_ids": [
+            "s_the_last_thing_we_need"
+          ]
+        }
+      ]
+    },
+    {
+      "panel_number": 3,
+      "image_file": "images/panel_03.png",
+      "scene_description_en": "DV Lead arrives calmly with his insulated coffee cup to examine the stalled waveforms with protagonist and RTL colleague, advising them to pause the branch merge until they find the bottleneck.",
+      "image_prompt": "Studio Ghibli hand-drawn 2D anime film still, warm hand-painted watercolor and opaque gouache background, soft cel-shaded characters with fine sepia-ink outlines. Crisp medium three-shot at the sunlit dual-monitor IC verification desk from the reference panel (tiny green plush dinosaur atop the left monitor, both monitors showing flat stalled abstract blue-and-amber waveform traces with zero text). Standing calmly behind the desk holding his steaming insulated coffee cup with a composed encouraging expression is the fixed 35-year-old Chinese verification lead from the reference cast sheet (character #1: tidy modern short black hair, sleek rectangular glasses, smart-casual charcoal knit vest over crisp sky-blue collared shirt, dark trousers). Seated left, the youthful 30-year-old protagonist (NO glasses, tousled dark-brown hair, open light olive-beige cotton overshirt over clean white tee, navy trousers) points intently at one highlighted stalled edge on the monitor while the 29-year-old RTL designer (spiky short black hair, navy-and-white striped polo, headset around neck) scratches the back of his head thoughtfully. Maintain exact faces, NO glasses on protagonist, hairstyles, outfits, and Studio Ghibli watercolor style from the reference images. Strictly no text, no speech bubbles, no captions, no letters, no numbers, no watermarks.",
+      "narration_en": "Good news travels fast, and frozen Ethernet simulations travel even faster.",
+      "narration_zh": "好事传得快，仿真彻底卡死的消息传得更快。",
+      "dialogues": [
+        {
+          "speaker": "dv_lead",
+          "en": "Hold on—should we hold off on merging the Ethernet branch until we see what stopped the traffic?",
+          "zh": "先等一下——在查清是什么堵死流量之前，咱们是不是先暂缓合并以太网分支？",
+          "target_ids": [
+            "p_hold_off_on"
+          ]
+        },
+        {
+          "speaker": "protagonist",
+          "en": "Definitely! Let's zoom in on the exact cycle that created this bottleneck.",
+          "zh": "必须的！咱们赶紧放大到制造这个瓶颈的那一个时钟周期看看。",
+          "target_ids": [
+            "w_bottleneck"
+          ]
+        }
+      ]
+    },
+    {
+      "panel_number": 4,
+      "image_file": "images/panel_04.png",
+      "scene_description_en": "Comedic Studio Ghibli exaggeration peak! Two whimsical electric-blue origami-winged spark sprites (eth_phantom) burst out above the monitors bowing endlessly and politely to each other while glowing blue folded letter-envelopes pile up into a hilarious floating traffic jam behind both of them.",
+      "image_prompt": "Studio Ghibli hand-drawn 2D anime film still, warm hand-painted watercolor and opaque gouache background, soft cel-shaded characters with fine sepia-ink outlines. Dynamic slight low-angle comedic fantasy shot inside the cozy sunlit IC verification studio from the reference panel (tiny green plush dinosaur perched atop the left monitor, pastel blank sticky notes on the corkboard). Bursting playfully out above the dual monitors in shimmering electric-blue spark trails are TWO whimsical electric-blue spark sprites with folded origami paper-airplane wings and luminous antennae (matching the blue origami sprite from the bottom-left of the reference cast sheet), hovering face-to-face and bowing deeply and overly politely to each other with welcoming hand gestures while towering comical traffic jams of tiny glowing folded blue letter-envelopes tied with blue threads pile up behind each sprite in midair. On the left, the youthful 30-year-old protagonist (NO glasses, tousled dark-brown hair, open light olive-beige cotton overshirt over clean white tee, navy trousers) laughs out loud in wide-eyed comedic disbelief clutching his mug; on the right, the lively 29-year-old RTL designer (navy-and-white striped polo, dark headset around neck) slaps his forehead in sudden embarrassed realization; standing behind them, the 35-year-old verification lead (sleek rectangular glasses, charcoal knit vest over sky-blue shirt, insulated cup) chuckles warmly. Maintain exact faces, NO glasses on protagonist, outfits, origami sprite design, and Studio Ghibli watercolor style from the reference images. Strictly no text, no speech bubbles, no captions, no letters, no numbers, no logos, no watermarks.",
+      "narration_en": "Inside the waveform, both ports are stuck in the world's politest traffic jam.",
+      "narration_zh": "波形背后，两个端口正在上演史上最客气的礼貌大堵车。",
+      "dialogues": [
+        {
+          "speaker": "protagonist",
+          "en": "Ha! Look at those pause frames—Port A says 'after you', Port B says 'no, after you', and our polite flow control just backfired!",
+          "zh": "哈哈！快看这些暂停帧——A 口说“您先请”，B 口说“不，您先请”，咱这礼貌流控直接适得其反了！",
+          "target_ids": [
+            "w_backfire"
+          ]
+        },
+        {
+          "speaker": "rtl_colleague",
+          "en": "Wait, I see it! Each port keeps sending a fresh pause frame that triggers the other port to pause again!",
+          "zh": "等等，我看出门道了！每个端口都在不断发新的暂停帧，反过来又触发对方继续暂停！",
+          "target_ids": [
+            "w_trigger"
+          ]
+        }
+      ]
+    },
+    {
+      "panel_number": 5,
+      "image_file": "images/panel_05.png",
+      "scene_description_en": "Sunlit studio whiteboard breakdown! Protagonist points cleanly at two colorful geometric water-tank threshold diagrams (zero text) exposing the low pause threshold culprit as RTL colleague and DV Lead nod in crisp understanding.",
+      "image_prompt": "Studio Ghibli hand-drawn 2D anime film still, warm hand-painted watercolor and opaque gouache background, soft cel-shaded characters with fine sepia-ink outlines. Crisp medium three-shot beside a sunlit glass-walled studio whiteboard covered in neat colorful geometric diagrams of two vertical rectangular buffer tanks filled with blue water levels, red horizontal threshold dashes, and looping arrows (pure geometric diagrams only, strictly zero letters or numbers). Standing center-left beside the whiteboard, the youthful 30-year-old protagonist (NO glasses, tousled dark-brown hair, open light olive-beige cotton overshirt over clean white tee, navy trousers) taps a very low red horizontal threshold line on the tank diagram with a bright eureka expression. Beside him, the lively 29-year-old RTL designer (spiky short black hair, navy-and-white striped polo, dark headset around neck, holding a dry-erase marker) leans in with wide amused eyes realizing the mistake, while the approachable 35-year-old verification lead (tidy short black hair, sleek rectangular glasses, charcoal knit vest over sky-blue collared shirt, insulated coffee tumbler) nods calmly with an approving smile. Maintain exact faces, NO glasses on protagonist, hairstyles, outfits, and Studio Ghibli watercolor style from the reference images. Strictly no text, no speech bubbles, no captions, no letters, no numbers, no watermarks.",
+      "narration_en": "One quick look at the buffer limits shows the whole loop.",
+      "narration_zh": "往缓冲区水位限制上一瞄，整个死循环瞬间原形毕露。",
+      "dialogues": [
+        {
+          "speaker": "protagonist",
+          "en": "Found the culprit! The pause limit was set way too low, so even two normal packets trigger a full pause.",
+          "zh": "找到罪魁祸首了！暂停水位设得太低，连正常来两个数据包都会直接触发全量暂停。",
+          "target_ids": [
+            "w_culprit",
+            "w_trigger"
+          ]
+        },
+        {
+          "speaker": "dv_lead",
+          "en": "That explains why back-to-back traffic turned into an instant traffic jam.",
+          "zh": "这就解释了为什么背靠背流量一上来就瞬间堵成一锅粥。",
+          "target_ids": [
+            "p_back_to_back"
+          ]
+        }
+      ]
+    },
+    {
+      "panel_number": 6,
+      "image_file": "images/panel_06.png",
+      "scene_description_en": "Upbeat whiteboard solution! RTL colleague draws a higher green pause threshold and lower release line on the tank diagram while protagonist proposes a quick two-way stress verification before merging, and a tiny electric-blue origami sprite sheepishly untangles glowing blue envelopes on the whiteboard ledge.",
+      "image_prompt": "Studio Ghibli hand-drawn 2D anime film still, warm hand-painted watercolor and opaque gouache background, soft cel-shaded characters with fine sepia-ink outlines. Upbeat medium-wide shot at the same sunlit glass-walled studio whiteboard from the reference image showing the two geometric blue buffer tank diagrams now marked with a higher bright green upper threshold line and a neat lower dashed release line (pure geometric shapes only, strictly zero text, letters, or numbers). Drawing the clean green upper line with his marker and grinning sheepishly is the lively 29-year-old RTL designer (spiky short black hair, navy-and-white striped polo, dark headset around neck, khaki pants). Next to him, the youthful 30-year-old protagonist (NO glasses, tousled dark-brown hair, open light olive-beige cotton overshirt over clean white tee, navy trousers) gestures constructively with a friendly smile toward the 35-year-old verification lead (sleek rectangular glasses, charcoal knit vest over sky-blue shirt, insulated cup), who gives a warm approving nod. Sitting playfully on the whiteboard marker tray in the foreground, one tiny electric-blue origami-winged spark sprite (matching the sprite from Panel 4) sheepishly untangles a glowing blue thread tied around two tiny folded blue paper envelopes. Maintain exact faces, NO glasses on protagonist, hairstyles, outfits, sprite design, and Studio Ghibli watercolor style from the reference images. Strictly no text, no speech bubbles, no captions, no letters, no numbers, no watermarks.",
+      "narration_en": "Raise the pause limit, add a clean release level, and the overly polite loop breaks.",
+      "narration_zh": "调高暂停水位、加上清晰的恢复水位，这场客套死循环立刻破解。",
+      "dialogues": [
+        {
+          "speaker": "rtl_colleague",
+          "en": "If I raise the pause level to 75% and release at 40%, neither port will lock up under heavy traffic.",
+          "zh": "如果我把暂停水位提到 75%、降到 40% 再恢复，重负载下两个端口都不会再死锁卡死了。",
+          "target_ids": [
+            "p_lock_up"
+          ]
+        },
+        {
+          "speaker": "protagonist",
+          "en": "Sounds solid! Would it make sense to verify a two-way stress test before we merge the branch?",
+          "zh": "听起来很稳！在合并分支之前，先验证一轮双向压力测试是不是更稳妥？",
+          "target_ids": [
+            "s_would_it_make_sense",
+            "w_verify"
+          ]
+        }
+      ]
+    },
+    {
+      "panel_number": 7,
+      "image_file": "images/panel_07.png",
+      "scene_description_en": "Triumphant full-speed rerun! Both dual monitors glow bright emerald green with smooth dense waveform streams while the two cheerful electric-blue origami sprites zip gracefully in parallel formation carrying tidy trails of glowing folded envelopes.",
+      "image_prompt": "Studio Ghibli hand-drawn 2D anime film still, warm hand-painted watercolor and opaque gouache background, soft cel-shaded characters with fine sepia-ink outlines. Energetic joyful medium shot back at the sunlit dual-monitor IC verification desk from the reference panel (tiny green plush dinosaur perched proudly atop the left monitor). Both widescreen monitors radiate a bright joyful emerald-green glow with smooth, continuous abstract wavy signal streams (strictly zero text on any screen). Flying cheerfully above the monitors in crisp tidy parallel lanes are the two whimsical electric-blue origami-winged spark sprites from Panel 4, zooming happily in opposite smooth directions while towing neat sparkling streams of glowing folded blue letter-envelopes with zero tangles. Seated at the mechanical keyboard, the youthful 30-year-old protagonist (NO glasses, tousled dark-brown hair, open light olive-beige cotton overshirt over clean white tee, navy trousers) pumps his fist with a radiant triumphant grin; beside him, the 29-year-old RTL designer (navy-and-white striped polo, headset around neck) gives an enthusiastic thumbs-up, and the 35-year-old verification lead (charcoal knit vest over sky-blue shirt, sleek rectangular glasses) smiles proudly raising his insulated tumbler. Maintain exact faces, NO glasses on protagonist, hairstyles, outfits, sprite design, and Studio Ghibli watercolor style from the reference images. Strictly no text, no speech bubbles, no captions, no letters, no numbers, no watermarks.",
+      "narration_en": "Five minutes later, ten thousand frames fly smoothly in both directions—without a single stall.",
+      "narration_zh": "五分钟后，一万个双向数据包丝滑飞驰——全程零停顿。",
+      "dialogues": [
+        {
+          "speaker": "protagonist",
+          "en": "Every single Ethernet stress case passed—we're green across the board!",
+          "zh": "每一条以太网压力用例全过了——咱们全线飘绿！",
+          "target_ids": [
+            "p_green_across_the_board"
+          ]
+        },
+        {
+          "speaker": "dv_lead",
+          "en": "Zero bottlenecks and smooth flow control—now that's how you verify an interface!",
+          "zh": "零瓶颈、流控丝滑——这才叫专业接口验证！",
+          "target_ids": [
+            "w_bottleneck",
+            "w_verify"
+          ]
+        }
+      ]
+    },
+    {
+      "panel_number": 8,
+      "image_file": "images/panel_08.png",
+      "scene_description_en": "Warm uplifting late-morning studio epilogue! Protagonist and RTL colleague share a cheerful fist-bump beside the desk as DV Lead smiles warmly ready to head out for team lunch while the monitors glow emerald green behind them.",
+      "image_prompt": "Studio Ghibli hand-drawn 2D anime film still, warm hand-painted watercolor and opaque gouache background, soft cel-shaded characters with fine sepia-ink outlines. Heartwarming sunlit late-morning medium-wide epilogue shot inside the bright cozy semiconductor engineering studio from the reference panel, filled with sparkling warm midday sunlight pouring through tall windows with leafy potted greenery on the sill and glowing dust motes. Standing happily beside the wooden desk ready for lunch, the youthful 30-year-old protagonist (NO glasses, tousled dark-brown hair, open light olive-beige cotton overshirt over clean white tee, navy trousers, cream canvas sneakers) and the lively 29-year-old RTL designer (spiky short black hair, navy-and-white striped polo, dark headset around neck, khaki pants) share an upbeat energetic fist-bump with huge relaxed grins. Standing happily beside them holding his insulated coffee cup with a warm proud smile is the approachable 35-year-old verification lead (tidy short black hair, sleek rectangular glasses, charcoal knit vest over sky-blue collared shirt, dark trousers). In the sunlit background on the wooden desk, the dual monitors glow calm emerald green (zero text) and the tiny green plush toy dinosaur sits proudly on top of the left monitor bathed in bright sunshine. Maintain exact faces, NO glasses on protagonist, hairstyles, outfits, and Studio Ghibli watercolor style from the reference images. Strictly no text, no speech bubbles, no captions, no letters, no numbers, no logos, no watermarks.",
+      "narration_en": "11:45 AM. Clean merge, happy ports, and plenty of time for a relaxed team lunch.",
+      "narration_zh": "上午 11:45。代码稳稳合入，端口丝滑畅通，还能从容去吃顿舒心的团队午饭。",
+      "dialogues": [
+        {
+          "speaker": "rtl_colleague",
+          "en": "Good thing we decided to hold off on that merge earlier—lunch is on me today!",
+          "zh": "幸亏刚才决定先暂缓合代码——今天午饭我请客！",
+          "target_ids": [
+            "p_hold_off_on"
+          ]
+        },
+        {
+          "speaker": "protagonist",
+          "en": "Deal! And the last thing we need right now is an overly polite lunch line—let's go!",
+          "zh": "一言为定！而且眼下咱们最不想碰到的就是排午饭也客气堵车——走起！",
+          "target_ids": [
+            "s_the_last_thing_we_need"
+          ]
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "w_congested",
+      "term": "congested",
+      "phonetic": "/kənˈdʒes.tɪd/",
+      "pos": "adj.",
+      "cefr": "B2",
+      "is_review": false,
+      "meaning_zh": "拥塞的；堵得水泄不通的（常用于网络/缓冲区流量拥塞、交通拥堵或鼻塞）",
+      "meaning_en": "Overcrowded or blocked with too much traffic, data packets, or people so flow slows down heavily.",
+      "roots": [
+        {
+          "part": "con-",
+          "meaning": "Latin cum: together（一起、全部）"
+        },
+        {
+          "part": "gest",
+          "meaning": "Latin gerere / gestus: to carry, heap up（搬运、堆积）"
+        },
+        {
+          "part": "-ed",
+          "meaning": "adjective suffix（形容词后缀，表处于……状态）"
+        }
+      ],
+      "etymology": "源自拉丁语 congerere（堆积到一起），由 con-（一起）+ gerere/gestus（搬运、堆叠）构成，字面意为“全堆挤在一处动弹不得”。在以太网与通信协议中，它的名词形式 congestion（拥塞，如 congestion control 拥塞控制）几乎是标配词汇；日常生活中形容早高峰堵车（congested roads）和感冒鼻塞也极其常用。",
+      "memory_hook": "联想以太网缓冲区和早高峰高架：数据信封/汽车全被“一起堆（con + gest）”在路口动弹不得，这就是 congested！",
+      "derivatives": [
+        {
+          "word": "congestion",
+          "pos": "n.",
+          "meaning_zh": "拥塞；交通堵塞（以太网必背：congestion control 拥塞控制）"
+        },
+        {
+          "word": "digest",
+          "pos": "v.",
+          "meaning_zh": "消化、吸收（同源词根 gest：di- 分开 + gest 搬运）"
+        },
+        {
+          "word": "suggest",
+          "pos": "v.",
+          "meaning_zh": "建议、提议（sub- 从下往上 + gest 带出）"
+        },
+        {
+          "word": "gesture",
+          "pos": "n.",
+          "meaning_zh": "手势、姿态（gest 携带/表达动作）"
+        }
+      ],
+      "nuance_compare": "基础词 busy 或 full 只能说“忙/满了”；congested 精准表达“因为流量过大堆挤在一起导致的阻塞感”，在网络协议、DMA 总线和交通场景里比 busy 专业地道得多。",
+      "panel_numbers": [
+        1
+      ],
+      "extra_examples": [
+        {
+          "en": "When the shared AXI fabric gets congested, video frames need higher priority than background DMA copies.",
+          "zh": "当共享 AXI 总线拥塞时，视频帧需要比后台 DMA 拷贝更高的优先级。",
+          "context": "work"
+        },
+        {
+          "en": "The highway gets heavily congested every Friday evening, so we waited until after dinner to drive over.",
+          "zh": "每周五傍晚高速都堵得水泄不通，所以我们吃完晚饭才开车过去。",
+          "context": "life"
+        }
+      ]
+    },
+    {
+      "id": "w_bottleneck",
+      "term": "bottleneck",
+      "phonetic": "/ˈbɒt.əl.nek/",
+      "pos": "n./v.",
+      "cefr": "B2",
+      "is_review": false,
+      "meaning_zh": "瓶颈；卡脖子环节；限制整体速度的窄口",
+      "meaning_en": "A narrow point in a pipeline, bus, or workflow that slows down overall throughput or progress.",
+      "roots": [
+        {
+          "part": "bottle",
+          "meaning": "Old French boteille < Late Latin butticula: small vessel（瓶子）"
+        },
+        {
+          "part": "neck",
+          "meaning": "Old English hnecca: neck（细窄的瓶颈/脖子）"
+        }
+      ],
+      "etymology": "19 世纪末从物理意象“细长的瓶子脖子”引申为工程与管理术语：瓶身再宽大，水流倒出速度依然被最细的瓶颈（bottle + neck）死死卡住。在芯片架构分析、带宽调优、回归排队乃至项目管理里都是超高频高频词。",
+      "memory_hook": "倒水时水流再猛，到了细瓶口（bottle + neck）也只能排长队——芯片里吞吐卡壳的那个模块，就是 performance bottleneck！",
+      "derivatives": [
+        {
+          "word": "bottlenecked",
+          "pos": "adj.",
+          "meaning_zh": "遭遇瓶颈受阻的"
+        },
+        {
+          "word": "chokepoint",
+          "pos": "n.",
+          "meaning_zh": "咽喉卡点（近义工程词）"
+        },
+        {
+          "word": "throughput",
+          "pos": "n.",
+          "meaning_zh": "吞吐量（常与 bottleneck 成对出现）"
+        }
+      ],
+      "nuance_compare": "比起笼统的 slow part 或 problem，bottleneck 一语道破“全局效率卡在某一个局部窄口上”，常搭配动词 hit / create / clear / remove a bottleneck。",
+      "panel_numbers": [
+        3,
+        7
+      ],
+      "extra_examples": [
+        {
+          "en": "Profiling showed that the memory arbiter—not the Ethernet MAC—was our main bandwidth bottleneck.",
+          "zh": "性能分析显示，我们主要的带宽瓶颈在于内存仲裁器，而不是以太网 MAC。",
+          "context": "work"
+        },
+        {
+          "en": "Getting our toddler's shoes on is always the biggest morning bottleneck before heading to the park.",
+          "zh": "给三岁儿子穿鞋永远是早上出门逛公园前最大的卡脖子瓶颈。",
+          "context": "life"
+        }
+      ]
+    },
+    {
+      "id": "w_backfire",
+      "term": "backfire",
+      "phonetic": "/ˌbækˈfaɪər/",
+      "pos": "v.",
+      "cefr": "B2",
+      "is_review": false,
+      "meaning_zh": "适得其反；弄巧成拙；产生反效果",
+      "meaning_en": "To have the exact opposite effect of what was intended, often creating an embarrassing or comical problem.",
+      "roots": [
+        {
+          "part": "back",
+          "meaning": "Old English bæc: backward, in reverse（向后、反向）"
+        },
+        {
+          "part": "fire",
+          "meaning": "Old English fȳr: fire, ignition（点火、喷火）"
+        }
+      ],
+      "etymology": "原为 19 世纪末的机械与军工术语，指内燃机排气管或火炮点火异常“向后回火”烧到自己；20 世纪初幽默地引申为“本想帮个大忙的聪明计划反而适得其反、帮了倒忙”。",
+      "memory_hook": "以太网流控本来是好心防拥堵，结果一开枪“向后回火（back + fire）”把两个端口客客气气堵成死锁——这就是 backfire！",
+      "derivatives": [
+        {
+          "word": "misfire",
+          "pos": "v.",
+          "meaning_zh": "哑火；未达到预期效果（mis- 错 + fire 点火）"
+        },
+        {
+          "word": "backlash",
+          "pos": "n.",
+          "meaning_zh": "强烈反弹（back 向后 + lash 抽打）"
+        },
+        {
+          "word": "firepower",
+          "pos": "n.",
+          "meaning_zh": "火力；实力"
+        }
+      ],
+      "nuance_compare": "国内学习者常费劲地说 *have the opposite effect* 或 *make things worse*；地道口语和复盘会上只需一个清脆的动词：That quick tweak completely backfired!（那个临时改动完全适得其反了！）",
+      "panel_numbers": [
+        4
+      ],
+      "extra_examples": [
+        {
+          "en": "Turning on full waveform dumping for all 500 tests backfired and filled up our shared disk in ten minutes.",
+          "zh": "给全部 500 条用例都开了全波形导出，结果适得其反，十分钟就把共享磁盘塞爆了。",
+          "context": "work"
+        },
+        {
+          "en": "Hiding the extra cookies on the top shelf backfired when our British Shorthair cat jumped up and knocked the jar down.",
+          "zh": "把多余的饼干藏到最上层柜子结果适得其反，咱家英短蓝白猫一跃而上把罐子碰翻了。",
+          "context": "life"
+        }
+      ]
+    },
+    {
+      "id": "w_trigger",
+      "term": "trigger",
+      "phonetic": "/ˈtrɪɡ.ər/",
+      "pos": "v./n.",
+      "cefr": "B2",
+      "is_review": false,
+      "meaning_zh": "触发；引发；（硬件/波形）触发条件、触发器；扳机",
+      "meaning_en": "To set off or activate an event, hardware mechanism, assertion, or chain reaction immediately.",
+      "roots": [
+        {
+          "part": "trekker / trigger",
+          "meaning": "Dutch trekker: puller, trigger（扣动器、扳机，源自中古荷兰语 trecken 拉动，与英语 trek 同源）"
+        }
+      ],
+      "etymology": "17 世纪借自荷兰语 trekker（拉动器、枪械扳机，源自 trecken 拉，与英语 trek 跋涉同源）。从“轻轻一扣扳机瞬间击发”，演变为芯片工程里无处不在的核心动词：波形抓触发条件（trigger condition）、拉起断言（trigger an assertion）、触发中断（trigger an interrupt）或触发流控暂停！",
+      "memory_hook": "手指一扣“扳机（trigger）”，啪地立刻触发连锁反应——硬件里触发中断、触发暂停帧、触发断言全用 trigger！",
+      "derivatives": [
+        {
+          "word": "retrigger",
+          "pos": "v.",
+          "meaning_zh": "重新触发（芯片定时器和看门狗超常用！）"
+        },
+        {
+          "word": "triggered",
+          "pos": "adj.",
+          "meaning_zh": "被触发的（如 edge-triggered 边沿触发！）"
+        },
+        {
+          "word": "triggering",
+          "pos": "adj.",
+          "meaning_zh": "引发性的、触发的"
+        }
+      ],
+      "nuance_compare": "相比宽泛的 cause（导致）或 start（开始），trigger 极具瞬时感和精准度，强调“满足特定条件瞬间引爆后续动作”，芯片 Spec 里 edge-triggered（边沿触发）和 level-triggered（电平触发）更是天天见。",
+      "panel_numbers": [
+        4,
+        5
+      ],
+      "extra_examples": [
+        {
+          "en": "Let's check which register write actually triggers the DMA channel reset.",
+          "zh": "咱们查一下到底是哪一次寄存器写入真正触发了 DMA 通道复位。",
+          "context": "work"
+        },
+        {
+          "en": "Even the faint sound of a snack bag opening instantly triggers our cat to sprint into the kitchen.",
+          "zh": "哪怕撕零食袋的动静再小，也能瞬间触发咱家猫一路冲进厨房。",
+          "context": "life"
+        }
+      ]
+    },
+    {
+      "id": "w_verify",
+      "term": "verify",
+      "phonetic": "/ˈver.ɪ.faɪ/",
+      "pos": "v.",
+      "cefr": "B2",
+      "is_review": false,
+      "meaning_zh": "验证；核实；证实无误（IC 验证工程师本命动词！）",
+      "meaning_en": "To confirm through systematic testing, waveforms, or evidence that a design, fix, or claim is true and works as specified.",
+      "roots": [
+        {
+          "part": "ver",
+          "meaning": "Latin verus: true（真实的，与 very、verdict 同源）"
+        },
+        {
+          "part": "-ify",
+          "meaning": "Latin facere: to make（使成为、化为）"
+        }
+      ],
+      "etymology": "源自拉丁语 verificare（证明为真），由词根 ver（真实）+ -ify（使成为）组合而成。它正是你职业头衔 Digital IC Frontend Verification Engineer 的词根来源！同源词 verdict（ver 真 + dict 说 = 裁决/定论）也极其好用。",
+      "memory_hook": "你的本命动词：ver（真）+ ify（使之成立）= 用测试和波形“证伪存真”，确保芯片流片前每一条行为都 100% 真实可靠！",
+      "derivatives": [
+        {
+          "word": "verification",
+          "pos": "n.",
+          "meaning_zh": "验证（如 frontend verification 前端验证）"
+        },
+        {
+          "word": "verifiable",
+          "pos": "adj.",
+          "meaning_zh": "可验证的；可核实的"
+        },
+        {
+          "word": "verdict",
+          "pos": "n.",
+          "meaning_zh": "裁决；最终结论（ver 真 + dict 说）"
+        },
+        {
+          "word": "unverified",
+          "pos": "adj.",
+          "meaning_zh": "未经验证核实的"
+        }
+      ],
+      "nuance_compare": "基础词 check 偏向随手“看一眼/查一下”；verify 强调“对照 Spec 或测试基准严谨验证通过”，发邮件汇报时说 I've verified the fix across all corner cases 瞬间拉满专业感。",
+      "panel_numbers": [
+        6,
+        7
+      ],
+      "extra_examples": [
+        {
+          "en": "We still need to verify the Ethernet pause-frame fix with random packet sizes before sign-off.",
+          "zh": "签核之前，我们还需要用随机包长再验证一遍以太网暂停帧的修复。",
+          "context": "work"
+        },
+        {
+          "en": "Let me verify the park opening hours online before we pack the stroller and snacks.",
+          "zh": "收拾婴儿车和零食之前，我先上网核实一下公园的开放时间。",
+          "context": "life"
+        }
+      ]
+    },
+    {
+      "id": "w_culprit",
+      "term": "culprit",
+      "phonetic": "/ˈkʌl.prɪt/",
+      "pos": "n.",
+      "cefr": "C1",
+      "is_review": true,
+      "meaning_zh": "罪魁祸首；（故障、Bug 或麻烦的）元凶",
+      "meaning_en": "The root cause, person, or specific signal responsible for a bug, failure, or mischievous mess.",
+      "roots": [
+        {
+          "part": "culp",
+          "meaning": "Latin culpa: fault, blame, guilt（过错、罪责）"
+        }
+      ],
+      "etymology": "源自 17 世纪英格兰法庭法语速记，词根为拉丁语 culpa（过错、责任，与 culpable 有责的、exculpate 开脱同源）。在硅谷与跨国硬件团队里，揪出 Bug 根因时最常脱口而出的一句话就是 'Found the culprit!'。",
+      "memory_hook": "【SRS 复习打卡】Day 1 揪出 DMA 自循环指针元凶，今天再揪出以太网过低暂停阈值元凶——以后每次破案脱口而出 'Found the culprit!'！",
+      "derivatives": [
+        {
+          "word": "culpable",
+          "pos": "adj.",
+          "meaning_zh": "应受责备的；有过的"
+        },
+        {
+          "word": "exculpate",
+          "pos": "v.",
+          "meaning_zh": "开脱罪责；洗清嫌疑（ex- 去除 + culp 罪责）"
+        },
+        {
+          "word": "mea culpa",
+          "pos": "phr.",
+          "meaning_zh": "我的错、我认锅（拉丁语常用职场自嘲表达）"
+        }
+      ],
+      "nuance_compare": "比干巴巴的 reason 或 cause 生动十倍，像侦探破案一样自带戏剧张力，特别适合日常站会和 Bug 复盘。",
+      "panel_numbers": [
+        5
+      ],
+      "extra_examples": [
+        {
+          "en": "After checking three waveforms, a missing clock-domain synchronizer turned out to be the real culprit.",
+          "zh": "看了三份波形之后，原来少加了一级跨时钟域同步器才是真正的元凶。",
+          "context": "work"
+        },
+        {
+          "en": "The muddy paw prints on the play mat quickly pointed to our blue-and-white cat as the culprit.",
+          "zh": "爬行垫上的小泥爪印一秒锁定了咱家蓝白猫就是作案元凶。",
+          "context": "life"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p_back_to_back",
+      "term": "back-to-back",
+      "is_review": false,
+      "meaning_zh": "背靠背的；无缝连续的（IC 行业地道表达：背靠背发包/背靠背突发传输）",
+      "literal_vs_idiomatic": "字面是“背贴着背”（中间不留缝隙）。在国内 IC 验证团队里，它就是每天挂在嘴边的“背靠背（发包/突发/读写）”——上一帧或上一笔传输刚结束，下一个时钟周期立刻紧跟下一笔，零空闲周期；在日常职场里也超常用于 back-to-back meetings（无缝连轴转的会议）。",
+      "etymology_or_origin": "17 世纪原指两人背靠背站立互相防御，19 世纪末演变为形容两件事或两笔数据紧挨着无缝连续发生，是芯片验证压力测试里的头号行业习语之一。",
+      "memory_hook": "以后英文站会想说“跑个背靠背连续发包压测”，直接丝滑脱口而出：'Let's send back-to-back Ethernet frames!'",
+      "register": "workplace / IC industry idiom",
+      "synonyms_or_variants": [
+        "consecutive（连续的，偏书面）",
+        "burst-to-burst（突发紧接突发）",
+        "zero-bubble traffic（零气泡满载流量）"
+      ],
+      "panel_numbers": [
+        1,
+        5
+      ],
+      "extra_examples": [
+        {
+          "en": "The DMA bug only shows up when we issue back-to-back write bursts with zero idle cycles.",
+          "zh": "这个 DMA Bug 只有在零空闲周期连续发背靠背写突发时才会暴露出来。",
+          "context": "work"
+        },
+        {
+          "en": "I had three back-to-back reviews this morning, so I barely had time to finish my coffee.",
+          "zh": "我今天早上连轴转开了三场评审会，咖啡都没顾上喝完。",
+          "context": "work"
+        }
+      ]
+    },
+    {
+      "id": "p_hold_off_on",
+      "term": "hold off on",
+      "is_review": false,
+      "meaning_zh": "先暂缓；先别急着（合代码、冻结分支或做某决定）",
+      "literal_vs_idiomatic": "字面是“先伸手挡住、推迟某事”，在英语职场里是非常礼貌、克制且高频的建议表达——提醒团队“先按兵不动，等查明情况再继续”。",
+      "etymology_or_origin": "由短语动词 hold off（推迟、暂缓）搭配介词 on（针对某项行动）固定而成；重点牢记介词 on 后面接名词或动名词（hold off on merging / hold off on the release）。",
+      "memory_hook": "发现回归爆红时，千万别生硬喊 'Stop merging!'——温和又专业地说 'Let's hold off on merging until we verify the fix!'",
+      "register": "workplace / spoken",
+      "synonyms_or_variants": [
+        "pause for now（先暂停一下）",
+        "put on hold（暂时搁置）",
+        "wait on（先等等再做）"
+      ],
+      "panel_numbers": [
+        3,
+        8
+      ],
+      "extra_examples": [
+        {
+          "en": "Could we hold off on freezing the Video RTL until tonight's corner-case regression finishes?",
+          "zh": "咱们能不能先暂缓冻结视频模块 RTL，等今晚的边界回归跑完再说？",
+          "context": "work"
+        },
+        {
+          "en": "Let's hold off on buying more toy dinosaurs until we clear a corner of the bookshelf.",
+          "zh": "在腾出书架一角之前，咱们先暂缓再买新恐龙玩具吧。",
+          "context": "life"
+        }
+      ]
+    },
+    {
+      "id": "p_green_across_the_board",
+      "term": "green across the board",
+      "is_review": false,
+      "meaning_zh": "全线飘绿；所有回归测试用例全线通过！（IC 验证行业地道欢呼语）",
+      "literal_vs_idiomatic": "across the board 字面是“横跨整张板子/记分牌”，意思是“全部、无一例外”。在芯片验证和持续集成看板里，通过（PASS）是绿色，失败（FAIL）是红色，合起来 green across the board 正好精准对应国内验证工程师最爱欢呼的“全线飘绿”！",
+      "etymology_or_origin": "across the board 源自 19 世纪末赛马场投注板（betting board）上覆盖所有名次的“通押”术语，后泛指“全面地、无一例外”；在现代半导体验证与 CI 文化中自然长出了 green across the board 这个超有成就感的地道短语。",
+      "memory_hook": "早上打开回归仪表盘，满屏绿灯零红字——在群里帅气发一句 'Regression is green across the board!' 瞬间拉满仪式感！",
+      "register": "workplace / IC industry idiom",
+      "synonyms_or_variants": [
+        "100% pass rate（100% 通过率）",
+        "all green（全绿）",
+        "clean regression（干净全过的回归）"
+      ],
+      "panel_numbers": [
+        7
+      ],
+      "extra_examples": [
+        {
+          "en": "After fixing the Ethernet threshold, overnight regression came back green across the board!",
+          "zh": "修完以太网阈值之后，夜间回归今早全线飘绿！",
+          "context": "work"
+        },
+        {
+          "en": "My wife's advisor gave green lights across the board on her final dissertation chapters.",
+          "zh": "老婆导师对她毕业论文的最后几章全线亮绿灯通过了。",
+          "context": "life"
+        }
+      ]
+    },
+    {
+      "id": "p_lock_up",
+      "term": "lock up",
+      "is_review": true,
+      "meaning_zh": "（硬件/总线/端口/系统）彻底死锁、卡死不动（IC 行业地道表达）",
+      "literal_vs_idiomatic": "字面是“锁死”，在数字 IC 验证和硬件调试中专指国内工程师天天挂嘴边的“卡死了 / 挂死 / 死锁不动了”（如 the Ethernet link locked up / the DMA channel locks up）。",
+      "etymology_or_origin": "由 lock（锁）+ up（彻底地）构成，早年形容机械齿轮彻底卡死抱死，如今广泛用于芯片状态机、总线握手和电脑系统彻底卡死无响应。",
+      "memory_hook": "【SRS 复习打卡 · 行业地道词】记住和中文“卡死/死锁”的秒级映射：不需要每次都说正式词 deadlock，口语汇报直接说 'Both ports locked up!' 超级地道！",
+      "register": "workplace / IC industry idiom",
+      "synonyms_or_variants": [
+        "hang（挂死、无响应）",
+        "deadlock（死锁，偏正式名词/动词）",
+        "freeze up（冻结卡住）"
+      ],
+      "panel_numbers": [
+        2,
+        6
+      ],
+      "extra_examples": [
+        {
+          "en": "Without a timeout guard, a dropped handshake response can cause the entire bus to lock up.",
+          "zh": "如果没有超时保护，丢掉一个握手响应就可能导致整条总线死锁卡死。",
+          "context": "work"
+        },
+        {
+          "en": "My old laptop used to lock up whenever I opened too many waveform windows at once.",
+          "zh": "我以前那台旧电脑只要一次开太多波形窗口就会直接卡死。",
+          "context": "work"
+        }
+      ]
+    }
+  ],
+  "sentence_patterns": [
+    {
+      "id": "s_the_last_thing_we_need",
+      "pattern": "The last thing we need right now is ...",
+      "is_review": false,
+      "function_zh": "眼下咱们最不需要/最不想碰到的就是……（带一点幽默感与紧迫感的风险提醒神句！）",
+      "structure_breakdown": "主语 The last thing (that) we need right now（字面“最排在末尾才想要的东西”= 最不想要的东西！）+ 系动词 is + 名词短语 / 动名词（点出最怕发生的状况）。",
+      "usage_notes": "在流片冲刺、分支冻结或紧急排错时超级实用！比起干巴巴地说 'We don't want a deadlock'，这句自带老练工程师的沉稳与冷幽默，瞬间让同事 get 到轻重缓急。",
+      "common_pitfalls_zh": "① 别漏掉定冠词 The（必须说 The last thing，不是 *Last thing*）；② 注意中文直译陷阱——千万别按字面理解为“最后一件要做的事”，在英语里 the last thing I want / need 固定表示“我最不想碰到/最不需要的事”！",
+      "panel_numbers": [
+        2,
+        8
+      ],
+      "extra_examples": [
+        {
+          "en": "The last thing we need right now is an untested RTL tweak one hour before tape-out sign-off.",
+          "zh": "流片签核前一小时，咱们眼下最不想碰到的就是未经测试的 RTL 临时改动。",
+          "context": "work"
+        },
+        {
+          "en": "The last thing we need right now is a loud toy siren five minutes after the baby fell asleep!",
+          "zh": "娃刚睡着五分钟，咱们眼下最不想听见的就是响亮的玩具警笛声！",
+          "context": "life"
+        }
+      ]
+    },
+    {
+      "id": "s_would_it_make_sense",
+      "pattern": "Would it make sense to ... before ...?",
+      "is_review": false,
+      "function_zh": "在……之前，先……是不是更合理/更稳妥？（高情商跨团队协作提议黄金问句！）",
+      "structure_breakdown": "委婉情态疑问句 Would it make sense + to 动词原形（你想提议的稳妥动作）+ before + 时间节点/从句（目标里程碑或后续动作）？",
+      "usage_notes": "在 RTL-vs-DV 对齐、测试计划评审和向 Lead/PM 提建议时简直是情商天花板！它不带命令口吻，而是邀请对方一起从工程逻辑判断“这么做合不合理”，极容易赢得团队一致赞同。",
+      "common_pitfalls_zh": "① 切记用不定式 to + 动词原形（Would it make sense to verify...），不要错用 V-ing（❌ *Would it make sense verifying...*）；② 避免生硬中式表达 *Is it reasonable that we do...*，地道职场永远首选 Would it make sense to ...?",
+      "panel_numbers": [
+        6
+      ],
+      "extra_examples": [
+        {
+          "en": "Would it make sense to add a quick coverage assertion before we close this bug ticket?",
+          "zh": "在关掉这张 Bug 单之前，顺手补一条覆盖率断言是不是更稳妥？",
+          "context": "work"
+        },
+        {
+          "en": "Would it make sense to grab groceries before picking up our son from Grandma's?",
+          "zh": "在去奶奶家接儿子之前，先顺路把菜买了是不是更合理？",
+          "context": "life"
+        }
+      ]
+    }
+  ],
+  "daily_checkin_prompts": [
+    {
+      "prompt_id": "chk_01_comprehension",
+      "type": "comprehension",
+      "prompt_zh": "IC 行业地道表达速测：今天出现了三个半导体验证每天高频用的短语——`back-to-back`、`lock up` 和 `green across the board`，用一句话说说它们各自对应你们中文工作里的什么说法？",
+      "prompt_en": "Quick IC-idiom check: What exact Chinese engineering terms do 'back-to-back', 'lock up', and 'green across the board' match in your daily work?",
+      "target_ids": [
+        "p_back_to_back",
+        "p_lock_up",
+        "p_green_across_the_board"
+      ]
+    },
+    {
+      "prompt_id": "chk_02_sentence",
+      "type": "sentence_making",
+      "prompt_zh": "一句实战造句：挑今天最顺手的 1–2 个表达（比如 `hold off on` / `backfire` / `Would it make sense to ... before ...?` / `The last thing we need right now is ...`），结合你真实的工作或日常造 1 句英文！",
+      "prompt_en": "Write 1 original sentence using 'hold off on', 'backfire', 'Would it make sense to ... before ...?', or 'The last thing we need right now is ...'!",
+      "target_ids": [
+        "p_hold_off_on",
+        "w_backfire",
+        "s_would_it_make_sense",
+        "s_the_last_thing_we_need"
+      ]
+    },
+    {
+      "prompt_id": "chk_03_rating",
+      "type": "self_rating",
+      "prompt_zh": "一句话超轻量打卡：直接回一句大白话就行（无需 JSON！）——顺手提一下今天以太网“您先请”堵车篇好不好玩（1–5 分）、难度体感觉如何，以及复习词（`culprit` / `lock up`）或新词里还有哪些模糊/不熟！",
+      "prompt_en": "Reply in one casual sentence with fun/difficulty feedback, whether 'culprit' and 'lock up' feel solid now, and any fuzzy items!",
+      "target_ids": [
+        "w_congested",
+        "w_bottleneck",
+        "w_backfire",
+        "w_trigger",
+        "w_verify",
+        "w_culprit",
+        "p_back_to_back",
+        "p_hold_off_on",
+        "p_green_across_the_board",
+        "p_lock_up",
+        "s_the_last_thing_we_need",
+        "s_would_it_make_sense"
+      ]
+    }
+  ]
+}

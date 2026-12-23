@@ -1,0 +1,115 @@
+{
+  "schema_version": "1.0.0",
+  "lesson_id": "lesson-2026-12-23",
+  "date": "2026-12-23",
+  "recorded_at": "",
+  "difficulty_rating": "",
+  "enjoyment_rating": null,
+  "humor_feedback": "",
+  "item_ratings": [
+    {
+      "id": "w_congested",
+      "term": "congested",
+      "type": "word",
+      "status": ""
+    },
+    {
+      "id": "w_bottleneck",
+      "term": "bottleneck",
+      "type": "word",
+      "status": ""
+    },
+    {
+      "id": "w_backfire",
+      "term": "backfire",
+      "type": "word",
+      "status": ""
+    },
+    {
+      "id": "w_trigger",
+      "term": "trigger",
+      "type": "word",
+      "status": ""
+    },
+    {
+      "id": "w_verify",
+      "term": "verify",
+      "type": "word",
+      "status": ""
+    },
+    {
+      "id": "w_culprit",
+      "term": "culprit",
+      "type": "word",
+      "status": ""
+    },
+    {
+      "id": "p_back_to_back",
+      "term": "back-to-back",
+      "type": "phrase",
+      "status": ""
+    },
+    {
+      "id": "p_hold_off_on",
+      "term": "hold off on",
+      "type": "phrase",
+      "status": ""
+    },
+    {
+      "id": "p_green_across_the_board",
+      "term": "green across the board",
+      "type": "phrase",
+      "status": ""
+    },
+    {
+      "id": "p_lock_up",
+      "term": "lock up",
+      "type": "phrase",
+      "status": ""
+    },
+    {
+      "id": "s_the_last_thing_we_need",
+      "term": "The last thing we need right now is ...",
+      "type": "pattern",
+      "status": ""
+    },
+    {
+      "id": "s_would_it_make_sense",
+      "term": "Would it make sense to ... before ...?",
+      "type": "pattern",
+      "status": ""
+    }
+  ],
+  "user_sentences": [
+    {
+      "prompt_id": "chk_01_comprehension",
+      "target_ids": [
+        "p_back_to_back",
+        "p_lock_up",
+        "p_green_across_the_board"
+      ],
+      "user_text": "",
+      "agent_feedback_zh": "",
+      "corrected_en": "",
+      "error_tags": []
+    },
+    {
+      "prompt_id": "chk_02_sentence",
+      "target_ids": [
+        "p_hold_off_on",
+        "w_backfire",
+        "s_would_it_make_sense",
+        "s_the_last_thing_we_need"
+      ],
+      "user_text": "",
+      "agent_feedback_zh": "",
+      "corrected_en": "",
+      "error_tags": []
+    }
+  ],
+  "free_notes": "",
+  "persona_update_requests": [],
+  "proposal_decisions": [],
+  "auto_soft_updates": [],
+  "profile_adjustments_applied": {}
+}

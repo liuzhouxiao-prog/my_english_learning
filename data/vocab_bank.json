@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-22T02:01:43Z",
+  "updated_at": "2026-12-23T03:21:56Z",
   "items": [
     {
       "id": "w_intermittent",
@@ -52,9 +52,10 @@
       "pos": "n.",
       "meaning_zh": "罪魁祸首；（故障、Bug 或麻烦的）元凶",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-23",
       "lesson_dates": [
-        "2026-12-18"
+        "2026-12-18",
+        "2026-12-23"
       ],
       "status": "fuzzy",
       "ease_factor": 2.35,
@@ -62,7 +63,8 @@
       "repetitions": 0,
       "next_review_date": "2026-12-19",
       "domain_tags": [
-        "DMA"
+        "DMA",
+        "Ethernet"
       ]
     },
     {
@@ -301,9 +303,10 @@
       "pos": "phr. v.",
       "meaning_zh": "（硬件/总线/通道/状态机）死锁、彻底卡死不动",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-23",
       "lesson_dates": [
-        "2026-12-18"
+        "2026-12-18",
+        "2026-12-23"
       ],
       "status": "learning",
       "ease_factor": 2.25,
@@ -313,7 +316,8 @@
       "domain_tags": [
         "DMA",
         "ic_industry_idiom",
-        "workplace"
+        "workplace",
+        "Ethernet"
       ]
     },
     {
@@ -809,6 +813,216 @@
         "wife (PhD candidate)",
         "mother (primary childcare helper)",
         "British Shorthair blue-and-white cat"
+      ]
+    },
+    {
+      "id": "w_congested",
+      "type": "word",
+      "term": "congested",
+      "phonetic": "/kənˈdʒes.tɪd/",
+      "pos": "adj.",
+      "meaning_zh": "拥塞的；堵得水泄不通的（常用于网络/缓冲区流量拥塞、交通拥堵或鼻塞）",
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "lesson_dates": [
+        "2026-12-23"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-24",
+      "domain_tags": [
+        "Ethernet"
+      ]
+    },
+    {
+      "id": "w_bottleneck",
+      "type": "word",
+      "term": "bottleneck",
+      "phonetic": "/ˈbɒt.əl.nek/",
+      "pos": "n./v.",
+      "meaning_zh": "瓶颈；卡脖子环节；限制整体速度的窄口",
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "lesson_dates": [
+        "2026-12-23"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-24",
+      "domain_tags": [
+        "Ethernet"
+      ]
+    },
+    {
+      "id": "w_backfire",
+      "type": "word",
+      "term": "backfire",
+      "phonetic": "/ˌbækˈfaɪər/",
+      "pos": "v.",
+      "meaning_zh": "适得其反；弄巧成拙；产生反效果",
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "lesson_dates": [
+        "2026-12-23"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-24",
+      "domain_tags": [
+        "Ethernet"
+      ]
+    },
+    {
+      "id": "w_trigger",
+      "type": "word",
+      "term": "trigger",
+      "phonetic": "/ˈtrɪɡ.ər/",
+      "pos": "v./n.",
+      "meaning_zh": "触发；引发；（硬件/波形）触发条件、触发器；扳机",
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "lesson_dates": [
+        "2026-12-23"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-24",
+      "domain_tags": [
+        "Ethernet"
+      ]
+    },
+    {
+      "id": "w_verify",
+      "type": "word",
+      "term": "verify",
+      "phonetic": "/ˈver.ɪ.faɪ/",
+      "pos": "v.",
+      "meaning_zh": "验证；核实；证实无误（IC 验证工程师本命动词！）",
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "lesson_dates": [
+        "2026-12-23"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-24",
+      "domain_tags": [
+        "Ethernet"
+      ]
+    },
+    {
+      "id": "p_back_to_back",
+      "type": "phrase",
+      "term": "back-to-back",
+      "phonetic": "",
+      "pos": "phrase",
+      "meaning_zh": "背靠背的；无缝连续的（IC 行业地道表达：背靠背发包/背靠背突发传输）",
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "lesson_dates": [
+        "2026-12-23"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-24",
+      "domain_tags": [
+        "Ethernet"
+      ]
+    },
+    {
+      "id": "p_hold_off_on",
+      "type": "phrase",
+      "term": "hold off on",
+      "phonetic": "",
+      "pos": "phrase",
+      "meaning_zh": "先暂缓；先别急着（合代码、冻结分支或做某决定）",
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "lesson_dates": [
+        "2026-12-23"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-24",
+      "domain_tags": [
+        "Ethernet"
+      ]
+    },
+    {
+      "id": "p_green_across_the_board",
+      "type": "phrase",
+      "term": "green across the board",
+      "phonetic": "",
+      "pos": "phrase",
+      "meaning_zh": "全线飘绿；所有回归测试用例全线通过！（IC 验证行业地道欢呼语）",
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "lesson_dates": [
+        "2026-12-23"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-24",
+      "domain_tags": [
+        "Ethernet"
+      ]
+    },
+    {
+      "id": "s_the_last_thing_we_need",
+      "type": "pattern",
+      "term": "The last thing we need right now is ...",
+      "phonetic": "",
+      "pos": "pattern",
+      "meaning_zh": "眼下咱们最不需要/最不想碰到的就是……（带一点幽默感与紧迫感的风险提醒神句！）",
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "lesson_dates": [
+        "2026-12-23"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-24",
+      "domain_tags": [
+        "Ethernet"
+      ]
+    },
+    {
+      "id": "s_would_it_make_sense",
+      "type": "pattern",
+      "term": "Would it make sense to ... before ...?",
+      "phonetic": "",
+      "pos": "pattern",
+      "meaning_zh": "在……之前，先……是不是更合理/更稳妥？（高情商跨团队协作提议黄金问句！）",
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "lesson_dates": [
+        "2026-12-23"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-24",
+      "domain_tags": [
+        "Ethernet"
       ]
     }
   ]
