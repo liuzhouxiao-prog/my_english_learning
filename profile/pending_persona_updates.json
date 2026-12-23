@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-18T09:05:16Z",
+  "updated_at": "2026-12-23T08:00:57Z",
   "proposals": [
     {
       "proposal_id": "P-0001",
@@ -18,6 +18,33 @@
       "status": "approved",
       "reviewed_at": "2026-12-18T09:05:16Z",
       "review_note": "用户批准：现阶段先稳扎稳打锁定 B2-solid 目标"
+    },
+    {
+      "proposal_id": "P-0002",
+      "user_id": "default_user",
+      "tier": "tier2_core",
+      "detected_date": "2026-12-23",
+      "created_at": "2026-12-23T08:00:57Z",
+      "source": "daily_feedback",
+      "evidence_quote": "最近在用ai验证，感觉不久就得事业了、、、",
+      "field_path": "work_contexts",
+      "operation": "add",
+      "current_value": [
+        "daily standups & status updates",
+        "bug triage & root-cause walkthroughs",
+        "waveform debugging",
+        "RTL-vs-DV spec negotiations",
+        "testplan & code reviews",
+        "regression escalations & triage",
+        "coverage closure",
+        "tape-out sprints & milestones",
+        "cross-team DMA/Video/Ethernet interface syncs"
+      ],
+      "proposed_value": "AI-assisted verification workflows",
+      "reason_zh": "用户在打卡中提到最近开始在实际芯片验证工作中使用 AI 辅助验证；建议将 AI-assisted verification workflows 加入工作场景，后续可创作既搞笑又正向的“工程师驾驭 AI 做验证”职场漫画与相关英语表达（待用户确认，不自动修改角色卡）",
+      "status": "pending",
+      "reviewed_at": null,
+      "review_note": ""
     }
   ]
 }

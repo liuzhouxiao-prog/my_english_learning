@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-23T03:21:56Z",
+  "updated_at": "2026-12-23T08:00:13Z",
   "items": [
     {
       "id": "w_intermittent",
@@ -57,11 +57,11 @@
         "2026-12-18",
         "2026-12-23"
       ],
-      "status": "fuzzy",
-      "ease_factor": 2.35,
+      "status": "learning",
+      "ease_factor": 2.1,
       "interval_days": 1,
       "repetitions": 0,
-      "next_review_date": "2026-12-19",
+      "next_review_date": "2026-12-24",
       "domain_tags": [
         "DMA",
         "Ethernet"
@@ -308,11 +308,11 @@
         "2026-12-18",
         "2026-12-23"
       ],
-      "status": "learning",
-      "ease_factor": 2.25,
-      "interval_days": 1,
-      "repetitions": 0,
-      "next_review_date": "2026-12-19",
+      "status": "mastered",
+      "ease_factor": 2.4,
+      "interval_days": 30,
+      "repetitions": 1,
+      "next_review_date": "2027-01-22",
       "domain_tags": [
         "DMA",
         "ic_industry_idiom",
@@ -827,8 +827,8 @@
       "lesson_dates": [
         "2026-12-23"
       ],
-      "status": "new",
-      "ease_factor": 2.5,
+      "status": "learning",
+      "ease_factor": 2.25,
       "interval_days": 1,
       "repetitions": 0,
       "next_review_date": "2026-12-24",
@@ -848,8 +848,8 @@
       "lesson_dates": [
         "2026-12-23"
       ],
-      "status": "new",
-      "ease_factor": 2.5,
+      "status": "fuzzy",
+      "ease_factor": 2.35,
       "interval_days": 1,
       "repetitions": 0,
       "next_review_date": "2026-12-24",
@@ -869,8 +869,8 @@
       "lesson_dates": [
         "2026-12-23"
       ],
-      "status": "new",
-      "ease_factor": 2.5,
+      "status": "learning",
+      "ease_factor": 2.25,
       "interval_days": 1,
       "repetitions": 0,
       "next_review_date": "2026-12-24",
@@ -890,11 +890,11 @@
       "lesson_dates": [
         "2026-12-23"
       ],
-      "status": "new",
-      "ease_factor": 2.5,
-      "interval_days": 1,
-      "repetitions": 0,
-      "next_review_date": "2026-12-24",
+      "status": "mastered",
+      "ease_factor": 2.65,
+      "interval_days": 30,
+      "repetitions": 1,
+      "next_review_date": "2027-01-22",
       "domain_tags": [
         "Ethernet"
       ]
@@ -911,11 +911,11 @@
       "lesson_dates": [
         "2026-12-23"
       ],
-      "status": "new",
-      "ease_factor": 2.5,
-      "interval_days": 1,
-      "repetitions": 0,
-      "next_review_date": "2026-12-24",
+      "status": "mastered",
+      "ease_factor": 2.65,
+      "interval_days": 30,
+      "repetitions": 1,
+      "next_review_date": "2027-01-22",
       "domain_tags": [
         "Ethernet"
       ]
@@ -932,11 +932,11 @@
       "lesson_dates": [
         "2026-12-23"
       ],
-      "status": "new",
-      "ease_factor": 2.5,
-      "interval_days": 1,
-      "repetitions": 0,
-      "next_review_date": "2026-12-24",
+      "status": "mastered",
+      "ease_factor": 2.65,
+      "interval_days": 30,
+      "repetitions": 1,
+      "next_review_date": "2027-01-22",
       "domain_tags": [
         "Ethernet"
       ]
@@ -953,8 +953,8 @@
       "lesson_dates": [
         "2026-12-23"
       ],
-      "status": "new",
-      "ease_factor": 2.5,
+      "status": "fuzzy",
+      "ease_factor": 2.35,
       "interval_days": 1,
       "repetitions": 0,
       "next_review_date": "2026-12-24",
@@ -974,11 +974,11 @@
       "lesson_dates": [
         "2026-12-23"
       ],
-      "status": "new",
-      "ease_factor": 2.5,
-      "interval_days": 1,
-      "repetitions": 0,
-      "next_review_date": "2026-12-24",
+      "status": "mastered",
+      "ease_factor": 2.65,
+      "interval_days": 30,
+      "repetitions": 1,
+      "next_review_date": "2027-01-22",
       "domain_tags": [
         "Ethernet"
       ]
@@ -995,11 +995,11 @@
       "lesson_dates": [
         "2026-12-23"
       ],
-      "status": "new",
-      "ease_factor": 2.5,
-      "interval_days": 1,
-      "repetitions": 0,
-      "next_review_date": "2026-12-24",
+      "status": "mastered",
+      "ease_factor": 2.65,
+      "interval_days": 30,
+      "repetitions": 1,
+      "next_review_date": "2027-01-22",
       "domain_tags": [
         "Ethernet"
       ]
@@ -1016,11 +1016,11 @@
       "lesson_dates": [
         "2026-12-23"
       ],
-      "status": "new",
-      "ease_factor": 2.5,
-      "interval_days": 1,
-      "repetitions": 0,
-      "next_review_date": "2026-12-24",
+      "status": "learning",
+      "ease_factor": 2.55,
+      "interval_days": 3,
+      "repetitions": 1,
+      "next_review_date": "2026-12-26",
       "domain_tags": [
         "Ethernet"
       ]
