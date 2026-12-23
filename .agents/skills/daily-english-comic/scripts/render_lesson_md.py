@@ -16,7 +16,9 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import base64
 import html
+import io
 import json
 from pathlib import Path
 import re
@@ -43,6 +45,62 @@ def normalize_image_rel(image_file: str) -> str:
     if cleaned.startswith("./") or cleaned.startswith("../") or cleaned.startswith("/"):
         return cleaned
     return f"./{cleaned}"
+
+
+def build_inline_image_src(
+    lesson_dir: Path | None, image_file: str, fallback_rel: str
+) -> str:
+    """Return a self-contained data URI for an existing panel image so lesson.html renders in any previewer.
+
+    Uses optional Pillow JPEG downscaling (max 920px wide, quality 80) for large PNG panels to keep
+    single-file HTML compact, with pure stdlib base64 fallback when Pillow is unavailable or on small assets.
+    Falls back to fallback_rel when images do not yet exist (e.g., pre-image dry-run validation).
+    """
+    if lesson_dir is None:
+        return fallback_rel
+    rel_clean = image_file.strip().replace("\\", "/").lstrip("./")
+    img_path = (lesson_dir / rel_clean).resolve()
+    try:
+        if not img_path.is_file():
+            return fallback_rel
+        raw = img_path.read_bytes()
+    except OSError:
+        return fallback_rel
+    if not raw:
+        return fallback_rel
+
+    if raw.startswith(b"\x89PNG\r\n\x1a\n"):
+        mime = "image/png"
+    elif raw.startswith(b"\xff\xd8\xff"):
+        mime = "image/jpeg"
+    elif raw[:4] == b"RIFF" and raw[8:12] == b"WEBP":
+        mime = "image/webp"
+    else:
+        return fallback_rel
+
+    payload = raw
+    # Compress large lossless panel PNGs to compact retina-sharp JPEGs when Pillow is available.
+    if len(raw) > 80_000:
+        try:
+            from PIL import Image  # type: ignore[import-not-found]
+
+            with Image.open(io.BytesIO(raw)) as im:
+                rgb = im.convert("RGB")
+                resample = getattr(
+                    getattr(Image, "Resampling", Image), "LANCZOS", Image.BICUBIC
+                )
+                rgb.thumbnail((920, 690), resample)
+                buf = io.BytesIO()
+                rgb.save(buf, format="JPEG", quality=80, optimize=True)
+                compressed = buf.getvalue()
+                if compressed and len(compressed) < len(raw):
+                    payload = compressed
+                    mime = "image/jpeg"
+        except Exception:
+            pass
+
+    b64 = base64.b64encode(payload).decode("ascii")
+    return f"data:{mime};base64,{b64}"
 
 
 def build_term_pattern(term: str) -> re.Pattern[str] | None:
@@ -666,7 +724,9 @@ def highlight_dialogue_html(
     return "".join(out_parts)
 
 
-def render_lesson_html(lesson: dict[str, Any]) -> str:
+def render_lesson_html(
+    lesson: dict[str, Any], lesson_dir: Path | None = None
+) -> str:
     """Render a 100% self-contained, offline Studio Ghibli parchment interactive comic reader."""
     target_lookup = build_target_lookup(lesson)
     panels = sorted(
@@ -693,9 +753,9 @@ def render_lesson_html(lesson: dict[str, Any]) -> str:
     total_panels = len(panels)
     for idx, panel in enumerate(panels):
         pnum = int(panel.get("panel_number", idx + 1))
-        img_rel = normalize_image_rel(
-            str(panel.get("image_file", f"images/panel_{pnum:02d}.png"))
-        )
+        raw_img_file = str(panel.get("image_file", f"images/panel_{pnum:02d}.png"))
+        img_rel = normalize_image_rel(raw_img_file)
+        img_src = build_inline_image_src(lesson_dir, raw_img_file, img_rel)
         narr_en = str(panel.get("narration_en", "")).strip()
         narr_zh = str(panel.get("narration_zh", "")).strip()
 
@@ -756,7 +816,7 @@ def render_lesson_html(lesson: dict[str, Any]) -> str:
             f'    <span class="panel-hint">点击高亮词句查看词根词源</span>'
             f"  </div>"
             f'  <div class="panel-frame">'
-            f'    <img src="{html.escape(img_rel, quote=True)}" alt="Panel {pnum}" loading="lazy">'
+            f'    <img src="{html.escape(img_src, quote=True)}" data-image-file="{html.escape(img_rel, quote=True)}" alt="Panel {pnum}">'
             f"  </div>"
             f"  {narr_block}"
             f'  <div class="dialogues-wrap">{"".join(dlg_items_html)}</div>'
@@ -919,6 +979,7 @@ def render_lesson_html(lesson: dict[str, Any]) -> str:
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=">
   <title>{html.escape(title_en)} | {html.escape(date_str)}</title>
   <style>
     :root {{
@@ -1765,7 +1826,9 @@ def render_lesson_dir(lesson_dir: Path) -> dict[str, Any]:
     template_path = lesson_dir / "interaction_template.json"
 
     lesson_md_path.write_text(render_lesson_markdown(lesson), encoding="utf-8")
-    lesson_html_path.write_text(render_lesson_html(lesson), encoding="utf-8")
+    lesson_html_path.write_text(
+        render_lesson_html(lesson, lesson_dir=lesson_dir), encoding="utf-8"
+    )
     notes_md_path.write_text(render_notes_markdown(lesson), encoding="utf-8")
     template_payload = build_interaction_template(lesson)
     template_path.write_text(
