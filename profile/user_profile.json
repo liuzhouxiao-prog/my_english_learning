@@ -11,12 +11,12 @@
     "pedagogy_guide": "profile/guides/default_user/pedagogy_guide.md",
     "cast_sheet": "assets/characters/default_user/cast_sheet.png"
   },
-  "updated_at": "2026-12-24T02:55:32Z",
+  "updated_at": "2026-12-24T03:12:40Z",
   "english_level": {
     "baseline_exam": "CET-6 ~480 (5 years ago)",
     "estimated_cefr": "B2-rusty",
     "target_cefr": "B2-solid",
-    "difficulty_offset": -0.05,
+    "difficulty_offset": 0.0,
     "vocabulary_focus": [
       "semiconductor_daily_english",
       "ic_verification_workplace",
@@ -84,7 +84,8 @@
   "learning_diagnostics": {
     "weak_patterns": [
       "No sooner had S + V-ed ... than + S2 + V2-ed ...",
-      "Correct me if I'm wrong, but ..."
+      "Correct me if I'm wrong, but ...",
+      "What tripped us up was ..."
     ],
     "frequent_mistakes": [],
     "preferred_etymology_depth": "root_origin_and_cognates"
@@ -119,9 +120,9 @@
   },
   "stats": {
     "total_lessons": 5,
-    "total_interactions": 3,
-    "current_streak": 1,
+    "total_interactions": 4,
+    "current_streak": 2,
     "last_lesson_date": "2026-12-24",
-    "last_interaction_date": "2026-12-23"
+    "last_interaction_date": "2026-12-24"
   }
 }

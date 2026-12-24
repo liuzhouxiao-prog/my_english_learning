@@ -1,0 +1,117 @@
+{
+  "schema_version": "1.0.0",
+  "lesson_id": "lesson-2026-12-24",
+  "date": "2026-12-24",
+  "recorded_at": "2026-12-24T03:11:45Z",
+  "difficulty_rating": "just_right",
+  "enjoyment_rating": 5,
+  "humor_feedback": "今天难度刚好，趣味度打 5/5 星！",
+  "item_ratings": [
+    {
+      "id": "w_priority",
+      "term": "priority",
+      "type": "word",
+      "status": "mastered"
+    },
+    {
+      "id": "w_bandwidth",
+      "term": "bandwidth",
+      "type": "word",
+      "status": "mastered"
+    },
+    {
+      "id": "w_starve",
+      "term": "starve",
+      "type": "word",
+      "status": "mastered"
+    },
+    {
+      "id": "w_fairness",
+      "term": "fairness",
+      "type": "word",
+      "status": "mastered"
+    },
+    {
+      "id": "w_threshold",
+      "term": "threshold",
+      "type": "word",
+      "status": "mastered"
+    },
+    {
+      "id": "w_bottleneck",
+      "term": "bottleneck",
+      "type": "word",
+      "status": "mastered"
+    },
+    {
+      "id": "w_backfire",
+      "term": "backfire",
+      "type": "word",
+      "status": "mastered"
+    },
+    {
+      "id": "p_corner_case",
+      "term": "corner case",
+      "type": "phrase",
+      "status": "mastered"
+    },
+    {
+      "id": "p_walk_through",
+      "term": "walk through",
+      "type": "phrase",
+      "status": "unfamiliar"
+    },
+    {
+      "id": "p_hog_the_bus",
+      "term": "hog the bus",
+      "type": "phrase",
+      "status": "known"
+    },
+    {
+      "id": "p_hold_off_on",
+      "term": "hold off on",
+      "type": "phrase",
+      "status": "known"
+    },
+    {
+      "id": "s_what_tripped_us_up",
+      "term": "What tripped us up was ...",
+      "type": "pattern",
+      "status": "unfamiliar"
+    },
+    {
+      "id": "s_instead_of_why_dont_we",
+      "term": "Instead of + V-ing ..., why don't we ...?",
+      "type": "pattern",
+      "status": "known"
+    }
+  ],
+  "user_sentences": [],
+  "free_notes": "昨日标为 fuzzy/unfamiliar 的 bottleneck 与 backfire 在今日 DMA 食堂场景中一次性晋升 mastered，hold off on 也顺利升为 known；仅 walk through 与 What tripped us up was ... 排入明日重点复现。",
+  "persona_update_requests": [],
+  "proposal_decisions": [],
+  "auto_soft_updates": [],
+  "profile_adjustments_applied": {
+    "applied_at": "2026-12-24T03:12:40Z",
+    "difficulty_offset_before": -0.05,
+    "difficulty_offset_after": 0.0,
+    "difficulty_offset_delta": 0.05,
+    "srs_items_updated": 13,
+    "srs_summary": {
+      "mastered": 8,
+      "known": 3,
+      "fuzzy": 0,
+      "unfamiliar": 2
+    },
+    "error_tags_recorded": [],
+    "weak_patterns_added": [
+      "What tripped us up was ..."
+    ],
+    "weak_patterns_resolved": [],
+    "streak_before": 1,
+    "streak_after": 2,
+    "persona_updates_applied": [],
+    "proposals_reviewed": [],
+    "auto_soft_updates_applied": []
+  }
+}
