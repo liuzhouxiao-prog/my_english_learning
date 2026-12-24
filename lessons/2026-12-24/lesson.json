@@ -1,0 +1,867 @@
+{
+  "schema_version": "1.0.0",
+  "lesson_id": "lesson-2026-12-24",
+  "date": "2026-12-24",
+  "title_en": "The Greedy DMA Cafeteria Line",
+  "title_zh": "贪吃 DMA 霸占总线食堂窗口",
+  "category": "work",
+  "domains": [
+    "DMA"
+  ],
+  "difficulty_cefr": "B2",
+  "tone_tags": [
+    "humorous",
+    "lively",
+    "slightly_exaggerated",
+    "uplifting"
+  ],
+  "art_style": "Studio Ghibli",
+  "cast": [
+    "protagonist",
+    "rtl_colleague",
+    "dv_lead",
+    "dma_gremlin"
+  ],
+  "scenario_summary_zh": "周四上午 10:10，RTL 搭档兴冲冲把 DMA 0 号通道设成严格最高优先级想拉满带宽，结果在多通道边界场景（corner case）下反而适得其反（backfire），把低优先级通道饿死（starve）造成大瓶颈（bottleneck）！波形背后，戴黄铜护目镜的煤球小怪（dma_gremlin）正系着餐巾在总线食堂窗口疯狂霸占（hog the bus）堆满五十盘金块套餐，后排小精灵端着空碗眼巴巴干等。验证 Lead 用白板食堂排队类比一秒点破：设一道公平突发阈值（threshold）轮流打饭，零饿死、高带宽两全其美，三人说笑着奔赴真食堂干饭！",
+  "panels": [
+    {
+      "panel_number": 1,
+      "image_file": "images/panel_01.png",
+      "scene_description_en": "Bright sunlit Thursday morning in the cozy IC verification studio. RTL colleague proudly shows off a DMA priority speed-up while protagonist prepares to launch a multi-channel corner-case test at his dual-monitor desk (tiny green plush dinosaur perched atop the left monitor).",
+      "image_prompt": "Studio Ghibli hand-drawn 2D anime film still, warm hand-painted watercolor and opaque gouache background, soft cel-shaded characters with fine sepia-ink outlines. Establishing medium-wide shot inside a cozy sunlit digital IC verification studio on a bright Thursday morning with warm golden sunbeams pouring through tall windows and leafy potted plants on the sill. Seated happily at a lived-in wooden desk with dual widescreen monitors displaying bright abstract glowing gold-and-emerald waveform traces (strictly zero text), a mechanical keyboard, ceramic coffee mug, and a tiny cute green plush toy dinosaur perched on top of the left monitor is the youthful 30-year-old Chinese male IC verification engineer from the reference cast sheet (character #3): NO glasses at all, clear bright dark eyes, soft tousled dark-brown hair with airy bangs, cheerful upbeat grin, dressed in his open relaxed light olive-beige cotton overshirt layered over a clean white crewneck tee and relaxed tapered navy trousers. Standing enthusiastically beside his desk gesturing proudly with a dry-erase marker is the fixed 29-year-old Chinese male RTL designer from the reference cast sheet (character #2): neat slightly spiky short black hair, mischievous confident grin, navy-and-white striped polo shirt with a dark lightweight headset resting around his neck, khaki pants. Maintain exact faces, NO glasses on protagonist, hairstyles, outfits, studio warmth, and Studio Ghibli watercolor style from the reference cast sheet. Strictly no text, no speech bubbles, no captions, no letters, no numbers, no logos, no watermarks.",
+      "narration_en": "Thursday, 10:10 AM. A brand-new DMA priority change promises super-fast memory speed.",
+      "narration_zh": "周四上午 10:10。一项全新的 DMA 优先级优化号称能让内存传输快到飞起。",
+      "dialogues": [
+        {
+          "speaker": "rtl_colleague",
+          "en": "Wait till you see this—I gave Channel 0 strict top priority so our big video transfers get max bandwidth!",
+          "zh": "待会儿看效果——我给 0 号通道开了严格最高优先级，这样咱们的视频大块传输就能拿满最大带宽！",
+          "target_ids": [
+            "w_priority",
+            "w_bandwidth"
+          ]
+        },
+        {
+          "speaker": "protagonist",
+          "en": "Nice! Let me run the multi-channel corner case too, just to make sure the other channels stay happy.",
+          "zh": "漂亮！我顺手也跑一下多通道边界极端场景，确认其他通道也能安稳运行。",
+          "target_ids": [
+            "p_corner_case"
+          ]
+        }
+      ]
+    },
+    {
+      "panel_number": 2,
+      "image_file": "images/panel_02.png",
+      "scene_description_en": "Expressive reaction close-up at the dual monitors: the top golden bar blasts at full height while the two lower green bars drop flat to zero, catching RTL colleague completely off guard while protagonist raises an amused eyebrow.",
+      "image_prompt": "Studio Ghibli hand-drawn 2D anime film still, warm hand-painted watercolor and opaque gouache background, soft cel-shaded characters with fine sepia-ink outlines. Expressive medium close-up reaction shot at the same cozy sunlit IC verification desk from the reference panel (tiny green plush dinosaur perched atop the left monitor). The dual widescreen monitors illuminate their faces with warm amber and dim teal light, displaying abstract horizontal throughput bars where one giant glowing gold bar surges at 100% height while two narrow lower green bars lie completely flatlined at zero (pure abstract colored bars only, strictly zero text or numbers). On the left, the youthful 30-year-old protagonist (NO glasses, soft tousled dark-brown hair, open light olive-beige cotton overshirt over clean white tee) points at the two flat lower bars with an amused raised eyebrow; beside him on the right, the lively 29-year-old RTL designer (spiky short black hair, navy-and-white striped polo, dark headset around neck) blinks in startled comic shock holding his marker upright. Maintain exact faces, NO glasses on protagonist, hairstyles, outfits, desk props, and Studio Ghibli watercolor style from the reference images. Strictly no text, no speech bubbles, no captions, no letters, no numbers, no logos, no watermarks.",
+      "narration_en": "Channel 0 flies like a rocket—while Channels 1 and 2 haven't moved a single byte.",
+      "narration_zh": "0 号通道像火箭一样起飞——而 1 号和 2 号通道却连一个字节都没动过。",
+      "dialogues": [
+        {
+          "speaker": "protagonist",
+          "en": "Uh-oh—your strict priority change just backfired! Channel 0 is taking everything while Channel 2 starts to starve.",
+          "zh": "哎呀——你的严格优先级改动直接适得其反了！0 号通道吃干抹净，2 号通道已经开始“饿死”了。",
+          "target_ids": [
+            "w_backfire",
+            "w_starve"
+          ]
+        },
+        {
+          "speaker": "rtl_colleague",
+          "en": "Whoa, hold on! Why did a simple priority boost create a huge bottleneck for the other channels?",
+          "zh": "哇，等等！为啥一个简单的优先级提速，反而给其他通道制造了这么大的瓶颈？",
+          "target_ids": [
+            "w_bottleneck"
+          ]
+        }
+      ]
+    },
+    {
+      "panel_number": 3,
+      "image_file": "images/panel_03.png",
+      "scene_description_en": "DV Lead arrives calmly with his steaming insulated tumbler as protagonist walks him step-by-step through the waveform on the monitor while RTL colleague watches thoughtfully.",
+      "image_prompt": "Studio Ghibli hand-drawn 2D anime film still, warm hand-painted watercolor and opaque gouache background, soft cel-shaded characters with fine sepia-ink outlines. Crisp medium three-shot at the sunlit dual-monitor IC verification desk from the reference panel (tiny green plush dinosaur atop the left monitor, screens displaying abstract gold surge pulses and flat green lines, strictly zero text). Standing calmly behind the desk holding his steaming insulated coffee cup with an encouraging relaxed smile is the fixed 35-year-old Chinese verification lead from the reference cast sheet (character #1: tidy modern short black hair, sleek rectangular glasses, smart-casual charcoal knit vest over crisp sky-blue collared shirt, dark trousers). Seated left, the youthful 30-year-old protagonist (NO glasses, tousled dark-brown hair, open light olive-beige cotton overshirt over clean white tee, navy trousers) gestures clearly along the waveform trace explaining step-by-step, while the 29-year-old RTL designer (spiky short black hair, navy-and-white striped polo, headset around neck) leans forward attentively resting one hand on his chin. Maintain exact faces, NO glasses on protagonist, hairstyles, outfits, and Studio Ghibli watercolor style from the reference images. Strictly no text, no speech bubbles, no captions, no letters, no numbers, no watermarks.",
+      "narration_en": "Before anyone touches the RTL, the verification lead pulls up a chair.",
+      "narration_zh": "趁大家还没动手改代码，验证 Lead 淡定拉过一把椅子。",
+      "dialogues": [
+        {
+          "speaker": "protagonist",
+          "en": "Good timing! Let me walk you through the waveform—Channel 0 never gives up the bus between long bursts.",
+          "zh": "来得正好！我带你一步步过一下波形——0 号通道在长突发之间压根就不肯交出总线。",
+          "target_ids": [
+            "p_walk_through"
+          ]
+        },
+        {
+          "speaker": "dv_lead",
+          "en": "Aha—let's hold off on changing the arbiter until we see how long each burst really lasts.",
+          "zh": "啊哈——咱们先暂缓改仲裁器，先看清楚每一波突发到底持续了多久。",
+          "target_ids": [
+            "p_hold_off_on"
+          ]
+        }
+      ]
+    },
+    {
+      "panel_number": 4,
+      "image_file": "images/panel_04.png",
+      "scene_description_en": "Comedic Studio Ghibli exaggeration peak! Above the dual monitors, the goggled charcoal-and-amber DMA soot-sprite gremlin (dma_gremlin) greedily hogs a tiny wooden cafeteria lunch counter piling up an enormous wobbling tower of glowing golden cube data packets while two tiny polite green sprites wait behind with empty bowls.",
+      "image_prompt": "Studio Ghibli hand-drawn 2D anime film still, warm hand-painted watercolor and opaque gouache background, soft cel-shaded characters with fine sepia-ink outlines. Dynamic slight low-angle comedic fantasy shot inside the cozy sunlit IC verification studio from the reference panel (tiny green plush dinosaur perched atop the left monitor, blank pastel sticky notes on the corkboard). Floating playfully in warm golden sparkles above the dual monitors is a whimsical miniature wooden cafeteria service counter where the mischievous small Studio Ghibli soot-sprite-like glowing charcoal-and-amber DMA gremlin wearing oversized brass aviator goggles (matching the soot-sprite on golden cubes from the reference cast sheet) wears a tiny white napkin bib and greedily hogs the entire counter with a cheeky grin, piling up a hilariously tall wobbling skyscraper of glowing golden-amber cube data packets on a giant lunch tray; lined up right behind it in midair are two tiny cute glowing pastel-green dust sprites holding tiny empty ceramic bowls with comically huge waiting eyes. On the left, the youthful 30-year-old protagonist (NO glasses, tousled dark-brown hair, open light olive-beige cotton overshirt over clean white tee, navy trousers) laughs pointing upward in theatrical disbelief; on the right, the lively 29-year-old RTL designer (navy-and-white striped polo, dark headset around neck) grins sheepishly slapping his forehead; standing behind them, the 35-year-old verification lead (sleek rectangular glasses, charcoal knit vest over sky-blue shirt, insulated cup) chuckles warmly. Maintain exact faces, NO glasses on protagonist, outfits, DMA gremlin design, and Studio Ghibli watercolor style from the reference images. Strictly no text, no speech bubbles, no captions, no letters, no numbers, no logos, no watermarks.",
+      "narration_en": "Inside the AXI arbiter, Channel 0 acts like one hungry guest ordering fifty lunch trays in a row.",
+      "narration_zh": "在 AXI 仲裁器里，0 号通道活像食堂里一口气点五十份套餐的贪吃食客。",
+      "dialogues": [
+        {
+          "speaker": "dv_lead",
+          "en": "Haha, picture a busy lunch line—Channel 0 keeps jumping back to the front to hog the bus!",
+          "zh": "哈哈，想象一下热闹的食堂窗口——0 号通道每次打完又直接插回队头霸占总线！",
+          "target_ids": [
+            "p_hog_the_bus"
+          ]
+        },
+        {
+          "speaker": "protagonist",
+          "en": "Exactly! What tripped us up was letting one high-priority burst run without any fairness limit.",
+          "zh": "太形象了！把咱们坑住的其实就是放任一条高优先级突发连跑不停，完全没设公平性上限。",
+          "target_ids": [
+            "s_what_tripped_us_up",
+            "w_fairness"
+          ]
+        }
+      ]
+    },
+    {
+      "panel_number": 5,
+      "image_file": "images/panel_05.png",
+      "scene_description_en": "Sunlit studio whiteboard sketch! DV Lead draws a crisp geometric burst-threshold gate diagram showing alternating gold and green lanes (strictly zero text) as protagonist and RTL colleague nod with bright lightbulb realization.",
+      "image_prompt": "Studio Ghibli hand-drawn 2D anime film still, warm hand-painted watercolor and opaque gouache background, soft cel-shaded characters with fine sepia-ink outlines. Crisp medium three-shot beside a sunlit studio whiteboard covered in neat colorful geometric diagrams: a large gold lane of stacked square blocks with a clean blue vertical dashed threshold line and curved turn-taking arrows letting two bright green square blocks glide smoothly through a gate (pure geometric blocks and arrows only, strictly zero letters or numbers). Standing center-left beside the whiteboard holding his insulated coffee cup and tapping the blue dashed threshold line with one finger is the fixed 35-year-old verification lead (tidy short black hair, sleek rectangular glasses, charcoal knit vest over sky-blue collared shirt, dark trousers) with a calm mentor smile. Next to him, the lively 29-year-old RTL designer (spiky short black hair, navy-and-white striped polo, headset around neck, holding a dry-erase marker) beams with a sudden eureka grin, while the youthful 30-year-old protagonist (NO glasses, tousled dark-brown hair, open light olive-beige cotton overshirt over clean white tee, navy trousers) nods eagerly. Maintain exact faces, NO glasses on protagonist, hairstyles, outfits, and Studio Ghibli watercolor style from the reference images. Strictly no text, no speech bubbles, no captions, no letters, no numbers, no watermarks.",
+      "narration_en": "A thirty-second lunch-line sketch on the whiteboard makes bus fairness crystal clear.",
+      "narration_zh": "白板上画个三十秒的食堂排队图，总线公平性瞬间一目了然。",
+      "dialogues": [
+        {
+          "speaker": "dv_lead",
+          "en": "Instead of giving Channel 0 unlimited turns, why don't we set a fair burst threshold?",
+          "zh": "与其给 0 号通道无限次打饭机会，咱们不如设一道公平的突发阈值？",
+          "target_ids": [
+            "s_instead_of_why_dont_we",
+            "w_threshold"
+          ]
+        },
+        {
+          "speaker": "rtl_colleague",
+          "en": "Smart! Once Channel 0 hits its burst threshold, it steps aside for one turn so no channel will starve.",
+          "zh": "高明！只要 0 号通道一碰触它的突发阈值，就主动让出一拍给后面，这样谁都不会饿死了。",
+          "target_ids": [
+            "w_threshold",
+            "w_starve"
+          ]
+        }
+      ]
+    },
+    {
+      "panel_number": 6,
+      "image_file": "images/panel_06.png",
+      "scene_description_en": "Upbeat whiteboard collaboration! RTL colleague draws a bright green alternating arrow on the threshold diagram while protagonist checks the 85% bandwidth and fairness math, and on the whiteboard tray the little goggled DMA gremlin sheepishly shares golden cubes with a tiny green sprite.",
+      "image_prompt": "Studio Ghibli hand-drawn 2D anime film still, warm hand-painted watercolor and opaque gouache background, soft cel-shaded characters with fine sepia-ink outlines. Upbeat medium-wide shot at the same sunlit studio whiteboard from the reference image showing the geometric gold-and-green turn-taking block diagram now accented with a crisp bright green curved arrow around the blue threshold line (pure geometric shapes only, strictly zero text, letters, or numbers). Drawing the clean green arrow enthusiastically with his marker is the lively 29-year-old RTL designer (spiky short black hair, navy-and-white striped polo, headset around neck, khaki pants) with a determined cheerful grin. Beside him, the youthful 30-year-old protagonist (NO glasses, tousled dark-brown hair, open light olive-beige cotton overshirt over clean white tee, navy trousers) smiles brightly holding up an approving hand, while the 35-year-old verification lead (sleek rectangular glasses, charcoal knit vest over sky-blue shirt, insulated coffee cup) watches with a warm satisfied nod. Perched playfully on the whiteboard marker tray in the foreground, the tiny goggled charcoal-and-amber DMA soot-sprite gremlin sheepishly hands a tiny glowing golden cube over to one happy tiny pastel-green sprite holding its little bowl. Maintain exact faces, NO glasses on protagonist, hairstyles, outfits, gremlin design, and Studio Ghibli watercolor style from the reference images. Strictly no text, no speech bubbles, no captions, no letters, no numbers, no watermarks.",
+      "narration_en": "High speed AND zero starvation—both goals fit on one clean whiteboard.",
+      "narration_zh": "高带宽和零饿死两手都要抓——一块白板就能算得明明白白。",
+      "dialogues": [
+        {
+          "speaker": "protagonist",
+          "en": "That keeps 85% of the bandwidth for Channel 0 while protecting fairness on every corner case!",
+          "zh": "这样既给 0 号通道留住了 85% 的带宽，又在所有边界极端场景下守住了公平性！",
+          "target_ids": [
+            "w_bandwidth",
+            "w_fairness",
+            "p_corner_case"
+          ]
+        },
+        {
+          "speaker": "rtl_colleague",
+          "en": "Let me fix that counter right now—no more letting one channel hog the bus!",
+          "zh": "我这就去改那个计数器——再也不让单个通道霸占整条总线了！",
+          "target_ids": [
+            "p_hog_the_bus"
+          ]
+        }
+      ]
+    },
+    {
+      "panel_number": 7,
+      "image_file": "images/panel_07.png",
+      "scene_description_en": "Triumphant rerun back at the dual-monitor desk! All three throughput bars glide smoothly in balanced emerald and gold while the goggled DMA gremlin rides a tidy conveyor belt sharing alternating golden and green data cubes cleanly.",
+      "image_prompt": "Studio Ghibli hand-drawn 2D anime film still, warm hand-painted watercolor and opaque gouache background, soft cel-shaded characters with fine sepia-ink outlines. Energetic joyful medium shot back at the sunlit dual-monitor IC verification desk from the reference panel (tiny green plush dinosaur perched proudly atop the left monitor). Both widescreen monitors radiate crisp joyful emerald-and-gold light displaying three smooth, harmoniously flowing parallel waveform curves and balanced bars (strictly zero text on any screen). Gliding happily above the monitors along a neat sparkling wooden conveyor belt, the tiny goggled charcoal-and-amber DMA gremlin waves cheerfully as alternating glowing golden cubes and pastel-green cubes roll smoothly past in orderly balance with twinkling golden sparkles. Seated at the mechanical keyboard in the center, the youthful 30-year-old protagonist (NO glasses, tousled dark-brown hair, open light olive-beige cotton overshirt over clean white tee, navy trousers) gives a radiant thumbs-up with his right hand while his left hand rests on the desk; beside him, the 29-year-old RTL designer (navy-and-white striped polo, headset around neck) pumps his right fist happily while his left hand rests in his pocket; standing calmly on the right, the 35-year-old verification lead (charcoal knit vest over sky-blue shirt, sleek rectangular glasses) smiles warmly holding his insulated coffee cup cleanly with both hands. Maintain exact faces, NO glasses on protagonist, clean natural human hands (two arms per person), hairstyles, outfits, and Studio Ghibli watercolor style from the reference images. Strictly no text, no speech bubbles, no captions, no letters, no numbers, no watermarks.",
+      "narration_en": "Ten minutes later, all three DMA channels move through the arbiter in smooth balance.",
+      "narration_zh": "十分钟后，三条 DMA 通道在仲裁器里排着整齐队伍丝滑通行。",
+      "dialogues": [
+        {
+          "speaker": "protagonist",
+          "en": "Look at those latency curves—zero starvation, zero bottlenecks, and high-priority speed barely dropped 2%!",
+          "zh": "快看这些延迟曲线——零饿死、零瓶颈，而且高优先级速度几乎只降了 2%！",
+          "target_ids": [
+            "w_bottleneck",
+            "w_priority"
+          ]
+        },
+        {
+          "speaker": "dv_lead",
+          "en": "Clean win! That change won't backfire on top-level integration anymore.",
+          "zh": "干得漂亮！这回改动在顶层集成里再也不会适得其反了。",
+          "target_ids": [
+            "w_backfire"
+          ]
+        }
+      ]
+    },
+    {
+      "panel_number": 8,
+      "image_file": "images/panel_08.png",
+      "scene_description_en": "Warm sunlit midday epilogue! Protagonist, RTL colleague, and DV Lead walk happily together toward the sunny studio door laughing about beating the real cafeteria lunch rush while the monitors glow calm green behind them.",
+      "image_prompt": "Studio Ghibli hand-drawn 2D anime film still, warm hand-painted watercolor and opaque gouache background, soft cel-shaded characters with fine sepia-ink outlines. Heartwarming sunlit late-morning medium-wide epilogue shot inside the bright cozy semiconductor engineering studio from the reference panel, filled with sparkling warm midday sunlight pouring through tall windows with leafy potted greenery on the sill and glowing dust motes. Walking cheerfully together past the wooden desk toward the bright studio doorway ready for lunch with huge relaxed smiles and lively laughter are the youthful 30-year-old protagonist (NO glasses, tousled dark-brown hair, open light olive-beige cotton overshirt over clean white tee, navy trousers, cream canvas sneakers), the lively 29-year-old RTL designer (spiky short black hair, navy-and-white striped polo, dark headset around neck, khaki pants, dark sneakers), and the approachable 35-year-old verification lead (tidy short black hair, sleek rectangular glasses, charcoal knit vest over sky-blue collared shirt, dark trousers, holding his insulated tumbler). In the warm sunlit background on the wooden desk, both dual monitors glow calm emerald green (strictly zero text) and the tiny green plush toy dinosaur sits proudly atop the left monitor catching a bright sunbeam. Maintain exact faces, NO glasses on protagonist, clean natural hands, hairstyles, outfits, and Studio Ghibli watercolor style from the reference images. Strictly no text, no speech bubbles, no captions, no letters, no numbers, no logos, no watermarks.",
+      "narration_en": "11:55 AM. Fair arbitration done, regression green, and real lunch is waiting.",
+      "narration_zh": "上午 11:55。公平仲裁稳稳收官，回归全绿，真正的大食堂午饭也在招手啦。",
+      "dialogues": [
+        {
+          "speaker": "rtl_colleague",
+          "en": "Thanks for walking me through that waveform—I promise not to hold off on adding fairness checks next time!",
+          "zh": "谢啦，带我把波形一步步过得明明白白——下次我保证绝不暂缓加公平性检查！",
+          "target_ids": [
+            "p_walk_through",
+            "p_hold_off_on"
+          ]
+        },
+        {
+          "speaker": "protagonist",
+          "en": "Haha, deal! Now let's head to the real cafeteria before the noon rush—I'm starting to starve too!",
+          "zh": "哈哈，一言为定！趁中午高峰前咱们赶紧去真食堂——我也快饿扁啦！",
+          "target_ids": [
+            "w_starve"
+          ]
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "w_priority",
+      "term": "priority",
+      "phonetic": "/praɪˈɒr.ə.ti/",
+      "pos": "n.",
+      "cefr": "B2",
+      "is_review": false,
+      "meaning_zh": "优先级；优先权；优先事项（IC 仲裁中的 high/low priority）",
+      "meaning_en": "The state or level of being treated as more important or served ahead of other tasks, requests, or hardware channels.",
+      "roots": [
+        {
+          "part": "pri / prior",
+          "meaning": "Latin prior: former, earlier, first（在前的、排首位的，与 prime、primary 同源）"
+        },
+        {
+          "part": "-ity",
+          "meaning": "noun suffix: state or quality（抽象名词后缀）"
+        }
+      ],
+      "etymology": "源自拉丁语 prior（在前的、优先的），加上名词后缀 -ity，字面意思就是“排在最前面的资格”。在数字芯片设计里，strict priority（严格优先级）与 round-robin（轮询）是仲裁器的两大基石；在日常职场里，top priority / set priorities 也是站会和排期的高频词。",
+      "memory_hook": "联想拉丁词根 prior（在先）：谁排在队头谁就有 priority——但切记，strict priority 设得太死容易把后排通道饿死！",
+      "derivatives": [
+        {
+          "word": "prioritize",
+          "pos": "v.",
+          "meaning_zh": "按优先级排序；优先处理（如 prioritize tape-out blockers）"
+        },
+        {
+          "word": "prior",
+          "pos": "adj.",
+          "meaning_zh": "先前的、在……之前（如 prior to RTL freeze）"
+        },
+        {
+          "word": "primary",
+          "pos": "adj.",
+          "meaning_zh": "首要的、主要的（同源词根 pri）"
+        },
+        {
+          "word": "high-priority",
+          "pos": "adj.",
+          "meaning_zh": "高优先级的（IC 文档高频合成形容词）"
+        }
+      ],
+      "nuance_compare": "基础词 important 只说“重要”；priority 明确强调“排先后次序”，汇报工作时说 'Closing DMA coverage is our top priority this week' 比 'It is very important' 更干练专业。",
+      "panel_numbers": [
+        1,
+        7
+      ],
+      "extra_examples": [
+        {
+          "en": "Real-time video frames usually get higher priority than background DMA memory copies.",
+          "zh": "实时视频帧通常会拿到比后台 DMA 内存搬运更高的优先级。",
+          "context": "work"
+        },
+        {
+          "en": "Getting our three-year-old to bed by 9:30 PM is our top weekday priority.",
+          "zh": "工作日晚上九点半前把三岁儿子哄睡是咱们全家的头号优先事项。",
+          "context": "life"
+        }
+      ]
+    },
+    {
+      "id": "w_bandwidth",
+      "term": "bandwidth",
+      "phonetic": "/ˈbænd.wɪdθ/",
+      "pos": "n.",
+      "cefr": "B2",
+      "is_review": false,
+      "meaning_zh": "带宽；总线吞吐能力；（外企职场口语高频）个人时间/精力余量",
+      "meaning_en": "The maximum rate of data transfer across a bus or network; in workplace English, a person's available time or mental capacity.",
+      "roots": [
+        {
+          "part": "band",
+          "meaning": "frequency band（频带、波段）"
+        },
+        {
+          "part": "width",
+          "meaning": "Old English wīd (wide) + -th（宽度）"
+        }
+      ],
+      "etymology": "20 世纪无线电与通信工程合成词（band 频带 + width 宽度），原指信号占据的频带宽度，随后成为芯片总线与网络吞吐率的绝对核心词（如 AXI bandwidth、DDR bandwidth）。更妙的是，外企和硅谷工程师把 bandwidth 借用到口语中，优雅表示“一个人的精力/时间带宽”！",
+      "memory_hook": "一词双杀神技能：测 DMA 吞吐用 max bandwidth，跟 PM 礼貌说这周排满腾不出手说 'I don't have the bandwidth for an extra block this week'！",
+      "derivatives": [
+        {
+          "word": "high-bandwidth",
+          "pos": "adj.",
+          "meaning_zh": "高带宽的（如 HBM = High Bandwidth Memory）"
+        },
+        {
+          "word": "broadband",
+          "pos": "n.",
+          "meaning_zh": "宽带"
+        },
+        {
+          "word": "narrowband",
+          "pos": "n.",
+          "meaning_zh": "窄带"
+        }
+      ],
+      "nuance_compare": "技术上比笼统的 speed 更精准（bandwidth 指单位时间的数据吞吐量，latency 才是单次延迟）；职场口语里说 'I'm short on bandwidth' 比生硬的 'I am too busy' 显得从容又专业。",
+      "panel_numbers": [
+        1,
+        6
+      ],
+      "extra_examples": [
+        {
+          "en": "That fairness tweak preserved 85% of the peak DDR bandwidth for the video pipeline.",
+          "zh": "那个公平性调整为视频流水线保留了 85% 的峰值 DDR 带宽。",
+          "context": "work"
+        },
+        {
+          "en": "Sorry, I don't have the bandwidth to review that extra testplan until Friday afternoon.",
+          "zh": "不好意思，这周五下午之前我确实腾不出精力来评审那份额外的测试计划。",
+          "context": "work"
+        }
+      ]
+    },
+    {
+      "id": "w_starve",
+      "term": "starve",
+      "phonetic": "/stɑːv/",
+      "pos": "v.",
+      "cefr": "B2",
+      "is_review": false,
+      "meaning_zh": "饿死；极度饥饿；（IC 总线/仲裁/FIFO）“饿死”、长期拿不到带宽或数据",
+      "meaning_en": "To suffer from extreme lack of food; in IC and systems engineering, to be perpetually denied bus access, CPU cycles, or data.",
+      "roots": [
+        {
+          "part": "steorfan / starve",
+          "meaning": "Old English steorfan: to die, perish（原指枯竭死亡，与德语 sterben 同源；16 世纪起特指饿死）"
+        }
+      ],
+      "etymology": "源自古英语 steorfan（死亡、枯竭），16 世纪起专门指“因断粮而饿死”。计算机与芯片架构师极其形象地借用了这个词：如果仲裁器偏心高优先级通道，让低优先级通道永远抢不到总线授权（grant），就叫 channel starvation / Channel 2 is starving！",
+      "memory_hook": "今天漫画的绝妙双关：第 2 格低优先级 DMA 通道抢不到总线快 starve（饿死），第 8 格忙到中午老爸自己也 starting to starve（饿扁了）！",
+      "derivatives": [
+        {
+          "word": "starvation",
+          "pos": "n.",
+          "meaning_zh": "饥饿；总线/资源饿死（芯片仲裁必考词：bus starvation！）"
+        },
+        {
+          "word": "starving",
+          "pos": "adj.",
+          "meaning_zh": "快饿扁了的（口语：I'm starving!）"
+        },
+        {
+          "word": "bandwidth-starved",
+          "pos": "adj.",
+          "meaning_zh": "带宽严重饥渴/吃不饱的"
+        }
+      ],
+      "nuance_compare": "不要再用中式直译 *Channel 2 gets no data for a long time*！直接用地道 IC 术语：'Low-priority channels will starve under strict priority'，精准又生动。",
+      "panel_numbers": [
+        2,
+        5,
+        8
+      ],
+      "extra_examples": [
+        {
+          "en": "Without an aging counter, low-priority Ethernet queues can easily starve during heavy DMA bursts.",
+          "zh": "如果没有老化计数器，重负载 DMA 突发期间低优先级以太网队列很容易被饿死。",
+          "context": "work"
+        },
+        {
+          "en": "After two hours at the playground, both Daddy and the toddler came home starving!",
+          "zh": "在游乐场疯玩两小时后，老爸和三岁儿子回到家全都饿扁了！",
+          "context": "life"
+        }
+      ]
+    },
+    {
+      "id": "w_fairness",
+      "term": "fairness",
+      "phonetic": "/ˈfeə.nəs/",
+      "pos": "n.",
+      "cefr": "B2",
+      "is_review": false,
+      "meaning_zh": "公平性；公正；（芯片总线仲裁中的）带宽/调度公平性",
+      "meaning_en": "Impartial and reasonable treatment; in hardware arbitration, ensuring every active master receives guaranteed access without starvation.",
+      "roots": [
+        {
+          "part": "fair",
+          "meaning": "Old English fæger: pleasing, clean, free from bias（洁净无偏私的 -> 公平的）"
+        },
+        {
+          "part": "-ness",
+          "meaning": "Old English noun suffix: state or quality（抽象名词后缀）"
+        }
+      ],
+      "etymology": "由古英语形容词 fæger（原意为清澈洁净、毫无偏私，后引申为“公平合理的”）加抽象名词后缀 -ness 构成。在芯片 SoC 互联和 DMA 仲裁架构文档里，arbitration fairness（仲裁公平性）与 latency/throughput 并列三大核心指标！",
+      "memory_hook": "写 UVM 仲裁 scoreboard 时别只测带宽，记得补上一条 fairness check（公平性检查），像食堂阿姨按顺序打饭一样不偏不倚！",
+      "derivatives": [
+        {
+          "word": "fair",
+          "pos": "adj.",
+          "meaning_zh": "公平的；合理的"
+        },
+        {
+          "word": "unfair",
+          "pos": "adj.",
+          "meaning_zh": "不公平的"
+        },
+        {
+          "word": "fairly",
+          "pos": "adv.",
+          "meaning_zh": "公平地；相当地"
+        }
+      ],
+      "nuance_compare": "注意区分 fairness 与 equality：equality 指绝对一刀切平均分（每个通道各 33%）；fairness 则是工程里更聪明的“合理公平”（允许视频通道拿 85%，但保证其他通道每次都能轮到、绝不饿死）。",
+      "panel_numbers": [
+        4,
+        6
+      ],
+      "extra_examples": [
+        {
+          "en": "We added a dedicated fairness assertion to verify that no AXI master waits over 64 cycles.",
+          "zh": "我们加了一条专门的公平性断言，用来验证没有任何 AXI 主设备会等待超过 64 个周期。",
+          "context": "work"
+        },
+        {
+          "en": "In all fairness, Grandma's bedtime routine works much better than any parenting app we tried.",
+          "zh": "平心而论，老妈那套哄睡流程比我们试过的任何育儿 App 都管用得多。",
+          "context": "life"
+        }
+      ]
+    },
+    {
+      "id": "w_threshold",
+      "term": "threshold",
+      "phonetic": "/ˈθreʃ.həʊld/",
+      "pos": "n.",
+      "cefr": "B2",
+      "is_review": false,
+      "meaning_zh": "阈值；临界值；门槛（IC 验证高频词：水位阈值/突发阈值）",
+      "meaning_en": "The exact numeric level, watermark, or point at which a hardware action, alarm, or transition is triggered.",
+      "roots": [
+        {
+          "part": "thresh",
+          "meaning": "Old English þrescan: to tread, trample, thresh（踩踏——进门必踩之处）"
+        },
+        {
+          "part": "-hold",
+          "meaning": "Old English -old / -wold: piece of wood（木条/门槛，与现代动词 hold 并非同源，属拼写类化）"
+        }
+      ],
+      "etymology": "源自古英语 þrescold，本义是家门口底部的木头“门槛”（人进出必踩的木条）。现代工程与科学英语把“跨过门槛触发新状态”的意象发扬光大，成为芯片 Spec 中极高频的“阈值”（如 FIFO watermark threshold 水位阈值、burst threshold 突发阈值、voltage threshold 阈值电压）。",
+      "memory_hook": "把 threshold 记成“门槛”：DMA 连续发包一脚跨过这道“门槛（hit the threshold）”，就得礼貌退一步让别的通道通行！",
+      "derivatives": [
+        {
+          "word": "watermark threshold",
+          "pos": "n. phr.",
+          "meaning_zh": "水位阈值（FIFO 流控核心术语！）"
+        },
+        {
+          "word": "threshold voltage",
+          "pos": "n. phr.",
+          "meaning_zh": "阈值电压（晶体管/工艺基础词）"
+        },
+        {
+          "word": "cross the threshold",
+          "pos": "phr.",
+          "meaning_zh": "跨过门槛；突破临界值"
+        }
+      ],
+      "nuance_compare": "昨天为了平滑过渡用了通用词 limit；今天正式升级到芯片工程最正宗的 threshold——limit 泛指“天花板上限”，而 threshold 精准指“一触碰就触发某个动作切换的临界阈值”（如触发 pause、切换仲裁通道、触发报警）。",
+      "panel_numbers": [
+        5
+      ],
+      "extra_examples": [
+        {
+          "en": "When the FIFO fill level crosses the high-watermark threshold, the controller raises backpressure.",
+          "zh": "当 FIFO 填充水位跨过高水位阈值时，控制器就会拉起背压信号。",
+          "context": "work"
+        },
+        {
+          "en": "Our British Shorthair cat has a very low noise threshold—one vacuum click and she vanishes under the bed.",
+          "zh": "咱家英短蓝白猫对噪音的忍耐阈值极低——吸尘器一响，她瞬间钻床底消失。",
+          "context": "life"
+        }
+      ]
+    },
+    {
+      "id": "w_bottleneck",
+      "term": "bottleneck",
+      "phonetic": "/ˈbɒt.əl.nek/",
+      "pos": "n./v.",
+      "cefr": "B2",
+      "is_review": true,
+      "meaning_zh": "瓶颈；卡脖子环节；限制整体吞吐的窄口",
+      "meaning_en": "A narrow point in a bus, arbiter, or workflow that slows down overall throughput or causes queues to back up.",
+      "roots": [
+        {
+          "part": "bottle",
+          "meaning": "Old French boteille < Late Latin butticula: small vessel（瓶子）"
+        },
+        {
+          "part": "neck",
+          "meaning": "Old English hnecca: neck（细窄瓶口）"
+        }
+      ],
+      "etymology": "由 bottle（瓶子）+ neck（细窄脖子）构成的形象合成词：瓶子再大，水倒出来也全卡在最细的瓶口处。在芯片性能分析和项目复盘里几乎天天出现。",
+      "memory_hook": "【昨日 fuzzy 精准复现】想想今天食堂打饭窗口：0 号通道堵在最窄的“瓶口（bottle + neck）”不走，后面两条通道立刻堵成大 bottleneck！",
+      "derivatives": [
+        {
+          "word": "bottlenecked",
+          "pos": "adj.",
+          "meaning_zh": "卡在瓶颈里的"
+        },
+        {
+          "word": "chokepoint",
+          "pos": "n.",
+          "meaning_zh": "咽喉卡点"
+        },
+        {
+          "word": "throughput",
+          "pos": "n.",
+          "meaning_zh": "吞吐量"
+        }
+      ],
+      "nuance_compare": "记住高频动词搭配：create a bottleneck（制造瓶颈）、hit a bottleneck（撞上瓶颈）、clear/remove a bottleneck（疏通瓶颈）。",
+      "panel_numbers": [
+        2,
+        7
+      ],
+      "extra_examples": [
+        {
+          "en": "Adding fair burst arbitration cleared the memory bottleneck without hurting video speed.",
+          "zh": "加上公平突发仲裁后，既疏通了内存瓶颈，又没伤到视频传输速度。",
+          "context": "work"
+        },
+        {
+          "en": "The checkout counter turned into a huge bottleneck right before the holiday weekend.",
+          "zh": "节前周末一到，超市收银台立刻变成了一个大瓶颈。",
+          "context": "life"
+        }
+      ]
+    },
+    {
+      "id": "w_backfire",
+      "term": "backfire",
+      "phonetic": "/ˌbækˈfaɪər/",
+      "pos": "v.",
+      "cefr": "B2",
+      "is_review": true,
+      "meaning_zh": "适得其反；弄巧成拙；帮了倒忙",
+      "meaning_en": "To produce the opposite result of what was intended, causing an unexpected problem instead of an improvement.",
+      "roots": [
+        {
+          "part": "back",
+          "meaning": "Old English bæc: backward（向后、反向）"
+        },
+        {
+          "part": "fire",
+          "meaning": "Old English fȳr: fire, ignition（点火、开火）"
+        }
+      ],
+      "etymology": "原指发动机或火炮异常“向后回火”烧到自己，引申为“好心做的优化反而事与愿违、适得其反”。",
+      "memory_hook": "【昨日 unfamiliar 强化复现】昨天以太网流控太客气 backfire 了，今天 DMA 严格优先级太霸道也 backfire 了——只要想到“本想提速却开枪回火打中自己（back + fire）”，一辈子忘不掉！",
+      "derivatives": [
+        {
+          "word": "misfire",
+          "pos": "v.",
+          "meaning_zh": "哑火；没起作用"
+        },
+        {
+          "word": "backlash",
+          "pos": "n.",
+          "meaning_zh": "强烈反弹"
+        },
+        {
+          "word": "firepower",
+          "pos": "n.",
+          "meaning_zh": "火力"
+        }
+      ],
+      "nuance_compare": "主语永远是“计划、改动、策略”（如 That priority change backfired / Our shortcut backfired），千万别把人当主语！",
+      "panel_numbers": [
+        2,
+        7
+      ],
+      "extra_examples": [
+        {
+          "en": "Skipping the corner-case check to save ten minutes almost always backfires during regression.",
+          "zh": "为了省十分钟而跳过边界场景检查，跑回归时几乎次次都会适得其反。",
+          "context": "work"
+        },
+        {
+          "en": "Giving our toddler an extra cup of sweet juice right before nap time totally backfired!",
+          "zh": "午睡前多给了三岁儿子一杯甜果汁，结果彻底适得其反，精神得满屋乱跑！",
+          "context": "life"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p_corner_case",
+      "term": "corner case",
+      "is_review": false,
+      "meaning_zh": "边界极端场景；角落极端用例（IC 验证 #1 高频行业表达！）",
+      "literal_vs_idiomatic": "字面是“角落里的情形”，在数字芯片验证里精准对应国内团队天天挂嘴边的“极端边界场景 / corner 用例”——指多个参数同时推到极限值交汇处（多维参数空间的角落）才暴露出来的刁钻 Bug 场景。",
+      "etymology_or_origin": "源自多维工程参数空间的几何隐喻：单一参数取极值叫 edge case（边），多个参数（如最长突发 + 满负载 + 多通道并发）同时取极值交汇的点就落在空间盒子的“角落（corner）”。",
+      "memory_hook": "中文里你说“普通场景全过了，但多通道极端 corner 挂了”，地道英文立刻脱口而出：'The normal tests passed, but the multi-channel corner case failed!'",
+      "register": "workplace / IC industry idiom",
+      "synonyms_or_variants": [
+        "edge case（单一边界场景）",
+        "boundary condition（边界条件）",
+        "stress scenario（压力极限场景）"
+      ],
+      "panel_numbers": [
+        1,
+        6
+      ],
+      "extra_examples": [
+        {
+          "en": "AI tools write standard tests fast, but experienced engineers shine at hunting down tricky corner cases.",
+          "zh": "AI 工具写常规用例很快，但资深工程师最厉害的地方正是揪出刁钻的边界极端场景。",
+          "context": "work"
+        },
+        {
+          "en": "Packing an umbrella on a sunny day felt silly—until a sudden summer corner-case thunderstorm hit!",
+          "zh": "大晴天塞把伞本来觉得多余——直到一场突如其来的夏日极端雷阵雨砸下来！",
+          "context": "life"
+        }
+      ]
+    },
+    {
+      "id": "p_walk_through",
+      "term": "walk through",
+      "is_review": false,
+      "meaning_zh": "带某人一步步过一遍（波形、代码、设计方案或 Bug 根因）",
+      "literal_vs_idiomatic": "字面是“领着某人一步步走穿过去（walk someone through something）”，在跨国芯片团队站会、拉波形调试和设计评审中是使用率第一的职场短语，完美对应中文里的“我带你过一下波形 / 我带大家过一下方案”。",
+      "etymology_or_origin": "源自剧场彩排术语 walk-through（演员先按顺序走一遍台词和走位），20 世纪后期成为科技行业讲解文档、代码和波形的标志性表达。",
+      "memory_hook": "记住固定语序：walk + 人 + through + 事物！下次拉会共享屏幕，一句优雅开场白：'Let me quickly walk you through the DMA waveform.'",
+      "register": "workplace / spoken",
+      "synonyms_or_variants": [
+        "go over step by step（逐步过一遍）",
+        "talk someone through（口头一步步讲清楚）",
+        "step through（单步跟踪）"
+      ],
+      "panel_numbers": [
+        3,
+        8
+      ],
+      "extra_examples": [
+        {
+          "en": "Could you walk me through how the Ethernet pause counter resets after link-down?",
+          "zh": "你能带我一步步过一下链路断开后以太网暂停计数器是怎么复位的吗？",
+          "context": "work"
+        },
+        {
+          "en": "My wife walked me through her conference slides over evening tea so she could time her talk.",
+          "zh": "晚饭后喝茶时，老婆带着我把她的会议 PPT 从头到尾过了一遍，顺便掐一下演讲时间。",
+          "context": "life"
+        }
+      ]
+    },
+    {
+      "id": "p_hog_the_bus",
+      "term": "hog the bus",
+      "is_review": false,
+      "meaning_zh": "霸占总线；独占全部带宽不撒手（IC 仲裁地道幽默表达！）",
+      "literal_vs_idiomatic": "hog 原指贪吃的大肥猪，作动词 hog [something] 是英文里超传神的口语“像大肥猪一样自私霸占”。在芯片架构和验证口语里，hog the bus / hog the bandwidth 精准对应中文团队常说的“把总线全占死了 / 霸占带宽”！",
+      "etymology_or_origin": "hog 源自古英语 hogg（猪）；19 世纪末美式英语衍生出动词 to hog（独占、霸占），如 hog the road（占道）、hog the sofa（霸占沙发），进入硬件界自然成了描述贪心 DMA 主设备的头号神词。",
+      "memory_hook": "脑补第 4 格戴着护目镜的煤球 DMA 小怪霸占整个食堂打饭窗口——它就是在 hog the bus！家里蓝白猫横躺在沙发正中间，也可以笑着说 'The cat is hogging the sofa again!'",
+      "register": "workplace / IC industry idiom & colloquial",
+      "synonyms_or_variants": [
+        "monopolize the bus（垄断总线，偏书面）",
+        "hog the bandwidth（霸占带宽）",
+        "starve other masters（饿死其他主设备）"
+      ],
+      "panel_numbers": [
+        4,
+        6
+      ],
+      "extra_examples": [
+        {
+          "en": "If one DMA master hogs the AXI bus with unthrottled bursts, real-time video will drop frames.",
+          "zh": "如果某个 DMA 主设备用不限流的长突发霸占 AXI 总线，实时视频就会掉帧。",
+          "context": "work"
+        },
+        {
+          "en": "Our British Shorthair cat loves to hog the warmest sunbeam on the living room rug.",
+          "zh": "咱家英短蓝白猫最爱霸占客厅地毯上最暖和的那一块太阳光。",
+          "context": "life"
+        }
+      ]
+    },
+    {
+      "id": "p_hold_off_on",
+      "term": "hold off on",
+      "is_review": true,
+      "meaning_zh": "先暂缓；先别急着（改代码、合分支或做某决定）",
+      "literal_vs_idiomatic": "字面是“伸手挡住先推迟一下”，在英语职场里是礼貌又专业地建议大家“先按兵不动，等查清情况再动手”的高频短语。",
+      "etymology_or_origin": "由 hold off（推迟、暂缓）+ 介词 on（针对某项行动）组成；介词 on 后面接名词或动名词 V-ing（hold off on changing / hold off on merging）。",
+      "memory_hook": "【昨日 fuzzy 精准复现】记住黄金介词链：hold + off + on + V-ing！看到 Bug 先别急着乱改 RTL：'Let's hold off on changing the arbiter until we see the waveform!'",
+      "register": "workplace / spoken",
+      "synonyms_or_variants": [
+        "pause before doing（动手前先暂停）",
+        "put on hold（暂缓搁置）",
+        "wait on（先等一下）"
+      ],
+      "panel_numbers": [
+        3,
+        8
+      ],
+      "extra_examples": [
+        {
+          "en": "Let's hold off on signing off coverage until the DMA fairness corner case passes.",
+          "zh": "在 DMA 公平性边界场景通过之前，咱们先暂缓签核覆盖率吧。",
+          "context": "work"
+        },
+        {
+          "en": "We decided to hold off on opening the big dinosaur box until after dinner.",
+          "zh": "我们决定晚饭后再拆那个大恐龙礼盒。",
+          "context": "life"
+        }
+      ]
+    }
+  ],
+  "sentence_patterns": [
+    {
+      "id": "s_what_tripped_us_up",
+      "pattern": "What tripped us up was ...",
+      "is_review": false,
+      "function_zh": "把咱们绊倒/坑住的其实是……（站会复盘、讲解 Bug 根因与排坑经验时极度地道自然的主语从句强调句！）",
+      "structure_breakdown": "主语从句 What tripped us up（trip someone up = 绊倒某人/把某人坑了）+ 系动词 was + 动名词短语 / 名词短语 / that 从句（精准点出真正踩到的坑）。",
+      "usage_notes": "比起教科书腔的 'The mistake we made was...'，用 'What tripped us up was...' 既诚恳接地气，又带一点“一起踩坑一起成长”的团队感，非常适合无指责复盘（blameless post-mortem）！",
+      "common_pitfalls_zh": "① 注意 trip up 过去式双写 p：tripped（不是 *triped*），人称代词放中间（tripped us up，不能说 *tripped up us*）；② was 后面接动作时用动名词 V-ing（was letting... / was forgetting...）最地道流畅。",
+      "panel_numbers": [
+        4
+      ],
+      "extra_examples": [
+        {
+          "en": "What tripped us up was assuming both teams used the same byte alignment in the video spec.",
+          "zh": "把咱们坑住的其实是默认两边团队在视频规范里用了相同的字节对齐方式。",
+          "context": "work"
+        },
+        {
+          "en": "What tripped us up at bedtime was promising 'just one quick dinosaur story' without picking the shortest book first!",
+          "zh": "睡前把咱们坑住的其实是答应了“只讲一个小恐龙故事”，却没提前挑最薄的那本！",
+          "context": "life"
+        }
+      ]
+    },
+    {
+      "id": "s_instead_of_why_dont_we",
+      "pattern": "Instead of + V-ing ..., why don't we ...?",
+      "is_review": false,
+      "function_zh": "与其……，咱们不如……？（比 Rather than 更口语高频的建设性提议神句，开会提优化方案、在家商量计划都百搭！）",
+      "structure_breakdown": "介词短语 Instead of + 动名词 V-ing / 名词（要放弃的旧方案）+ 逗号 + 友好提议句 why don't we + 动词原形（更聪明的新方案）？",
+      "usage_notes": "和前天学的 `Rather than V-ing ..., why don't we ...?` 是完美双胞胎！Instead of 在日常口语和站会里出现频率更高、语气更轻松，能把“否定别人”瞬间变成“一起头脑风暴”。",
+      "common_pitfalls_zh": "高频避坑：of 是介词，后面接动词必须变成 V-ing（✅ Instead of giving...，❌ *Instead of give...*）；而且 why don't we 后面直接跟动词原形（✅ why don't we set...，不要多加 to）！",
+      "panel_numbers": [
+        5
+      ],
+      "extra_examples": [
+        {
+          "en": "Instead of running all 5,000 seeds right away, why don't we run a 5-minute sanity check first?",
+          "zh": "与其一上来就跑 5000 条种子，咱们不如先跑个 5 分钟的基础冒烟检查？",
+          "context": "work"
+        },
+        {
+          "en": "Instead of cooking a huge meal tonight, why don't we grab Grandma's favorite noodles together?",
+          "zh": "与其今晚大费周章做一桌菜，咱们不如一起去吃老妈最爱的那家面馆？",
+          "context": "life"
+        }
+      ]
+    }
+  ],
+  "daily_checkin_prompts": [
+    {
+      "prompt_id": "chk_01_comprehension",
+      "type": "comprehension",
+      "prompt_zh": "昨日复现秒检：今天把你昨天标为模糊/不熟的 3 个词句——`bottleneck`、`backfire`、`hold off on`——全部搬进了 DMA 食堂排队场景里！这回是不是一秒就能反应出它们的意思了？顺便挑 1 个今天新学的 IC 词（如 `starve` / `hog the bus` / `threshold`）聊聊感受！",
+      "prompt_en": "Yesterday's SRS check: Do 'bottleneck', 'backfire', and 'hold off on' feel much clearer in today's DMA cafeteria story? Also pick 1 new IC term ('starve', 'hog the bus', or 'threshold') that clicked for you!",
+      "target_ids": [
+        "w_bottleneck",
+        "w_backfire",
+        "p_hold_off_on",
+        "w_starve",
+        "p_hog_the_bus",
+        "w_threshold"
+      ]
+    },
+    {
+      "prompt_id": "chk_02_sentence",
+      "type": "sentence_making",
+      "prompt_zh": "一句实战造句：用今天的句型（`What tripped us up was ...` 或 `Instead of V-ing ..., why don't we ...?`）搭配任意 1 个词（比如 `backfire` / `corner case` / `walk through` / `bandwidth`），造 1 句真实的工作或生活英文！",
+      "prompt_en": "Write 1 original sentence using 'What tripped us up was ...' or 'Instead of V-ing ..., why don't we ...?' with any target from today!",
+      "target_ids": [
+        "s_what_tripped_us_up",
+        "s_instead_of_why_dont_we",
+        "w_backfire",
+        "p_corner_case",
+        "p_walk_through",
+        "w_bandwidth"
+      ]
+    },
+    {
+      "prompt_id": "chk_03_rating",
+      "type": "self_rating",
+      "prompt_zh": "一句话超轻量打卡：直接用页面里的「一键复制去对话打卡」或回一句大白话（无需 JSON！）——告诉我今天好玩几分、难度如何、还有哪些词模糊，以及顺便回复要不要批准待审提案 `P-0002`（加入 AI 辅助验证场景）！",
+      "prompt_en": "Reply in one casual sentence (or paste from the 1-click composer) with fun/difficulty ratings, any fuzzy items, and whether to approve proposal P-0002!",
+      "target_ids": [
+        "w_priority",
+        "w_bandwidth",
+        "w_starve",
+        "w_fairness",
+        "w_threshold",
+        "w_bottleneck",
+        "w_backfire",
+        "p_corner_case",
+        "p_walk_through",
+        "p_hog_the_bus",
+        "p_hold_off_on",
+        "s_what_tripped_us_up",
+        "s_instead_of_why_dont_we"
+      ]
+    }
+  ]
+}

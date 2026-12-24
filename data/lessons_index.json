@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-23T08:00:13Z",
+  "updated_at": "2026-12-24T02:55:32Z",
   "lessons": [
     {
       "date": "2026-12-18",
@@ -84,6 +84,26 @@
       "interaction_recorded": true,
       "difficulty_rating": "just_right",
       "path": "lessons/2026-12-23"
+    },
+    {
+      "date": "2026-12-24",
+      "lesson_id": "lesson-2026-12-24",
+      "title_en": "The Greedy DMA Cafeteria Line",
+      "title_zh": "贪吃 DMA 霸占总线食堂窗口",
+      "category": "work",
+      "domains": [
+        "DMA"
+      ],
+      "panel_count": 8,
+      "target_counts": {
+        "words": 7,
+        "phrases": 4,
+        "patterns": 2,
+        "reviews": 3
+      },
+      "interaction_recorded": false,
+      "difficulty_rating": null,
+      "path": "lessons/2026-12-24"
     }
   ]
 }

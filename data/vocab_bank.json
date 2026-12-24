@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-23T08:00:13Z",
+  "updated_at": "2026-12-24T02:55:32Z",
   "items": [
     {
       "id": "w_intermittent",
@@ -844,9 +844,10 @@
       "pos": "n./v.",
       "meaning_zh": "瓶颈；卡脖子环节；限制整体速度的窄口",
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "lesson_dates": [
-        "2026-12-23"
+        "2026-12-23",
+        "2026-12-24"
       ],
       "status": "fuzzy",
       "ease_factor": 2.35,
@@ -854,7 +855,8 @@
       "repetitions": 0,
       "next_review_date": "2026-12-24",
       "domain_tags": [
-        "Ethernet"
+        "Ethernet",
+        "DMA"
       ]
     },
     {
@@ -865,9 +867,10 @@
       "pos": "v.",
       "meaning_zh": "适得其反；弄巧成拙；产生反效果",
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "lesson_dates": [
-        "2026-12-23"
+        "2026-12-23",
+        "2026-12-24"
       ],
       "status": "learning",
       "ease_factor": 2.25,
@@ -875,7 +878,8 @@
       "repetitions": 0,
       "next_review_date": "2026-12-24",
       "domain_tags": [
-        "Ethernet"
+        "Ethernet",
+        "DMA"
       ]
     },
     {
@@ -949,9 +953,10 @@
       "pos": "phrase",
       "meaning_zh": "先暂缓；先别急着（合代码、冻结分支或做某决定）",
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "lesson_dates": [
-        "2026-12-23"
+        "2026-12-23",
+        "2026-12-24"
       ],
       "status": "fuzzy",
       "ease_factor": 2.35,
@@ -959,7 +964,8 @@
       "repetitions": 0,
       "next_review_date": "2026-12-24",
       "domain_tags": [
-        "Ethernet"
+        "Ethernet",
+        "DMA"
       ]
     },
     {
@@ -1023,6 +1029,216 @@
       "next_review_date": "2026-12-26",
       "domain_tags": [
         "Ethernet"
+      ]
+    },
+    {
+      "id": "w_priority",
+      "type": "word",
+      "term": "priority",
+      "phonetic": "/praɪˈɒr.ə.ti/",
+      "pos": "n.",
+      "meaning_zh": "优先级；优先权；优先事项（IC 仲裁中的 high/low priority）",
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-24",
+      "lesson_dates": [
+        "2026-12-24"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-25",
+      "domain_tags": [
+        "DMA"
+      ]
+    },
+    {
+      "id": "w_bandwidth",
+      "type": "word",
+      "term": "bandwidth",
+      "phonetic": "/ˈbænd.wɪdθ/",
+      "pos": "n.",
+      "meaning_zh": "带宽；总线吞吐能力；（外企职场口语高频）个人时间/精力余量",
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-24",
+      "lesson_dates": [
+        "2026-12-24"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-25",
+      "domain_tags": [
+        "DMA"
+      ]
+    },
+    {
+      "id": "w_starve",
+      "type": "word",
+      "term": "starve",
+      "phonetic": "/stɑːv/",
+      "pos": "v.",
+      "meaning_zh": "饿死；极度饥饿；（IC 总线/仲裁/FIFO）“饿死”、长期拿不到带宽或数据",
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-24",
+      "lesson_dates": [
+        "2026-12-24"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-25",
+      "domain_tags": [
+        "DMA"
+      ]
+    },
+    {
+      "id": "w_fairness",
+      "type": "word",
+      "term": "fairness",
+      "phonetic": "/ˈfeə.nəs/",
+      "pos": "n.",
+      "meaning_zh": "公平性；公正；（芯片总线仲裁中的）带宽/调度公平性",
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-24",
+      "lesson_dates": [
+        "2026-12-24"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-25",
+      "domain_tags": [
+        "DMA"
+      ]
+    },
+    {
+      "id": "w_threshold",
+      "type": "word",
+      "term": "threshold",
+      "phonetic": "/ˈθreʃ.həʊld/",
+      "pos": "n.",
+      "meaning_zh": "阈值；临界值；门槛（IC 验证高频词：水位阈值/突发阈值）",
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-24",
+      "lesson_dates": [
+        "2026-12-24"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-25",
+      "domain_tags": [
+        "DMA"
+      ]
+    },
+    {
+      "id": "p_corner_case",
+      "type": "phrase",
+      "term": "corner case",
+      "phonetic": "",
+      "pos": "phrase",
+      "meaning_zh": "边界极端场景；角落极端用例（IC 验证 #1 高频行业表达！）",
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-24",
+      "lesson_dates": [
+        "2026-12-24"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-25",
+      "domain_tags": [
+        "DMA"
+      ]
+    },
+    {
+      "id": "p_walk_through",
+      "type": "phrase",
+      "term": "walk through",
+      "phonetic": "",
+      "pos": "phrase",
+      "meaning_zh": "带某人一步步过一遍（波形、代码、设计方案或 Bug 根因）",
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-24",
+      "lesson_dates": [
+        "2026-12-24"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-25",
+      "domain_tags": [
+        "DMA"
+      ]
+    },
+    {
+      "id": "p_hog_the_bus",
+      "type": "phrase",
+      "term": "hog the bus",
+      "phonetic": "",
+      "pos": "phrase",
+      "meaning_zh": "霸占总线；独占全部带宽不撒手（IC 仲裁地道幽默表达！）",
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-24",
+      "lesson_dates": [
+        "2026-12-24"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-25",
+      "domain_tags": [
+        "DMA"
+      ]
+    },
+    {
+      "id": "s_what_tripped_us_up",
+      "type": "pattern",
+      "term": "What tripped us up was ...",
+      "phonetic": "",
+      "pos": "pattern",
+      "meaning_zh": "把咱们绊倒/坑住的其实是……（站会复盘、讲解 Bug 根因与排坑经验时极度地道自然的主语从句强调句！）",
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-24",
+      "lesson_dates": [
+        "2026-12-24"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-25",
+      "domain_tags": [
+        "DMA"
+      ]
+    },
+    {
+      "id": "s_instead_of_why_dont_we",
+      "type": "pattern",
+      "term": "Instead of + V-ing ..., why don't we ...?",
+      "phonetic": "",
+      "pos": "pattern",
+      "meaning_zh": "与其……，咱们不如……？（比 Rather than 更口语高频的建设性提议神句，开会提优化方案、在家商量计划都百搭！）",
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-24",
+      "lesson_dates": [
+        "2026-12-24"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-25",
+      "domain_tags": [
+        "DMA"
       ]
     }
   ]
