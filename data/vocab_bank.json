@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-24T03:12:40Z",
+  "updated_at": "2026-12-25T02:06:15Z",
   "items": [
     {
       "id": "w_intermittent",
@@ -52,10 +52,11 @@
       "pos": "n.",
       "meaning_zh": "罪魁祸首；（故障、Bug 或麻烦的）元凶",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-25",
       "lesson_dates": [
         "2026-12-18",
-        "2026-12-23"
+        "2026-12-23",
+        "2026-12-25"
       ],
       "status": "learning",
       "ease_factor": 2.1,
@@ -64,7 +65,11 @@
       "next_review_date": "2026-12-24",
       "domain_tags": [
         "DMA",
-        "Ethernet"
+        "Ethernet",
+        "Video",
+        "3-year-old son",
+        "wife (PhD candidate)",
+        "British Shorthair blue-and-white cat"
       ]
     },
     {
@@ -1165,9 +1170,10 @@
       "pos": "phrase",
       "meaning_zh": "带某人一步步过一遍（波形、代码、设计方案或 Bug 根因）",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-25",
       "lesson_dates": [
-        "2026-12-24"
+        "2026-12-24",
+        "2026-12-25"
       ],
       "status": "learning",
       "ease_factor": 2.25,
@@ -1175,7 +1181,11 @@
       "repetitions": 0,
       "next_review_date": "2026-12-25",
       "domain_tags": [
-        "DMA"
+        "DMA",
+        "Video",
+        "3-year-old son",
+        "wife (PhD candidate)",
+        "British Shorthair blue-and-white cat"
       ]
     },
     {
@@ -1207,9 +1217,10 @@
       "pos": "pattern",
       "meaning_zh": "把咱们绊倒/坑住的其实是……（站会复盘、讲解 Bug 根因与排坑经验时极度地道自然的主语从句强调句！）",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-25",
       "lesson_dates": [
-        "2026-12-24"
+        "2026-12-24",
+        "2026-12-25"
       ],
       "status": "learning",
       "ease_factor": 2.25,
@@ -1217,7 +1228,11 @@
       "repetitions": 0,
       "next_review_date": "2026-12-25",
       "domain_tags": [
-        "DMA"
+        "DMA",
+        "Video",
+        "3-year-old son",
+        "wife (PhD candidate)",
+        "British Shorthair blue-and-white cat"
       ]
     },
     {
@@ -1239,6 +1254,246 @@
       "next_review_date": "2026-12-27",
       "domain_tags": [
         "DMA"
+      ]
+    },
+    {
+      "id": "w_align",
+      "type": "word",
+      "term": "align",
+      "phonetic": "/əˈlaɪn/",
+      "pos": "v.",
+      "meaning_zh": "对齐；校准；（团队/需求/硬件信号）保持一致",
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
+      "lesson_dates": [
+        "2026-12-25"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-26",
+      "domain_tags": [
+        "Video",
+        "3-year-old son",
+        "wife (PhD candidate)",
+        "British Shorthair blue-and-white cat"
+      ]
+    },
+    {
+      "id": "w_clue",
+      "type": "word",
+      "term": "clue",
+      "phonetic": "/kluː/",
+      "pos": "n.",
+      "meaning_zh": "线索；破案关键提示；端倪",
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
+      "lesson_dates": [
+        "2026-12-25"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-26",
+      "domain_tags": [
+        "Video",
+        "3-year-old son",
+        "wife (PhD candidate)",
+        "British Shorthair blue-and-white cat"
+      ]
+    },
+    {
+      "id": "w_invert",
+      "type": "word",
+      "term": "invert",
+      "phonetic": "/ɪnˈvɜːt/",
+      "pos": "v.",
+      "meaning_zh": "反转；倒置；使（电路信号/极性/图像）上下或高低翻转",
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
+      "lesson_dates": [
+        "2026-12-25"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-26",
+      "domain_tags": [
+        "Video",
+        "3-year-old son",
+        "wife (PhD candidate)",
+        "British Shorthair blue-and-white cat"
+      ]
+    },
+    {
+      "id": "w_polarity",
+      "type": "word",
+      "term": "polarity",
+      "phonetic": "/pəˈlær.ə.ti/",
+      "pos": "n.",
+      "meaning_zh": "极性；（电路信号/电平）正负或高低有效特性",
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
+      "lesson_dates": [
+        "2026-12-25"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-26",
+      "domain_tags": [
+        "Video",
+        "3-year-old son",
+        "wife (PhD candidate)",
+        "British Shorthair blue-and-white cat"
+      ]
+    },
+    {
+      "id": "w_assumption",
+      "type": "word",
+      "term": "assumption",
+      "phonetic": "/əˈsʌmp.ʃən/",
+      "pos": "n.",
+      "meaning_zh": "默认假设；想当然的前提（IC 排坑最高频词之一！）",
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
+      "lesson_dates": [
+        "2026-12-25"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-26",
+      "domain_tags": [
+        "Video",
+        "3-year-old son",
+        "wife (PhD candidate)",
+        "British Shorthair blue-and-white cat"
+      ]
+    },
+    {
+      "id": "p_active_low",
+      "type": "phrase",
+      "term": "active-low",
+      "phonetic": "",
+      "pos": "phrase",
+      "meaning_zh": "低电平有效（IC 硬件/验证必知行业表达！对应 active-high 高电平有效）",
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
+      "lesson_dates": [
+        "2026-12-25"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-26",
+      "domain_tags": [
+        "Video",
+        "3-year-old son",
+        "wife (PhD candidate)",
+        "British Shorthair blue-and-white cat"
+      ]
+    },
+    {
+      "id": "p_step_away_from",
+      "type": "phrase",
+      "term": "step away from",
+      "phonetic": "",
+      "pos": "phrase",
+      "meaning_zh": "暂时抽身离开；放一放（屏幕/难题/工位）换换脑子",
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
+      "lesson_dates": [
+        "2026-12-25"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-26",
+      "domain_tags": [
+        "Video",
+        "3-year-old son",
+        "wife (PhD candidate)",
+        "British Shorthair blue-and-white cat"
+      ]
+    },
+    {
+      "id": "p_click_into_place",
+      "type": "phrase",
+      "term": "click into place",
+      "phonetic": "",
+      "pos": "phrase",
+      "meaning_zh": "豁然开朗；严丝合缝地对上了；所有线索瞬间串联想通",
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
+      "lesson_dates": [
+        "2026-12-25"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-26",
+      "domain_tags": [
+        "Video",
+        "3-year-old son",
+        "wife (PhD candidate)",
+        "British Shorthair blue-and-white cat"
+      ]
+    },
+    {
+      "id": "s_no_wonder",
+      "type": "pattern",
+      "term": "No wonder + clause!",
+      "phonetic": "",
+      "pos": "pattern",
+      "meaning_zh": "难怪……！怪不得……！（恍然大悟、找到根因或听完解释瞬间拍大腿的超高频口语神句！）",
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
+      "lesson_dates": [
+        "2026-12-25"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-26",
+      "domain_tags": [
+        "Video",
+        "3-year-old son",
+        "wife (PhD candidate)",
+        "British Shorthair blue-and-white cat"
+      ]
+    },
+    {
+      "id": "s_funny_enough",
+      "type": "pattern",
+      "term": "Funny enough, ...",
+      "phonetic": "",
+      "pos": "pattern",
+      "meaning_zh": "说来也巧 / 有意思的是，……（轻松自然引出巧合、意外收获或幽默反转的地道口语开场白！）",
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
+      "lesson_dates": [
+        "2026-12-25"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-26",
+      "domain_tags": [
+        "Video",
+        "3-year-old son",
+        "wife (PhD candidate)",
+        "British Shorthair blue-and-white cat"
       ]
     }
   ]

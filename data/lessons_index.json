@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-24T03:12:40Z",
+  "updated_at": "2026-12-25T02:06:15Z",
   "lessons": [
     {
       "date": "2026-12-18",
@@ -104,6 +104,29 @@
       "interaction_recorded": true,
       "difficulty_rating": "just_right",
       "path": "lessons/2026-12-24"
+    },
+    {
+      "date": "2026-12-25",
+      "lesson_id": "lesson-2026-12-25",
+      "title_en": "The Crayon Dragon Waveform",
+      "title_zh": "三岁娃的蜡笔“龙牙波形”破案记",
+      "category": "crossover",
+      "domains": [
+        "Video",
+        "3-year-old son",
+        "wife (PhD candidate)",
+        "British Shorthair blue-and-white cat"
+      ],
+      "panel_count": 8,
+      "target_counts": {
+        "words": 6,
+        "phrases": 4,
+        "patterns": 3,
+        "reviews": 3
+      },
+      "interaction_recorded": false,
+      "difficulty_rating": null,
+      "path": "lessons/2026-12-25"
     }
   ]
 }
