@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-25T02:06:15Z",
+  "updated_at": "2026-12-30T02:21:21Z",
   "lessons": [
     {
       "date": "2026-12-18",
@@ -127,6 +127,26 @@
       "interaction_recorded": false,
       "difficulty_rating": null,
       "path": "lessons/2026-12-25"
+    },
+    {
+      "date": "2026-12-30",
+      "lesson_id": "lesson-2026-12-30",
+      "title_en": "The 1-Bit CRC Ghost",
+      "title_zh": "以太网回归里的“1 比特幽灵”",
+      "category": "work",
+      "domains": [
+        "Ethernet"
+      ],
+      "panel_count": 8,
+      "target_counts": {
+        "words": 5,
+        "phrases": 4,
+        "patterns": 3,
+        "reviews": 2
+      },
+      "interaction_recorded": false,
+      "difficulty_rating": null,
+      "path": "lessons/2026-12-30"
     }
   ]
 }

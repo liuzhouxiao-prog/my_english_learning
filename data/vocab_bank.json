@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-25T02:06:15Z",
+  "updated_at": "2026-12-30T02:21:21Z",
   "items": [
     {
       "id": "w_intermittent",
@@ -145,10 +145,11 @@
       "pos": "phrase",
       "meaning_zh": "精准锁定（根因、细节、时间）；把飘忽的问题钉死",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-30",
       "lesson_dates": [
         "2026-12-18",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-30"
       ],
       "status": "fuzzy",
       "ease_factor": 2.35,
@@ -160,7 +161,8 @@
         "3-year-old son",
         "wife (PhD candidate)",
         "mother (primary childcare helper)",
-        "British Shorthair blue-and-white cat"
+        "British Shorthair blue-and-white cat",
+        "Ethernet"
       ]
     },
     {
@@ -215,10 +217,11 @@
       "pos": "pattern",
       "meaning_zh": "如果我说错了请纠正我，但……（职场高情商礼貌质疑、指正 Bug 或对齐 Spec 的黄金开场白）",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-30",
       "lesson_dates": [
         "2026-12-18",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-30"
       ],
       "status": "fuzzy",
       "ease_factor": 2.35,
@@ -230,7 +233,8 @@
         "3-year-old son",
         "wife (PhD candidate)",
         "mother (primary childcare helper)",
-        "British Shorthair blue-and-white cat"
+        "British Shorthair blue-and-white cat",
+        "Ethernet"
       ]
     },
     {
@@ -1494,6 +1498,216 @@
         "3-year-old son",
         "wife (PhD candidate)",
         "British Shorthair blue-and-white cat"
+      ]
+    },
+    {
+      "id": "w_corrupt",
+      "type": "word",
+      "term": "corrupt",
+      "phonetic": "/kəˈrʌpt/",
+      "pos": "v./adj.",
+      "meaning_zh": "（使数据、文件、数据包等）损坏、出错；受污染/已损坏的；（也指）腐败的",
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30",
+      "lesson_dates": [
+        "2026-12-30"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-31",
+      "domain_tags": [
+        "Ethernet"
+      ]
+    },
+    {
+      "id": "w_isolate",
+      "type": "word",
+      "term": "isolate",
+      "phonetic": "/ˈaɪ.sə.leɪt/",
+      "pos": "v.",
+      "meaning_zh": "隔离；将（故障、变量或模块）单独分离出来以便定位",
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30",
+      "lesson_dates": [
+        "2026-12-30"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-31",
+      "domain_tags": [
+        "Ethernet"
+      ]
+    },
+    {
+      "id": "w_ambiguous",
+      "type": "word",
+      "term": "ambiguous",
+      "phonetic": "/æmˈbɪɡ.ju.əs/",
+      "pos": "adj.",
+      "meaning_zh": "含糊不清的；模棱两可的；有歧义的（可作两种以上解读）",
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30",
+      "lesson_dates": [
+        "2026-12-30"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-31",
+      "domain_tags": [
+        "Ethernet"
+      ]
+    },
+    {
+      "id": "w_trace",
+      "type": "word",
+      "term": "trace",
+      "phonetic": "/treɪs/",
+      "pos": "v./n.",
+      "meaning_zh": "v. 追踪、溯源（故障源头）；n.【IC 高频】波形轨迹、日志踪迹",
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30",
+      "lesson_dates": [
+        "2026-12-30"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-31",
+      "domain_tags": [
+        "Ethernet"
+      ]
+    },
+    {
+      "id": "w_clarify",
+      "type": "word",
+      "term": "clarify",
+      "phonetic": "/ˈklær.ə.faɪ/",
+      "pos": "v.",
+      "meaning_zh": "澄清；把（疑问、规范、边界条件）讲清楚、说明白",
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30",
+      "lesson_dates": [
+        "2026-12-30"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-31",
+      "domain_tags": [
+        "Ethernet"
+      ]
+    },
+    {
+      "id": "p_narrow_down",
+      "type": "phrase",
+      "term": "narrow down",
+      "phonetic": "",
+      "pos": "phrase",
+      "meaning_zh": "（逐步）缩小范围；筛选排除以锁定目标",
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30",
+      "lesson_dates": [
+        "2026-12-30"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-31",
+      "domain_tags": [
+        "Ethernet"
+      ]
+    },
+    {
+      "id": "p_slip_through_the_cracks",
+      "type": "phrase",
+      "term": "slip through the cracks",
+      "phonetic": "",
+      "pos": "phrase",
+      "meaning_zh": "成为漏网之鱼；从缝隙里溜掉（逃过检查、测试或流程而没被发现）",
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30",
+      "lesson_dates": [
+        "2026-12-30"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-31",
+      "domain_tags": [
+        "Ethernet"
+      ]
+    },
+    {
+      "id": "p_sign_off_on",
+      "type": "phrase",
+      "term": "sign off on",
+      "phonetic": "",
+      "pos": "phrase",
+      "meaning_zh": "【IC 职场核心】签核确认；正式批准、拍板放行（对应国内 IC 团队常说的“sign-off / 签核”）",
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30",
+      "lesson_dates": [
+        "2026-12-30"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-31",
+      "domain_tags": [
+        "Ethernet"
+      ]
+    },
+    {
+      "id": "s_to_be_fair",
+      "type": "pattern",
+      "term": "To be fair, ...",
+      "phonetic": "",
+      "pos": "pattern",
+      "meaning_zh": "公平地说 / 说句公道话，……（职场复盘、RTL-vs-DV 对齐或日常聊天时替对方说话、缓冲情绪、显格局的高情商句首表达！）",
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30",
+      "lesson_dates": [
+        "2026-12-30"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-31",
+      "domain_tags": [
+        "Ethernet"
+      ]
+    },
+    {
+      "id": "s_its_a_good_thing",
+      "type": "pattern",
+      "term": "It's a good thing (that) ...",
+      "phonetic": "",
+      "pos": "pattern",
+      "meaning_zh": "幸好…… / 多亏……（才没酿成大麻烦）——表达庆幸、长舒一口气的最地道口语句型！",
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30",
+      "lesson_dates": [
+        "2026-12-30"
+      ],
+      "status": "new",
+      "ease_factor": 2.5,
+      "interval_days": 1,
+      "repetitions": 0,
+      "next_review_date": "2026-12-31",
+      "domain_tags": [
+        "Ethernet"
       ]
     }
   ]

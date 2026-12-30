@@ -1,0 +1,117 @@
+{
+  "schema_version": "1.0.0",
+  "lesson_id": "lesson-2026-12-30",
+  "date": "2026-12-30",
+  "recorded_at": "",
+  "difficulty_rating": "",
+  "enjoyment_rating": null,
+  "humor_feedback": "",
+  "item_ratings": [
+    {
+      "id": "w_corrupt",
+      "term": "corrupt",
+      "type": "word",
+      "status": ""
+    },
+    {
+      "id": "w_isolate",
+      "term": "isolate",
+      "type": "word",
+      "status": ""
+    },
+    {
+      "id": "w_ambiguous",
+      "term": "ambiguous",
+      "type": "word",
+      "status": ""
+    },
+    {
+      "id": "w_trace",
+      "term": "trace",
+      "type": "word",
+      "status": ""
+    },
+    {
+      "id": "w_clarify",
+      "term": "clarify",
+      "type": "word",
+      "status": ""
+    },
+    {
+      "id": "p_narrow_down",
+      "term": "narrow down",
+      "type": "phrase",
+      "status": ""
+    },
+    {
+      "id": "p_slip_through_the_cracks",
+      "term": "slip through the cracks",
+      "type": "phrase",
+      "status": ""
+    },
+    {
+      "id": "p_sign_off_on",
+      "term": "sign off on",
+      "type": "phrase",
+      "status": ""
+    },
+    {
+      "id": "p_pin_down",
+      "term": "pin down",
+      "type": "phrase",
+      "status": ""
+    },
+    {
+      "id": "s_to_be_fair",
+      "term": "To be fair, ...",
+      "type": "pattern",
+      "status": ""
+    },
+    {
+      "id": "s_its_a_good_thing",
+      "term": "It's a good thing (that) ...",
+      "type": "pattern",
+      "status": ""
+    },
+    {
+      "id": "s_correct_me_if_wrong",
+      "term": "Correct me if I'm wrong, but ...",
+      "type": "pattern",
+      "status": ""
+    }
+  ],
+  "user_sentences": [
+    {
+      "prompt_id": "chk_01_comprehension",
+      "target_ids": [
+        "p_pin_down",
+        "s_correct_me_if_wrong",
+        "p_sign_off_on",
+        "w_ambiguous"
+      ],
+      "user_text": "",
+      "agent_feedback_zh": "",
+      "corrected_en": "",
+      "error_tags": []
+    },
+    {
+      "prompt_id": "chk_02_sentence",
+      "target_ids": [
+        "s_to_be_fair",
+        "s_its_a_good_thing",
+        "s_correct_me_if_wrong",
+        "p_slip_through_the_cracks",
+        "w_clarify"
+      ],
+      "user_text": "",
+      "agent_feedback_zh": "",
+      "corrected_en": "",
+      "error_tags": []
+    }
+  ],
+  "free_notes": "",
+  "persona_update_requests": [],
+  "proposal_decisions": [],
+  "auto_soft_updates": [],
+  "profile_adjustments_applied": {}
+}
